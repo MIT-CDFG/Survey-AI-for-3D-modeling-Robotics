@@ -636,7 +636,7 @@ def build_appendix_c_html(bib_urls, gallery_items=None, intro_html="", caption_h
           <span class="callout-tag">Interactive Archive Explorer</span>
           <h4>Explore All {len(gallery_items)} Cases Filtered by Evidence Rank</h4>
         </div>
-        <p>In addition to the printed registry below, the web portal provides an interactive tile gallery with instant filtering by Evidence Rank (Rank 1 Code, Rank 2 Interactive, Rank 3 Demo Only), domain scope (3D, CAD, Robotics, Animation), keyword search, and media lightboxes. All primary demonstration media, runnable reproduction harnesses, and benchmark datasets are publicly archived and continuously maintained in the companion open-source repository: <a href="https://github.com/Frank-ZY-Dou/awesome-ai-3d-modeling-robotics" target="_blank" rel="noopener noreferrer" style="color: var(--mit-red); font-weight: 600; text-decoration: underline;">Frank-ZY-Dou/awesome-ai-3d-modeling-robotics ↗</a>.</p>
+        <p>In addition to the printed registry below, the web portal provides an interactive tile gallery with instant filtering by Evidence Rank (Rank 1 Code, Rank 2 Interactive, Rank 3 Demo Only), domain scope (3D, CAD, Robotics, Animation, Reverse Engineering), keyword search, and media lightboxes. All primary demonstration media, runnable reproduction harnesses, and benchmark datasets are publicly archived and continuously maintained in the companion open-source repository: <a href="https://github.com/Frank-ZY-Dou/awesome-ai-3d-modeling-robotics" target="_blank" rel="noopener noreferrer" style="color: var(--mit-red); font-weight: 600; text-decoration: underline;">Frank-ZY-Dou/awesome-ai-3d-modeling-robotics ↗</a>.</p>
         <div style="display: flex; gap: 0.75rem; flex-wrap: wrap; margin-top: 0.75rem;">
           <button class="btn-callout-switch" onclick="switchView('view-gallery');">
             <span>Explore Cases in Interactive Gallery →</span>
@@ -730,6 +730,8 @@ def get_gallery_items(cases, readme_text=None):
             domain = "robotics"
         elif "Animation" in sec_title:
             domain = "animation"
+        elif "Reverse Engineering" in sec_title:
+            domain = "reverse"
         if not domain:
             continue
 
@@ -951,7 +953,8 @@ def parse_benchmarks_section(readme_text):
     domain_of, cur = {}, None
     for line in readme_text.split('\n'):
         if line.startswith('## '):
-            cur = {'3D Modeling': '3d', 'Industrial Design and CAD': 'cad', 'Robot Control': 'robotics', 'Animation': 'animation'}.get(line[3:].strip())
+            cur = {'3D Modeling': '3d', 'Industrial Design and CAD': 'cad', 'Robot Control': 'robotics', 'Animation': 'animation',
+                   'Reverse Engineering': 'reverse'}.get(line[3:].strip())
         mm = re.search(r'name="case-([a-z0-9]+)"', line)
         if mm and cur:
             domain_of[mm.group(1).upper()] = cur
@@ -1198,7 +1201,7 @@ def build_latex_gallery_figure_html(fig_id, fig_num_str, caption_html, tex_file,
       </figcaption>
       <div class="gallery-figure-actions">
         <button class="btn-callout-switch" onclick="openArchiveDomain('{domain_key}')">
-          <span>Explore All {domain_key.upper()} Cases in Interactive Gallery →</span>
+          <span>Explore All {"REVERSE ENGINEERING" if domain_key == "reverse" else domain_key.upper()} Cases in Interactive Gallery →</span>
         </button>
       </div>
     </figure>
@@ -1506,6 +1509,7 @@ def convert_paper_html(bib_urls=None):
         ("galleryrobot", "fig:gallery-robot", "figures/gallery_robot.tex", "robotics"),
         ("galleryrobotb", "fig:gallery-robot-b", "figures/gallery_robot_b.tex", "robotics"),
         ("galleryanim", "fig:gallery-anim", "figures/gallery_anim.tex", "animation"),
+        ("galleryre", "fig:gallery-re", "figures/gallery_re.tex", "reverse"),
     ):
         figure_html[key] = build_latex_gallery_figure_html(
             fig_id, fig_number(fig_id), figcaption(key, fig_id), tex_file, domain, gallery_data_by_id)
@@ -1762,6 +1766,19 @@ DOMAINS_CONFIG = [
             "Procedural animation and motion graphics": "Procedural Motion Graphics",
             "Interactive and shader animation": "Interactive Shaders",
             "Previsualization and animation-to-video workflows": "Previs & Video Workflows"
+        }
+    },
+    {
+        "id": "reverse",
+        "badge": "Domain 05",
+        "title": "Reverse Engineering & Interoperability",
+        "short_title": "Reverse Engineering",
+        "desc": "{count} archived cases in which models work out how existing CAD software, file formats, scanned parts, games and machines work, from their binaries, bytes, firmware or protocol traffic, and then read, rebuild or control them.",
+        "sub_short_names": {
+            "Tools and agent workflows": "Tools & Workflows",
+            "CAD software, formats and scanned parts": "CAD, Formats & Scans",
+            "Robots, vehicles and devices": "Robots & Devices",
+            "3D games and engines": "3D Games & Engines"
         }
     }
 ]
@@ -2346,7 +2363,7 @@ def build_gallery_sections_html(gallery_items, llm_tools=None, design_tools=None
             <div class="gallery-subsection-header">
               <h4 class="gallery-subsection-title">{g_title}</h4>
               <span class="gallery-subsection-badge">
-                <span class="sub-visible-cnt" id="cnt-sub-{slug}">{len(items)}</span> {"tool" if len(items) == 1 else "tools"}
+                <span class="sub-visible-cnt" id="cnt-sub-{slug}">{len(items)}</span> <span class="sub-noun" data-one="tool" data-many="tools">{"tool" if len(items) == 1 else "tools"}</span>
               </span>
             </div>
             <div class="gallery-tiles-grid" id="grid-sub-{slug}">
@@ -2416,7 +2433,7 @@ def build_case_sections_html(gallery_items):
             <div class="gallery-subsection-header">
               <h4 class="gallery-subsection-title">{sub_title}</h4>
               <span class="gallery-subsection-badge">
-                <span class="sub-visible-cnt" id="cnt-sub-{slug}">{len(items)}</span> cases
+                <span class="sub-visible-cnt" id="cnt-sub-{slug}">{len(items)}</span> <span class="sub-noun" data-one="case" data-many="cases">{"case" if len(items) == 1 else "cases"}</span>
               </span>
             </div>
             <div class="gallery-tiles-grid" id="grid-sub-{slug}">
@@ -2522,7 +2539,8 @@ def build_full_html():
     cad_count = len([x for x in gallery_items if x["domain"] == "cad"])
     robot_count = len([x for x in gallery_items if x["domain"] == "robotics"])
     anim_count = len([x for x in gallery_items if x["domain"] == "animation"])
-    
+    re_count = len([x for x in gallery_items if x["domain"] == "reverse"])
+
     meta_pdf_citation = '<meta name="citation_pdf_url" content="assets/paper.pdf">' if ENABLE_PDF_DOWNLOAD else ''
 
     nav_pdf_tab = f'''<button class="view-tab-btn" data-view="view-pdf" role="tab" aria-selected="false">
@@ -2812,8 +2830,8 @@ def build_full_html():
             <div class="stat-desc">Archived Cases</div>
           </div>
           <div class="stat-card">
-            <div class="stat-val">4 Domains</div>
-            <div class="stat-desc">3D, CAD, Robotics, and Animation</div>
+            <div class="stat-val">5 Domains</div>
+            <div class="stat-desc">3D, CAD, Robotics, Animation, and Reverse Engineering</div>
           </div>
           <div class="stat-card">
             <div class="stat-val">95.9%</div>
@@ -2874,6 +2892,13 @@ def build_full_html():
               <td>{(anim_count / total_count * 100):.1f}%</td>
               <td>Character rigging, procedural motion graphics, interactive shaders, previs ({case_id_ranges(gallery_items, 'animation', ['A', 'M'])})</td>
               <td><span class="badge-tier tier-1">Tier 1 &amp; 3 (Interactive / Video Previs)</span></td>
+            </tr>
+            <tr>
+              <td><strong>Reverse Engineering</strong></td>
+              <td>{re_count} Cases</td>
+              <td>{(re_count / total_count * 100):.1f}%</td>
+              <td>FreeCAD binaries rewired into an agent-built MCP server, device protocols and firmware, 3D game code ({case_id_ranges(gallery_items, 'reverse', ['E'])})</td>
+              <td><span class="badge-tier tier-1">Tier 1 (Code Released)</span></td>
             </tr>
           </tbody>
         </table>
@@ -3020,6 +3045,9 @@ def build_full_html():
               </button>
               <button class="filter-pill domain-pill" aria-pressed="false" data-domain="animation" onclick="setDomainFilter('animation')">
                 Animation &amp; Motion ({anim_count})
+              </button>
+              <button class="filter-pill domain-pill" aria-pressed="false" data-domain="reverse" onclick="setDomainFilter('reverse')">
+                Reverse Engineering ({re_count})
               </button>
               <button class="filter-pill domain-pill tools-pill" aria-pressed="false" data-domain="design2d" onclick="setDomainFilter('design2d')" title="Applications, agent connectors and components for 2D image, video and design work; not cases">
                 2D Image, Video &amp; Design ({design_count})
@@ -3570,7 +3598,11 @@ def build_full_html():
           block.style.display = 'none';
         }}
 
-        if (badge) badge.innerText = count;
+        if (badge) {{
+          badge.innerText = count;
+          var noun = badge.parentElement && badge.parentElement.querySelector('.sub-noun');
+          if (noun) noun.innerText = count === 1 ? noun.getAttribute('data-one') : noun.getAttribute('data-many');
+        }}
         if (sideBadge) {{
           sideBadge.innerText = count;
           var link = sideBadge.closest('.sidebar-sub-link');
