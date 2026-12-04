@@ -2042,6 +2042,9 @@ def render_stack_html(stack_id, members, domain_title):
 # shown as their own gallery category. Tools are not cases: no rank, not counted.
 # ---------------------------------------------------------------------------
 ARCHIVE_PAGES = "https://frank-zy-dou.github.io/awesome-ai-3d-modeling-robotics/"
+# The same files straight from the repository. The page falls back to this when the
+# archive's Pages site does not serve a file (for example while a deploy is pending).
+ARCHIVE_RAW = "https://raw.githubusercontent.com/Frank-ZY-Dou/awesome-ai-3d-modeling-robotics/main/"
 TOOL_GROUPS = [
     # (group title, sidebar label, kinds from the README tool table)
     ("MCP servers", "MCP Servers", ["MCP server"]),
@@ -2620,6 +2623,27 @@ def build_full_html():
 
   <!-- Cloudflare Web Analytics (Optional: paste beacon token from dash.cloudflare.com) -->
   <!-- <script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{{"token": "YOUR_CLOUDFLARE_BEACON_TOKEN"}}'></script> -->
+
+  <!-- Archive media fallback: an image or video that the archive's Pages site does not serve
+       is loaded from the archive repository instead. Registered in the head, before any image loads. -->
+  <script>
+    (function() {{
+      var PAGES = '{ARCHIVE_PAGES}';
+      var RAW = '{ARCHIVE_RAW}';
+      window.addEventListener('error', function(e) {{
+        var el = e.target;
+        if (!el || (el.tagName !== 'IMG' && el.tagName !== 'VIDEO')) return;
+        var src = el.src || '';
+        if (src.indexOf(PAGES) !== 0) return;
+        el.onerror = null;
+        el.src = RAW + src.slice(PAGES.length);
+        if (el.tagName === 'VIDEO' && el.style.display !== 'none') {{
+          var p = el.play();
+          if (p && p.catch) p.catch(function() {{}});
+        }}
+      }}, true);
+    }})();
+  </script>
 
   <!-- Live Readers & Visitor Counter -->
   <script src="js/reads-counter.js?v=20261001-d1" defer></script>
