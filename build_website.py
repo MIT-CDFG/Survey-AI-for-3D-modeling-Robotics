@@ -277,9 +277,10 @@ def parse_case_index(bib_urls=None):
     if os.path.exists(index_path):
         with open(index_path, encoding="utf-8") as f:
             for line in f:
+                line = line.replace('\\&', '\ue000')  # an escaped ampersand in a title is not a column separator
                 m = re.match(r'^\s*([MIRX\w]+)\s*&\s*(.*?)\s*&\s*([CFSR])\s*&\s*([^&]+)\s*&\s*([^&]+)\s*&\s*([^&]+)\s*&\s*([^&]+)\s*&\s*\\citep\{([^}]+)\}\s*&\s*(.*?)\s*(?:\\\\|$)', line)
                 if m:
-                    gid, rank_raw, ptype, desc, author, platform, date, key, code_col = m.groups()
+                    gid, rank_raw, ptype, desc, author, platform, date, key, code_col = (g.replace('\ue000', '\\&') for g in m.groups())
                     gid = gid.strip()
                     key = key.strip()
                     if gid not in cases:
@@ -538,9 +539,10 @@ def build_appendix_c_html(bib_urls, gallery_items=None, intro_html="", caption_h
     if os.path.exists(index_path):
         with open(index_path, encoding="utf-8") as f:
             for line in f:
+                line = line.replace('\\&', '\ue000')  # an escaped ampersand in a title is not a column separator
                 m = re.match(r"^\s*([MIRX\w]+)\s*&\s*(.*?)\s*&\s*([CFSR])\s*&\s*([^&]+)\s*&\s*([^&]+)\s*&\s*([^&]+)\s*&\s*([^&]+)\s*&\s*\\citep\{([^}]+)\}\s*&\s*(.*?)\s*(?:\\\\|$)", line)
                 if m:
-                    gid, rank_raw, ptype, desc, author, platform, date, cite_key, code_col = m.groups()
+                    gid, rank_raw, ptype, desc, author, platform, date, cite_key, code_col = (g.replace('\ue000', '\\&') for g in m.groups())
                     gid = gid.strip()
                     url = bib_urls.get(cite_key, "#")
                     code_matches = re.findall(r"\\href\{([^}]+)\}\{([^}]+)\}", code_col)
@@ -586,7 +588,7 @@ def build_appendix_c_html(bib_urls, gallery_items=None, intro_html="", caption_h
         ptype = r["type"]
         desc = r["desc"]
         author = r["author"]
-        plat = r["platform"]
+        plat = "Hacker News" if r["platform"] == "HN" else r["platform"]
         date = r["date"]
         url = r["url"]
         code_url = r["code_url"]
@@ -774,6 +776,8 @@ def get_gallery_items(cases, readme_text=None):
                     platform = "Reddit"
                 elif "bilibili.com" in source_url:
                     platform = "Bilibili"
+                elif "news.ycombinator.com" in source_url:
+                    platform = "Hacker News"
                 elif "arxiv.org" in source_url:
                     platform = "arXiv"
                 elif "github.com" in source_url:
