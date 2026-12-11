@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://mit-cdfg.github.io/Survey-AI-for-3D-modeling-Robotics/sitemap.xml

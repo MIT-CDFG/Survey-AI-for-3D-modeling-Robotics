@@ -30,8 +30,32 @@ elif os.path.exists(os.path.join(os.path.dirname(WEBSITE_DIR), "astra-paper", "p
 else:
     WORKSPACE = os.path.dirname(WEBSITE_DIR)
 
-# Feature flag: Temporarily disable PDF download/viewer on website
-ENABLE_PDF_DOWNLOAD = False
+# Feature flag: Enable PDF download, inline viewer, and Google Scholar landing page
+ENABLE_PDF_DOWNLOAD = True
+
+SITE_URL = "https://mit-cdfg.github.io/Survey-AI-for-3D-modeling-Robotics/"
+PDF_FILENAME = "paper.pdf"
+PDF_DOWNLOAD_NAME = "Survey_AI_for_3D_Modeling_Robotics_MIT_CDFG.pdf"
+PDF_URL = SITE_URL + PDF_FILENAME
+PAPER_LANDING_FILENAME = "paper.html"
+PAPER_LANDING_URL = SITE_URL + PAPER_LANDING_FILENAME
+SURVEY_GITHUB_URL = "https://github.com/MIT-CDFG/Survey-AI-for-3D-modeling-Robotics"
+ARCHIVE_GITHUB_URL = "https://github.com/Frank-ZY-Dou/awesome-ai-3d-modeling-robotics"
+PAPER_TITLE = "On the Opportunities and Risks of Frontier Models for 3D Modeling, Computational Design and Robotics"
+PAPER_AUTHORS = [
+    ("Dou, Zhiyang", "Zhiyang Dou"),
+    ("Meindl, Jamison", "Jamison Meindl"),
+    ("Watanabe, Akihisa", "Akihisa Watanabe"),
+    ("Deng, Anna", "Anna Deng"),
+    ("Huang, Tianyu", "Tianyu Huang"),
+    ("Sadalski, Igor", "Igor Sadalski"),
+    ("Liang, Harrison", "Harrison Liang"),
+    ("Guo, Minghao", "Minghao Guo"),
+    ("Jones, Benjamin Tod", "Benjamin Tod Jones"),
+    ("Matusik, Wojciech", "Wojciech Matusik"),
+]
+PAPER_PUB_DATE = "2026/09/22"
+PAPER_PUB_DATE_ISO = "2026-09-22"
 
 # Formal monochrome academic SVG line icons (Feather / Lucide line design)
 ICON_PAPER = '<svg class="btn-icon-svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg>'
@@ -2532,7 +2556,8 @@ def build_full_html():
     design_tools = [t for t in all_tools if t["domain"] == "design2d"]
     tools_count = len(all_tools)  # both tool sections; the domain pills count each one
     llm_count, design_count = len(llm_tools), len(design_tools)
-    gallery_sidebar_html = build_gallery_sidebar_html(gallery_items, llm_tools, n_suites=sum(count_benchmark_rows(readme_text)), design_tools=design_tools)
+    n_suites = sum(count_benchmark_rows(readme_text))
+    gallery_sidebar_html = build_gallery_sidebar_html(gallery_items, llm_tools, n_suites=n_suites, design_tools=design_tools)
     gallery_sections_html = build_gallery_sections_html(gallery_items, llm_tools, design_tools)
     paper_html = add_intrinsic_image_sizes(convert_paper_html(bib_urls))
     paper_toc_html = build_paper_toc_html(paper_html)
@@ -2548,49 +2573,88 @@ def build_full_html():
     anim_count = len([x for x in gallery_items if x["domain"] == "animation"])
     re_count = len([x for x in gallery_items if x["domain"] == "reverse"])
 
-    meta_pdf_citation = '<meta name="citation_pdf_url" content="assets/paper.pdf">' if ENABLE_PDF_DOWNLOAD else ''
+    pdf_pages, pdf_size_str = read_pdf_info()
+    latest_date_iso = get_latest_update_date()
+    latest_date_slash = latest_date_iso.replace("-", "/")
+    pdf_meta_label = f"{pdf_pages} pp" if pdf_pages else "PDF"
+    pdf_detail_parts = []
+    if pdf_pages:
+        pdf_detail_parts.append(f"{pdf_pages} pages")
+    if pdf_size_str:
+        pdf_detail_parts.append(pdf_size_str)
+    pdf_detail_parts.append(f"Updated {format_month_year(latest_date_iso)}")
+    pdf_detail_str = " · ".join(pdf_detail_parts)
 
-    nav_pdf_tab = f'''<button class="view-tab-btn" data-view="view-pdf" role="tab" aria-selected="false">
+    meta_description = (
+        f"A living survey from MIT CSAIL CDFG covering {CORPUS['posts']} public posts across "
+        f"{total_count} cases and {n_suites} benchmark suites on frontier multimodal models in "
+        f"3D modeling, parametric CAD, robotics, animation, and reverse engineering."
+    )
+
+    scholarly_json_ld = build_scholarly_json_ld(
+        page_url=SITE_URL,
+        description=meta_description,
+        date_modified=latest_date_iso,
+        include_pdf=ENABLE_PDF_DOWNLOAD,
+    )
+
+    meta_pdf_citation = (
+        f'<meta name="citation_online_date" content="{latest_date_slash}">\n'
+        f'  <meta name="citation_technical_report_institution" content="MIT CSAIL, Computational Design and Fabrication Group">\n'
+        f'  <meta name="citation_abstract_html_url" content="{PAPER_LANDING_URL}">\n'
+        f'  <meta name="citation_fulltext_html_url" content="{SITE_URL}">\n'
+        f'  <meta name="citation_pdf_url" content="{PDF_URL}">'
+    ) if ENABLE_PDF_DOWNLOAD else ''
+
+    nav_pdf_tab = f'''<button class="view-tab-btn" id="tab-view-pdf" aria-controls="view-pdf" data-view="view-pdf" role="tab" aria-selected="false">
           {ICON_PDF}
-          <span class="tab-label-text"><span class="tab-label-full">Original PDF</span><span class="tab-label-short">PDF</span></span>
+          <span class="tab-label-text"><span class="tab-label-full">PDF</span><span class="tab-label-short">PDF</span></span>
         </button>''' if ENABLE_PDF_DOWNLOAD else ''
 
-    nav_pdf_download = f'''<a href="assets/paper.pdf" download="Frontier_3D_Robotics_Paper_MIT.pdf" class="btn-nav-download" title="Download Paper PDF">
+    nav_pdf_download = f'''<a href="{PDF_FILENAME}" target="_blank" rel="noopener noreferrer" class="btn-nav-download" title="Open Survey Paper PDF ({pdf_detail_str})">
           {ICON_DOWNLOAD}
-          <span class="nav-btn-text">Download PDF</span>
+          <span class="nav-btn-text">PDF</span>
         </a>''' if ENABLE_PDF_DOWNLOAD else ''
 
-    hero_pdf_pill = f'''<a href="assets/paper.pdf" class="pill-btn primary" download="Frontier_3D_Robotics_Paper_MIT.pdf">
+    hero_pdf_pill = f'''<a href="{PDF_FILENAME}" target="_blank" rel="noopener noreferrer" class="pill-btn" title="Open full paper PDF ({pdf_detail_str})">
             {ICON_DOWNLOAD}
-            <span>Download PDF (85pp)</span>
+            <span>Paper PDF ({pdf_meta_label})</span>
           </a>''' if ENABLE_PDF_DOWNLOAD else ''
 
-    hero_read_pill_class = "pill-btn" if ENABLE_PDF_DOWNLOAD else "pill-btn primary"
+    hero_read_pill_class = "pill-btn primary"
 
     pdf_section_view = f'''    <!-- ====================================================================
          VIEW 4: PDF READER
          ==================================================================== -->
-    <section id="view-pdf" class="view-panel">
+    <section id="view-pdf" class="view-panel" role="tabpanel" aria-labelledby="tab-view-pdf">
       <div class="pdf-container">
-        <h2 class="panel-section-title">Full Paper PDF Document & Direct Download</h2>
+        <h2 class="panel-section-title">Full Paper PDF</h2>
         <div class="pdf-download-bar">
           <div>
-            <strong>Frontier_3D_Robotics_Paper_MIT.pdf</strong>
-            <span style="color: var(--ink-muted); margin-left: 0.5rem;">(84 Pages · Complete Survey Report)</span>
+            <strong>{PDF_FILENAME}</strong>
+            <span style="color: var(--ink-muted); margin-left: 0.5rem;">({pdf_detail_str})</span>
           </div>
-          <a href="assets/paper.pdf" download="Frontier_3D_Robotics_Paper_MIT.pdf" class="btn-pill btn-pill-primary">
-            {ICON_DOWNLOAD}
-            <span>Download Complete PDF</span>
-          </a>
+          <div style="display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap;">
+            <a href="{PAPER_LANDING_FILENAME}" class="pill-btn" style="font-size: 0.85rem; padding: 0.45rem 0.85rem;">
+              <span>Summary Page</span>
+            </a>
+            <a href="{PDF_FILENAME}" target="_blank" rel="noopener noreferrer" class="pill-btn" style="font-size: 0.85rem; padding: 0.45rem 0.85rem;">
+              <span>Open in New Tab</span>
+            </a>
+            <a href="{PDF_FILENAME}" download="{PDF_DOWNLOAD_NAME}" class="btn-pill btn-pill-primary">
+              {ICON_DOWNLOAD}
+              <span>Download PDF</span>
+            </a>
+          </div>
         </div>
 
         <div class="pdf-frame-wrapper">
-          <iframe src="assets/paper.pdf" title="Paper PDF Viewer" class="pdf-iframe"></iframe>
+          <iframe id="paper-pdf-iframe" data-src="{PDF_FILENAME}" title="Survey Paper PDF Viewer" class="pdf-iframe"></iframe>
         </div>
       </div>
     </section>''' if ENABLE_PDF_DOWNLOAD else ''
 
-    footer_pdf_link = '<a href="assets/paper.pdf" download="Frontier_3D_Robotics_Paper_MIT.pdf">Paper PDF</a> · ' if ENABLE_PDF_DOWNLOAD else ''
+    footer_pdf_link = f'<a href="{PAPER_LANDING_FILENAME}">Paper Summary</a> · <a href="{PDF_FILENAME}" target="_blank" rel="noopener noreferrer">Paper PDF</a> · ' if ENABLE_PDF_DOWNLOAD else ''
 
     html_template = f"""<!DOCTYPE html>
 <html lang="en">
@@ -2603,13 +2667,13 @@ def build_full_html():
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="MIT CSAIL CDFG">
   <meta property="og:title" content="On the Opportunities and Risks of Frontier Models for 3D Modeling, Computational Design and Robotics">
-  <meta property="og:description" content="A systematic empirical survey analyzing over {CORPUS["posts"]} community demonstrations, technical reports, and benchmark evaluations of frontier multimodal models in 3D modeling, parametric CAD, and embodied robotics.">
+  <meta property="og:description" content="{html_escape(meta_description)}">
   <meta property="og:url" content="https://mit-cdfg.github.io/Survey-AI-for-3D-modeling-Robotics/">
   <meta name="twitter:card" content="summary">
   <title>On the Opportunities and Risks of Frontier Models for 3D Modeling, Computational Design and Robotics | MIT CSAIL</title>
   
   <!-- Academic Citation Metadata -->
-  <meta name="citation_title" content="On the Opportunities and Risks of Frontier Models for 3D Modeling, Computational Design and Robotics">
+  <meta name="citation_title" content="{PAPER_TITLE}">
   <meta name="citation_author" content="Dou, Zhiyang">
   <meta name="citation_author" content="Meindl, Jamison">
   <meta name="citation_author" content="Watanabe, Akihisa">
@@ -2620,10 +2684,13 @@ def build_full_html():
   <meta name="citation_author" content="Guo, Minghao">
   <meta name="citation_author" content="Jones, Benjamin Tod">
   <meta name="citation_author" content="Matusik, Wojciech">
-  <meta name="citation_publication_date" content="2026/09/22">
+  <meta name="citation_publication_date" content="{PAPER_PUB_DATE}">
   {meta_pdf_citation}
   
-  <meta name="description" content="A systematic empirical survey analyzing over {CORPUS["posts"]} community demonstrations, technical reports, and benchmark evaluations of frontier multimodal models in 3D modeling, parametric CAD, and embodied robotics.">
+  <meta name="description" content="{html_escape(meta_description)}">
+  <script type="application/ld+json">
+{scholarly_json_ld}
+  </script>
 
   <!-- Cloudflare Web Analytics (Optional: paste beacon token from dash.cloudflare.com) -->
   <!-- <script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{{"token": "YOUR_CLOUDFLARE_BEACON_TOKEN"}}'></script> -->
@@ -2734,7 +2801,9 @@ def build_full_html():
         <div class="affiliation-row">
           <span><strong>Computational Design and Fabrication Group (CDFG)</strong> · MIT CSAIL</span>
           <span class="affil-divider">|</span>
-          <span class="status-badge">Living Survey & Empirical Horizon Scan</span>
+          <span class="status-badge">Living Survey · Updated {format_month_year(latest_date_iso)}</span>
+          <span class="affil-divider">|</span>
+          <span><a href="{PAPER_LANDING_FILENAME}" style="color: var(--mit-red); text-decoration: underline;">Paper Summary</a> · <a href="{SURVEY_GITHUB_URL}" target="_blank" rel="noopener noreferrer" style="color: var(--ink-secondary); text-decoration: underline;">MIT-CDFG GitHub</a></span>
         </div>
 
         <div class="action-pills-row">
@@ -2761,21 +2830,21 @@ def build_full_html():
           </button>
         </div>
 
-        <!-- Core Methodological Framework: Three Foundational Tenets -->
+        <!-- Core Methodological Framework: Three Guiding Principles -->
         <section class="core-mission-container">
           <div class="core-mission-header">
             <div class="mission-title-row">
               <div class="mission-title-left">
-                <span class="mission-badge">Methodological Scope</span>
-                <h2 class="mission-title">Three Core Tenets Guiding This Survey & Archive</h2>
+                <span class="mission-badge">Scope and Method</span>
+                <h2 class="mission-title">How This Survey and Archive Work</h2>
               </div>
-              <div class="mission-live-tag" title="This empirical survey and community case index are actively maintained and updated.">
+              <div class="mission-live-tag" title="Updated as new cases, benchmarks, and corrections arrive.">
                 <span class="live-dot"></span>
-                <span>Continuously Updated</span>
+                <span>Updated {format_month_year(latest_date_iso)}</span>
               </div>
             </div>
             <p class="mission-header-desc">
-              This report and content index are continuously updated as frontier foundation model capabilities and community showcases evolve.
+              This report and case index track {CORPUS["posts"]} public posts across {total_count} cases and {n_suites} benchmark suites as new results appear.
             </p>
           </div>
 
@@ -2784,11 +2853,11 @@ def build_full_html():
             <div class="mission-pillar-card">
               <div class="pillar-header">
                 <span class="pillar-num">01</span>
-                <h4>Platform Motivation</h4>
+                <h4>Why a Living Survey</h4>
               </div>
-              <div class="pillar-tagline">Horizon Scanning Beyond Publication Lag</div>
+              <div class="pillar-tagline">Tracking fast-moving public evidence</div>
               <p>
-                In an era where frontier foundation model capabilities evolve rapidly, traditional academic publishing cycles could lag behind public community developments and empirical findings. This platform establishes a centralized, high-velocity empirical synthesis repository to provide researchers and engineers with timely visibility into ongoing developments across 3D generation, parametric CAD, and embodied robotics—anchoring these observations in objective evaluations of strategic opportunities and critical safety boundaries.
+                New model releases and public engineering demos arrive much faster than peer-reviewed venues can cover them. This site keeps a single dated record of what frontier models have done in 3D modeling, parametric CAD, robotics, animation, and reverse engineering, together with benchmark scores, failures, and physical safety limits.
               </p>
             </div>
 
@@ -2796,11 +2865,11 @@ def build_full_html():
             <div class="mission-pillar-card">
               <div class="pillar-header">
                 <span class="pillar-num">02</span>
-                <h4>Methodological Stance</h4>
+                <h4>Reading Demos as Field Data</h4>
               </div>
-              <div class="pillar-tagline">Demonstrations as a Distributed User Study</div>
+              <div class="pillar-tagline">A distributed record of real use</div>
               <p>
-                We analyze the corpus of over {CORPUS["posts"]} publicly documented showcases and developer reports as an extensive, distributed "crowdsourced user study." This framing captures how models operate when prompted across diverse geometry kernels (CGM, Open CASCADE), DCC software (Blender), physics simulators (Isaac Sim, MuJoCo, Newton), and physical robot hardware—revealing real-world workflow friction, prompt overhead, and boundary failures that static benchmarks miss.
+                Taken together, these {CORPUS["posts"]} public posts act like a large distributed user study. Watching independent practitioners connect models to CAD kernels (CGM, Open CASCADE), Blender, physics simulators (Isaac Sim, MuJoCo, Newton), and real robots exposes prompt costs, toolchain friction, and failure cases that static benchmarks often miss.
               </p>
             </div>
 
@@ -2808,15 +2877,15 @@ def build_full_html():
             <div class="mission-pillar-card">
               <div class="pillar-header">
                 <span class="pillar-num">03</span>
-                <h4>Objective Evaluation</h4>
+                <h4>Ranking by Verifiability</h4>
               </div>
-              <div class="pillar-tagline">Ranking Samples by Open Verifiability</div>
+              <div class="pillar-tagline">Separating runnable code from clips</div>
               <p>
-                For researchers focused on empirical evaluation, we examine the openness and reproducibility artifacts of each archived post. We classify and stratify samples based on accessible verifiability: whether model weights and codebases are deposited, whether interactive web environments or execution logs are accessible, and whether inference telemetry is disclosed. This grounds our three-tier reproducibility hierarchy (Tier 1–3), cleanly distinguishing code-provided implementations and interactive environments from isolated demonstration clips.
+                Every archived case is sorted into one of three tiers based on what an outside reader can inspect directly: Rank 1 provides runnable code or harnesses, Rank 2 provides a live web viewer or cloud CAD link, and Rank 3 provides recorded video or images only.
               </p>
               <div class="pillar-caveat-note">
-                <strong>Empirical Scope &amp; Caveat</strong>
-                <span>Through this curated evidence, we aim to provide readers with an immediate window into the latest progress of community developers; nonetheless, comprehensive, fine-grained practical verification warrants further systematic investigation.</span>
+                <strong>Scope note</strong>
+                <span>Ranks reflect public artifacts, not independent reproduction of every claim. Fine-grained engineering tolerances, manufacturability, and hardware reliability still require controlled evaluation.</span>
               </div>
             </div>
           </div>
@@ -2848,7 +2917,7 @@ def build_full_html():
       <div class="stats-container">
         <h2 class="panel-section-title">Empirical Benchmark & Corpus Statistics Dashboard</h2>
         <p class="panel-section-desc">
-          A systematic quantitative synthesis summarizing empirical evaluations across {CORPUS["posts"]} community reports, an evidentiary classification matrix, and standardized benchmark comparisons in 3D reconstruction, parametric CAD, and embodied robotics.
+          Summary of {CORPUS["posts"]} public posts across {total_count} cases and {n_suites} benchmark suites covering 3D modeling, parametric CAD, robotics, animation, and reverse engineering.
         </p>
 
         <!-- Metric Summary Cards -->
@@ -3131,8 +3200,8 @@ def build_full_html():
   year={{2026}},
   month={{September}},
   howpublished={{Computational Design and Fabrication Group (CDFG), MIT CSAIL}},
-  url={{https://mit-cdfg.github.io/Survey-AI-for-3D-modeling-Robotics/}},
-  note={{Living survey}}
+  url={{{SITE_URL}}},
+  note={{Living survey, updated {format_month_year(latest_date_iso)}}}
 }}</pre>
       </div>
     </section>
@@ -3143,13 +3212,13 @@ def build_full_html():
         <strong>Computational Design and Fabrication Group (CDFG)</strong> · MIT CSAIL · Cambridge, MA, USA
       </p>
       <p style="margin-top: 0.4rem;">
-        <a href="https://cdfg.mit.edu/" target="_blank" rel="noopener noreferrer">Group Homepage</a> · 
-        <a href="https://github.com/Frank-ZY-Dou/awesome-ai-3d-modeling-robotics" target="_blank" rel="noopener noreferrer">GitHub Repository</a> · 
-        {footer_pdf_link}
+        <a href="https://cdfg.csail.mit.edu/" target="_blank" rel="noopener noreferrer">Group Homepage</a> · 
+        {footer_pdf_link}<a href="{SURVEY_GITHUB_URL}" target="_blank" rel="noopener noreferrer">Survey GitHub</a> · 
+        <a href="{ARCHIVE_GITHUB_URL}" target="_blank" rel="noopener noreferrer">Case Archive GitHub</a> · 
         <a href="#top" onclick="window.scrollTo({{top: 0, behavior: 'smooth'}}); return false;">Back to Top</a>
       </p>
       <p style="margin-top: 0.6rem; font-size: 0.8rem; color: var(--ink-muted);">
-        Curated survey dataset & video archive open-sourced at <a href="https://github.com/Frank-ZY-Dou/awesome-ai-3d-modeling-robotics" target="_blank" rel="noopener noreferrer" style="color: inherit; text-decoration: underline;">Frank-ZY-Dou/awesome-ai-3d-modeling-robotics</a>. © 2026 MIT CSAIL CDFG.
+        Survey portal and PDF hosted at <a href="{SURVEY_GITHUB_URL}" target="_blank" rel="noopener noreferrer" style="color: inherit; text-decoration: underline;">MIT-CDFG/Survey-AI-for-3D-modeling-Robotics</a>; dataset and demonstration media archived at <a href="{ARCHIVE_GITHUB_URL}" target="_blank" rel="noopener noreferrer" style="color: inherit; text-decoration: underline;">Frank-ZY-Dou/awesome-ai-3d-modeling-robotics</a>. © 2026 MIT CSAIL CDFG.
       </p>
       <div class="footer-stats-strip" id="footer-reads-badge" data-reads-state="loading" title="Loading shared read count">
         <span>Survey Reads: <strong id="footer-reads-count" class="reads-num">&mdash;</strong></span>
@@ -3263,6 +3332,12 @@ def build_full_html():
         el.classList.remove('active');
       }});
       target.classList.add('active');
+      if (viewId === 'view-pdf') {{
+        var pdfFrame = document.getElementById('paper-pdf-iframe');
+        if (pdfFrame && !pdfFrame.getAttribute('src') && pdfFrame.dataset.src) {{
+          pdfFrame.setAttribute('src', pdfFrame.dataset.src);
+        }}
+      }}
 
       document.querySelectorAll('.view-tab-btn').forEach(function(btn) {{
         if (btn.getAttribute('data-view') === viewId) {{
@@ -4550,15 +4625,42 @@ def build_full_html():
     with open(out_file, "w", encoding="utf-8") as f:
         f.write(html_template)
     print("index.html successfully written!")
-    write_sitemap()
+    write_paper_landing_page(
+        total_count=total_count,
+        n_suites=n_suites,
+        r1_count=r1_count,
+        r2_count=r2_count,
+        r3_count=r3_count,
+        domain_counts=(m_count, cad_count, robot_count, anim_count, re_count),
+        pdf_pages=pdf_pages,
+        pdf_size_str=pdf_size_str,
+        latest_date_iso=latest_date_iso,
+        meta_description=meta_description,
+    )
+    write_sitemap(latest_date_iso)
+    write_robots()
 
 
-SITE_URL = "https://mit-cdfg.github.io/Survey-AI-for-3D-modeling-Robotics/"
+def read_pdf_info():
+    """Return (page_count, human_size_str) for paper.pdf in WEBSITE_DIR."""
+    pdf_path = os.path.join(WEBSITE_DIR, PDF_FILENAME)
+    if not os.path.exists(pdf_path):
+        return None, ""
+    size_bytes = os.path.getsize(pdf_path)
+    size_str = f"{size_bytes / (1024 * 1024):.1f} MB"
+    pages = None
+    try:
+        out = subprocess.run(["pdfinfo", pdf_path], capture_output=True, text=True, timeout=15).stdout
+        m = re.search(r"^Pages:\s*(\d+)", out, re.M)
+        if m:
+            pages = int(m.group(1))
+    except Exception:
+        pass
+    return pages, size_str
 
 
-def write_sitemap():
-    """sitemap.xml for search engines. lastmod is the newest commit date of the paper or
-    the archive, so rebuilding without new content gives the same file."""
+def get_latest_update_date():
+    """Newest YYYY-MM-DD date from the paper repo, archive repo, or paper.pdf."""
     dates = []
     for repo in (WORKSPACE, os.path.expanduser("~/No-iCloud/awesome-ai-3d-modeling-robotics")):
         try:
@@ -4568,14 +4670,361 @@ def write_sitemap():
                 dates.append(d)
         except Exception:
             pass
-    lastmod = f"\n    <lastmod>{max(dates)}</lastmod>" if dates else ""
-    xml = ('<?xml version="1.0" encoding="UTF-8"?>\n'
-           '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-           f'  <url>\n    <loc>{SITE_URL}</loc>{lastmod}\n  </url>\n'
-           '</urlset>\n')
+    pdf_path = os.path.join(WEBSITE_DIR, PDF_FILENAME)
+    if os.path.exists(pdf_path):
+        dates.append(time.strftime("%Y-%m-%d", time.localtime(os.path.getmtime(pdf_path))))
+    return max(dates) if dates else "2026-12-11"
+
+
+def format_month_year(iso_date):
+    months = [
+        "", "January", "February", "March", "April", "May", "June",
+        "July", "August", "September", "October", "November", "December",
+    ]
+    m = re.fullmatch(r"(\d{4})-(\d{2})-\d{2}", iso_date or "")
+    if not m:
+        return "December 2026"
+    return f"{months[int(m.group(2))]} {m.group(1)}"
+
+
+def read_abstract_html():
+    """Read sec/0_abstract.tex and convert it into clean HTML for paper.html."""
+    path = os.path.join(WORKSPACE, "sec", "0_abstract.tex")
+    if not os.path.exists(path):
+        return ""
+    with open(path, encoding="utf-8") as f:
+        text = f.read().strip()
+    text = text.replace(r"\numposts{}", CORPUS["posts"]).replace(r"\numposts", CORPUS["posts"])
+    text = text.replace(r"\numgroups{}", CORPUS["groups"]).replace(r"\numgroups", CORPUS["groups"])
+    text = text.replace(r"\astra{}", "GPT-6 Astra").replace(r"\astra", "GPT-6 Astra")
+    text = html_escape(text)
+    text = re.sub(r"\\textit\{([^}]*)\}", r"<em>\1</em>", text)
+    text = re.sub(r"\\emph\{([^}]*)\}", r"<em>\1</em>", text)
+    return text
+
+
+def build_scholarly_json_ld(page_url, description, date_modified, include_pdf=True):
+    data = {
+        "@context": "https://schema.org",
+        "@type": "ScholarlyArticle",
+        "headline": PAPER_TITLE,
+        "name": PAPER_TITLE,
+        "description": description,
+        "url": page_url,
+        "mainEntityOfPage": page_url,
+        "datePublished": PAPER_PUB_DATE_ISO,
+        "dateModified": date_modified,
+        "inLanguage": "en",
+        "author": [{"@type": "Person", "name": display} for _, display in PAPER_AUTHORS],
+        "publisher": {
+            "@type": "Organization",
+            "name": "Computational Design and Fabrication Group (CDFG), MIT CSAIL",
+            "url": "https://cdfg.csail.mit.edu/",
+        },
+        "sameAs": [SURVEY_GITHUB_URL, ARCHIVE_GITHUB_URL],
+    }
+    if include_pdf:
+        data["encoding"] = {
+            "@type": "MediaObject",
+            "contentUrl": PDF_URL,
+            "encodingFormat": "application/pdf",
+            "name": PDF_DOWNLOAD_NAME,
+        }
+    return json.dumps(data, indent=2, ensure_ascii=False)
+
+
+def write_paper_landing_page(total_count, n_suites, r1_count, r2_count, r3_count,
+                             domain_counts, pdf_pages, pdf_size_str, latest_date_iso,
+                             meta_description):
+    """Lightweight (< 20 KB) static abstract landing page in the same directory as paper.pdf
+    so Google Search (2 MB HTML limit) and Google Scholar (5 MB file limit, same-directory
+    citation_pdf_url rule) always parse the complete citation metadata and abstract."""
+    if not ENABLE_PDF_DOWNLOAD:
+        return
+    m_count, cad_count, robot_count, anim_count, re_count = domain_counts
+    abstract_html = read_abstract_html()
+    latest_slash = latest_date_iso.replace("-", "/")
+    month_year = format_month_year(latest_date_iso)
+    author_meta_tags = "\n".join(
+        f'  <meta name="citation_author" content="{html_escape(scholar_name)}">'
+        for scholar_name, _ in PAPER_AUTHORS
+    )
+    authors_display = ", ".join(display for _, display in PAPER_AUTHORS)
+    json_ld = build_scholarly_json_ld(
+        page_url=PAPER_LANDING_URL,
+        description=meta_description,
+        date_modified=latest_date_iso,
+        include_pdf=True,
+    )
+    pdf_info_bits = []
+    if pdf_pages:
+        pdf_info_bits.append(f"{pdf_pages} pages")
+    if pdf_size_str:
+        pdf_info_bits.append(pdf_size_str)
+    pdf_info_text = ", ".join(pdf_info_bits)
+
+    page_html = f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#750014">
+  <link rel="icon" href="assets/logos/mit_favicon.svg" type="image/svg+xml">
+  <link rel="canonical" href="{PAPER_LANDING_URL}">
+  <title>{PAPER_TITLE} (PDF) | MIT CSAIL CDFG</title>
+  <meta name="description" content="{html_escape(meta_description)}">
+
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="MIT CSAIL CDFG">
+  <meta property="og:title" content="{PAPER_TITLE}">
+  <meta property="og:description" content="{html_escape(meta_description)}">
+  <meta property="og:url" content="{PAPER_LANDING_URL}">
+  <meta name="twitter:card" content="summary">
+
+  <!-- Google Scholar / Highwire Press Citation Metadata -->
+  <meta name="citation_title" content="{PAPER_TITLE}">
+{author_meta_tags}
+  <meta name="citation_publication_date" content="{PAPER_PUB_DATE}">
+  <meta name="citation_online_date" content="{latest_slash}">
+  <meta name="citation_technical_report_institution" content="MIT CSAIL, Computational Design and Fabrication Group">
+  <meta name="citation_abstract_html_url" content="{PAPER_LANDING_URL}">
+  <meta name="citation_fulltext_html_url" content="{SITE_URL}">
+  <meta name="citation_pdf_url" content="{PDF_URL}">
+
+  <script type="application/ld+json">
+{json_ld}
+  </script>
+
+  <style>
+    :root {{
+      --mit-red: #750014;
+      --mit-red-dark: #58000f;
+      --ink: #212326;
+      --ink-muted: #596068;
+      --bg: #ffffff;
+      --box: #f4f6f9;
+      --border: #dfe3e8;
+    }}
+    * {{ box-sizing: border-box; }}
+    body {{
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Libertinus Serif", Georgia, "Times New Roman", serif;
+      line-height: 1.65;
+    }}
+    .wrap {{
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 2.2rem 1.25rem 3.5rem;
+    }}
+    .topbar {{
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      padding-bottom: 1rem;
+      margin-bottom: 1.5rem;
+      border-bottom: 1px solid var(--border);
+      font-family: "Libertinus Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 0.88rem;
+    }}
+    .topbar a {{
+      color: var(--mit-red);
+      text-decoration: none;
+      font-weight: 600;
+    }}
+    .topbar a:hover {{ text-decoration: underline; }}
+    .paper-card {{
+      background: var(--box);
+      border-left: 4px solid var(--mit-red);
+      border-radius: 8px;
+      padding: 1.6rem 1.75rem;
+    }}
+    h1 {{
+      margin: 0 0 0.75rem;
+      color: var(--mit-red);
+      font-family: "Libertinus Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 1.85rem;
+      line-height: 1.25;
+    }}
+    .authors {{
+      margin: 0 0 0.35rem;
+      font-family: "Libertinus Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-weight: 600;
+      font-size: 1rem;
+    }}
+    .affil, .meta-line {{
+      margin: 0 0 0.4rem;
+      color: var(--ink-muted);
+      font-size: 0.94rem;
+    }}
+    .actions {{
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      margin: 1.25rem 0 0.25rem;
+      font-family: "Libertinus Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }}
+    .btn {{
+      display: inline-block;
+      padding: 0.52rem 1.05rem;
+      border-radius: 999px;
+      border: 1.5px solid var(--border);
+      background: #fff;
+      color: var(--ink);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }}
+    .btn:hover {{ border-color: var(--mit-red); color: var(--mit-red); }}
+    .btn-primary {{
+      background: var(--mit-red);
+      border-color: var(--mit-red);
+      color: #fff;
+    }}
+    .btn-primary:hover {{ background: var(--mit-red-dark); border-color: var(--mit-red-dark); color: #fff; }}
+    h2 {{
+      margin: 1.85rem 0 0.6rem;
+      font-family: "Libertinus Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 1.2rem;
+      color: var(--ink);
+    }}
+    p {{ margin: 0 0 0.9rem; }}
+    .links-list {{
+      padding-left: 1.2rem;
+      margin: 0.4rem 0 0;
+    }}
+    .links-list li {{ margin-bottom: 0.35rem; }}
+    .links-list a {{ color: var(--mit-red); }}
+    pre {{
+      background: var(--box);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 1rem;
+      overflow-x: auto;
+      font-family: "Inconsolata", ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.85rem;
+      line-height: 1.45;
+    }}
+    footer {{
+      margin-top: 2.25rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border);
+      color: var(--ink-muted);
+      font-size: 0.88rem;
+    }}
+    footer a {{ color: var(--mit-red); }}
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <nav class="topbar" aria-label="Primary links">
+      <span><strong>MIT CSAIL CDFG</strong> · Living Survey Report</span>
+      <span>
+        <a href="./">Interactive Web Portal</a> ·
+        <a href="{PDF_FILENAME}">PDF ({html_escape(pdf_info_text)})</a> ·
+        <a href="{SURVEY_GITHUB_URL}">Survey GitHub</a> ·
+        <a href="{ARCHIVE_GITHUB_URL}">Case Archive</a>
+      </span>
+    </nav>
+
+    <article class="paper-card">
+      <h1>{PAPER_TITLE}</h1>
+      <p class="authors">{html_escape(authors_display)}</p>
+      <p class="affil">Computational Design and Fabrication Group (CDFG), MIT CSAIL</p>
+      <p class="meta-line">First released September 2026 · Updated {html_escape(month_year)} · Living survey ({html_escape(pdf_info_text)})</p>
+
+      <div class="actions">
+        <a class="btn btn-primary" href="{PDF_FILENAME}">Read Full PDF ({html_escape(pdf_info_text)})</a>
+        <a class="btn" href="{PDF_FILENAME}" download="{PDF_DOWNLOAD_NAME}">Download PDF</a>
+        <a class="btn" href="./">Open Interactive Survey</a>
+        <a class="btn" href="{SURVEY_GITHUB_URL}">GitHub (Survey &amp; PDF)</a>
+        <a class="btn" href="{ARCHIVE_GITHUB_URL}">GitHub (Case Archive)</a>
+      </div>
+    </article>
+
+    <section aria-labelledby="abstract-heading">
+      <h2 id="abstract-heading">Abstract</h2>
+      <p>{abstract_html}</p>
+    </section>
+
+    <section aria-labelledby="coverage-heading">
+      <h2 id="coverage-heading">Current Corpus and Links</h2>
+      <p>
+        This edition covers {CORPUS["posts"]} public posts grouped into {total_count} cases
+        ({m_count} in 3D modeling, {cad_count} in industrial design and CAD, {robot_count} in robot control,
+        {anim_count} in animation, and {re_count} in reverse engineering) alongside {n_suites} benchmark suites.
+        By public verifiability, {r1_count} cases provide runnable code (Rank 1), {r2_count} provide an interactive web link (Rank 2),
+        and {r3_count} provide demonstration media only (Rank 3).
+      </p>
+      <ul class="links-list">
+        <li><strong>Full Paper PDF:</strong> <a href="{PDF_URL}">{PDF_URL}</a></li>
+        <li><strong>Project Homepage (Interactive Paper, Benchmarks, Case Archive):</strong> <a href="{SITE_URL}">{SITE_URL}</a></li>
+        <li><strong>MIT-CDFG Survey Repository:</strong> <a href="{SURVEY_GITHUB_URL}">{SURVEY_GITHUB_URL}</a></li>
+        <li><strong>Open Case Archive Repository:</strong> <a href="{ARCHIVE_GITHUB_URL}">{ARCHIVE_GITHUB_URL}</a></li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="bibtex-heading">
+      <h2 id="bibtex-heading">BibTeX</h2>
+      <pre>@misc{{dou2026frontier3drobotics,
+  title={{On the Opportunities and Risks of Frontier Models for {{3D}} Modeling, Computational Design and Robotics}},
+  author={{Dou, Zhiyang and Meindl, Jamison and Watanabe, Akihisa and Deng, Anna and Huang, Tianyu and Sadalski, Igor and Liang, Harrison and Guo, Minghao and Jones, Benjamin Tod and Matusik, Wojciech}},
+  year={{2026}},
+  month={{September}},
+  howpublished={{Computational Design and Fabrication Group (CDFG), MIT CSAIL}},
+  url={{{SITE_URL}}},
+  note={{Living survey, updated {html_escape(month_year)}}}
+}}</pre>
+    </section>
+
+    <footer>
+      Computational Design and Fabrication Group (CDFG), MIT CSAIL ·
+      <a href="https://cdfg.csail.mit.edu/">Group Homepage</a> ·
+      <a href="./">Project Page</a> ·
+      <a href="{PDF_FILENAME}">Paper PDF</a> ·
+      <a href="{SURVEY_GITHUB_URL}">GitHub</a>
+    </footer>
+  </main>
+</body>
+</html>
+"""
+    out_path = os.path.join(WEBSITE_DIR, PAPER_LANDING_FILENAME)
+    with open(out_path, "w", encoding="utf-8") as f:
+        f.write(page_html)
+    print(f"{PAPER_LANDING_FILENAME} written ({len(page_html.encode('utf-8')):,} bytes)")
+
+
+def write_sitemap(latest_date_iso=None):
+    """sitemap.xml for search engines covering the portal, paper landing page, and PDF."""
+    date_str = latest_date_iso or get_latest_update_date()
+    lastmod = f"\n    <lastmod>{date_str}</lastmod>" if date_str else ""
+    urls = [SITE_URL]
+    if ENABLE_PDF_DOWNLOAD:
+        urls.extend([PAPER_LANDING_URL, PDF_URL])
+    entries = "".join(f"  <url>\n    <loc>{u}</loc>{lastmod}\n  </url>\n" for u in urls)
+    xml = (
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+        f"{entries}"
+        '</urlset>\n'
+    )
     with open(os.path.join(WEBSITE_DIR, "sitemap.xml"), "w", encoding="utf-8") as f:
         f.write(xml)
-    print("sitemap.xml written" + (f" (lastmod {max(dates)})" if dates else ""))
+    print(f"sitemap.xml written ({len(urls)} URLs, lastmod {date_str})")
+
+
+def write_robots():
+    content = (
+        "User-agent: *\n"
+        "Allow: /\n\n"
+        f"Sitemap: {SITE_URL}sitemap.xml\n"
+    )
+    with open(os.path.join(WEBSITE_DIR, "robots.txt"), "w", encoding="utf-8") as f:
+        f.write(content)
+    print("robots.txt written")
 
 if __name__ == "__main__":
     build_full_html()
