@@ -662,7 +662,7 @@ def build_appendix_c_html(bib_urls, gallery_items=None, intro_html="", caption_h
           <span class="callout-tag">Interactive Archive Explorer</span>
           <h4>Explore All {len(gallery_items)} Cases Filtered by Evidence Rank</h4>
         </div>
-        <p>In addition to the printed registry below, the web portal provides an interactive tile gallery with instant filtering by Evidence Rank (Rank 1 Code, Rank 2 Interactive, Rank 3 Demo Only), domain scope (3D, CAD, Robotics, Animation, Reverse Engineering), keyword search, and media lightboxes. All primary demonstration media, runnable reproduction harnesses, and benchmark datasets are publicly archived and continuously maintained in the companion open-source repository: <a href="https://github.com/Frank-ZY-Dou/awesome-ai-3d-modeling-robotics" target="_blank" rel="noopener noreferrer" style="color: var(--mit-red); font-weight: 600; text-decoration: underline;">Frank-ZY-Dou/awesome-ai-3d-modeling-robotics ↗</a>.</p>
+        <p>Alongside the table below, the Case Archive tab lets you filter all {len(gallery_items)} cases by Evidence Rank (Rank 1 Code, Rank 2 Interactive, Rank 3 Media Only), domain (3D, CAD, Robotics, Animation, Reverse Engineering), and keyword. Demo media, linked code, and benchmark tables are maintained at <a href="https://github.com/Frank-ZY-Dou/awesome-ai-3d-modeling-robotics" target="_blank" rel="noopener noreferrer" style="color: var(--mit-red); font-weight: 600; text-decoration: underline;">Frank-ZY-Dou/awesome-ai-3d-modeling-robotics ↗</a>.</p>
         <div style="display: flex; gap: 0.75rem; flex-wrap: wrap; margin-top: 0.75rem;">
           <button class="btn-callout-switch" onclick="switchView('view-gallery');">
             <span>Explore Cases in Interactive Gallery →</span>
@@ -2923,33 +2923,33 @@ def build_full_html():
         <!-- Metric Summary Cards -->
         <div class="stat-summary-grid">
           <div class="stat-card">
+            <div class="stat-val">{CORPUS["posts"]}</div>
+            <div class="stat-desc">Public Posts Audited</div>
+          </div>
+          <div class="stat-card">
             <div class="stat-val">{total_count}</div>
-            <div class="stat-desc">Archived Cases</div>
+            <div class="stat-desc">Archived Cases Across 5 Domains</div>
           </div>
           <div class="stat-card">
-            <div class="stat-val">5 Domains</div>
-            <div class="stat-desc">3D, CAD, Robotics, Animation, and Reverse Engineering</div>
+            <div class="stat-val">{n_suites}</div>
+            <div class="stat-desc">Benchmark Suites Tracked</div>
           </div>
           <div class="stat-card">
-            <div class="stat-val">95.9%</div>
-            <div class="stat-desc">BenchCAD Mean Voxel IoU (with tools)</div>
+            <div class="stat-val">84.8%</div>
+            <div class="stat-desc">Parametric CAD Bench v2 (100 FreeCAD Tasks)</div>
           </div>
           <div class="stat-card">
-            <div class="stat-val">0.902</div>
-            <div class="stat-desc">RoboPianist Twinkle Bimanual Note F1 Score</div>
+            <div class="stat-val">76.4</div>
+            <div class="stat-desc">BVB Live Leaderboard Top Score (Fable 5.2)</div>
           </div>
           <div class="stat-card">
             <div class="stat-val">28.97</div>
             <div class="stat-desc">RoboDojo-Sim Score (vs 1.13 GPT-5.5)</div>
           </div>
-          <div class="stat-card">
-            <div class="stat-val">73.3</div>
-            <div class="stat-desc">PhysBrain 1.5 Average Across 28 Embodied Tasks</div>
-          </div>
         </div>
 
         <!-- Domain Distribution Table -->
-        <h3 class="subsection-title">1. Domain Coverage &amp; Evidentiary Tier Distribution</h3>
+        <h3 class="subsection-title">1. Domain Coverage &amp; Evidence Distribution</h3>
         <div class="table-container">
         <table class="academic-table">
           <thead>
@@ -2958,7 +2958,7 @@ def build_full_html():
               <th>Cases</th>
               <th>Share</th>
               <th>Representative Targets / Workflows</th>
-              <th>Primary Evidentiary Tier</th>
+              <th>Evidence Status</th>
             </tr>
           </thead>
           <tbody>
@@ -3004,35 +3004,35 @@ def build_full_html():
         <!-- Benchmark Comparison Section (Dynamically generated from README) -->
         {benchmarks_section_html}
 
-        <!-- Evidentiary Standards for Claims -->
-        <h3 class="subsection-title" style="margin-top:2.5rem;">3. Four Evidentiary Standards for Empirical Claims</h3>
+        <!-- Evidence Levels for Claims -->
+        <h3 class="subsection-title" style="margin-top:2.5rem;">3. Four Evidence Levels for Claims</h3>
         <div class="tier-matrix-grid">
           <div class="tier-card t1">
-            <div class="tier-badge">Standard · Established</div>
-            <h4>Independently Reproduced with Open Code</h4>
-            <p>Verified by independent academic teams with open model weights, fixed API seeds, and deterministic evaluation scripts providing multi-seed confidence intervals (e.g., BVB, Parametric CAD Bench v2).</p>
+            <div class="tier-badge">Level · Established</div>
+            <h4>Independent Reproducible Benchmarks</h4>
+            <p>Tested on independent benchmarks with published protocols, graders, and fixed baselines (e.g., BVB, Parametric CAD Bench v2, RoboDojo).</p>
           </div>
           <div class="tier-card t2">
-            <div class="tier-badge">Standard · Partial</div>
-            <h4>Technical Reports & Disclosed Telemetry</h4>
-            <p>Conducted on standardized benchmarks and reported in vendor whitepapers or closed dashboards, but lacking full end-to-end rollouts or raw environment traces (e.g., PhysBrain 1.5, Blueprint-Bench 2).</p>
+            <div class="tier-badge">Level · Partial</div>
+            <h4>Constrained Conditions or Vendor Reports</h4>
+            <p>Shown under constrained setups, vendor self-reports, or closed dashboards without full rollouts or independent reruns (e.g., BenchCAD 2.1, PhysBrain 1.5, Blueprint-Bench 2).</p>
           </div>
           <div class="tier-card t3">
-            <div class="tier-badge">Standard · Not Established</div>
-            <h4>Single Social Media Demonstration Clips</h4>
-            <p>Curated single-take screen recordings lacking full prompt histories, retry attempts, and complete execution toolchains, subject to significant survivor and selection bias.</p>
+            <div class="tier-badge">Level · Not Established</div>
+            <h4>Unreproduced Clips or Conflicting Accounts</h4>
+            <p>Single-take recordings or incomplete accounts that omit prompts, retries, or full toolchains, leaving reliability and failure rates untested.</p>
           </div>
           <div class="tier-card t4">
-            <div class="tier-badge">Standard · Absent / Refuted</div>
-            <h4>Physical Transfer Failures & Safety Boundaries</h4>
-            <p>Direct deployment to physical hardware encountering operational bottlenecks: joint overheating, mechanical collisions, DFM tolerance failures, and RoboHarm physical safety refusal failures.</p>
+            <div class="tier-badge">Level · Absent</div>
+            <h4>No Published Benchmark Results</h4>
+            <p>Established benchmarks with no published results for the target model as of our review (e.g., BlenderGym, SGP-Bench, Text2CAD, EmbodiedBench, SIMPLER).</p>
           </div>
         </div>
       </div>
     </section>
 
     <!-- ====================================================================
-         VIEW 3: VISUAL CASE ARCHIVE ({total_count} Verified Showcases)
+         VIEW 3: VISUAL CASE ARCHIVE ({total_count} Cases)
          ==================================================================== -->
     <section id="view-gallery" class="view-panel" role="tabpanel" aria-labelledby="tab-view-gallery">
       <div class="gallery-page-layout">
@@ -3040,16 +3040,16 @@ def build_full_html():
         {gallery_sidebar_html}
 
         <div class="gallery-container">
-          <h2 class="panel-section-title">Visual Case Archive ({total_count} Verified Cases)</h2>
+          <h2 class="panel-section-title">Visual Case Archive ({total_count} Cases)</h2>
         <p class="panel-section-desc">
-          A systematic visual registry compiling all {total_count} multi-domain cases documented across the survey appendix. The underlying dataset and raw demonstration media are actively maintained in the open-source repository: <a href="https://github.com/Frank-ZY-Dou/awesome-ai-3d-modeling-robotics" target="_blank" rel="noopener noreferrer" style="color: var(--mit-red); font-weight: 600; text-decoration: underline;">Frank-ZY-Dou/awesome-ai-3d-modeling-robotics ↗</a>.
+          All {total_count} cases cataloged in the survey appendix. Source posts, demo media, and linked code repositories are maintained at <a href="https://github.com/Frank-ZY-Dou/awesome-ai-3d-modeling-robotics" target="_blank" rel="noopener noreferrer" style="color: var(--mit-red); font-weight: 600; text-decoration: underline;">Frank-ZY-Dou/awesome-ai-3d-modeling-robotics ↗</a>.
         </p>
 
-        <!-- Evidence Ranking & Reproducibility Protocol -->
+        <!-- Evidence Ranking by Public Verifiability -->
         <div class="ranking-protocol-section">
           <div class="ranking-protocol-header">
-            <h3 class="subsection-title" style="margin-bottom: 0.35rem;">Evidence Ranking &amp; Reproducibility Hierarchy</h3>
-            <p class="ranking-protocol-desc">A three-tier empirical audit protocol categorizing all {total_count} archived cases by verification depth, code availability, and runtime inspectability. Click any card below to filter the archive directly.</p>
+            <h3 class="subsection-title" style="margin-bottom: 0.35rem;">Evidence Ranking by Public Verifiability</h3>
+            <p class="ranking-protocol-desc">Every archived case is sorted into one of three tiers based on what an outside reader can run or inspect directly. Click any card below to filter the archive.</p>
           </div>
           
           <div class="ranking-rules-grid">
@@ -3060,11 +3060,11 @@ def build_full_html():
                 <span class="tier-tag-pill">Code Provided</span>
               </div>
               <h4 class="tier-card-title">Demo + Implementation Code</h4>
-              <p class="tier-card-desc">Cases providing both an execution demo and source code, Python scripts, CAD kernel harnesses, or GitHub repositories available for inspection and verification.</p>
+              <p class="tier-card-desc">Cases with both a demonstration and public source code, Python scripts, CAD kernel harnesses, or GitHub repositories available to inspect and run.</p>
               <ul class="tier-criteria-list">
-                <li><span class="check-icon">✓</span> Publicly accessible code repository / script</li>
-                <li><span class="check-icon">✓</span> Runnable CAD kernel or robot control harness</li>
-                <li><span class="check-icon">✓</span> Code provided for independent verification</li>
+                <li><span class="check-icon">✓</span> Public code repository or script</li>
+                <li><span class="check-icon">✓</span> Runnable CAD, 3D, or robot harness</li>
+                <li><span class="check-icon">✓</span> Code available for independent checks</li>
               </ul>
             </div>
 
@@ -3072,14 +3072,14 @@ def build_full_html():
             <div class="ranking-tier-card tier-2" role="button" tabindex="0" aria-pressed="false" data-rank="rank-2" onclick="selectRankCard('rank-2')" title="Click to filter by Rank 2 cases">
               <div class="tier-card-header">
                 <span class="tier-pill-badge pill-t2">RANK 2 · INTERMEDIATE</span>
-                <span class="tier-tag-pill">Interactive Verification</span>
+                <span class="tier-tag-pill">Interactive Demo</span>
               </div>
               <h4 class="tier-card-title">Demo + Interactive Web Link</h4>
-              <p class="tier-card-desc">Cases providing an execution demo accompanied by a live, inspectable web application, 3D interactive viewer, or public cloud CAD project link (e.g. Onshape, Godot, Three.js) for runtime inspection.</p>
+              <p class="tier-card-desc">Cases with a demonstration and a live web application, 3D viewer, or public cloud CAD link (e.g., Onshape, Godot, Three.js) that readers can inspect directly.</p>
               <ul class="tier-criteria-list">
-                <li><span class="check-icon">✓</span> Publicly reachable interactive URL / viewer</li>
-                <li><span class="check-icon">✓</span> Online model inspection or live interaction</li>
-                <li><span class="check-icon">✓</span> Direct user-driven runtime verification</li>
+                <li><span class="check-icon">✓</span> Publicly reachable interactive URL or viewer</li>
+                <li><span class="check-icon">✓</span> Live inspection of geometry or behavior</li>
+                <li><span class="check-icon">✓</span> Directly testable in the browser</li>
               </ul>
             </div>
 
@@ -3087,14 +3087,14 @@ def build_full_html():
             <div class="ranking-tier-card tier-3" role="button" tabindex="0" aria-pressed="false" data-rank="rank-3" onclick="selectRankCard('rank-3')" title="Click to filter by Rank 3 cases">
               <div class="tier-card-header">
                 <span class="tier-pill-badge pill-t3">RANK 3 · BASELINE</span>
-                <span class="tier-tag-pill">Demonstration Only</span>
+                <span class="tier-tag-pill">Media Only</span>
               </div>
               <h4 class="tier-card-title">Demonstration Media Only</h4>
-              <p class="tier-card-desc">Cases providing recorded video clips, animations, or screen captures without public code repositories or hosted interactive runtime environments. Retained for empirical capability scanning.</p>
+              <p class="tier-card-desc">Cases documented by recorded video, animations, or screenshots without public code or an interactive viewer. Retained to record reported capabilities.</p>
               <ul class="tier-criteria-list">
-                <li><span class="check-icon">✓</span> High-fidelity recorded demonstration media</li>
-                <li><span class="cross-icon">✗</span> No public code repository released</li>
-                <li><span class="cross-icon">✗</span> No hosted interactive environment available</li>
+                <li><span class="check-icon">✓</span> Recorded demonstration video or images</li>
+                <li><span class="cross-icon">✗</span> No public code repository</li>
+                <li><span class="cross-icon">✗</span> No hosted interactive viewer</li>
               </ul>
             </div>
           </div>
@@ -3163,7 +3163,7 @@ def build_full_html():
             <div class="gallery-sort-wrap" style="display: flex; align-items: center; gap: 0.5rem; font-family: var(--font-sans); font-size: 0.85rem;">
               <label for="gallery-sort" style="color: var(--ink-secondary); font-weight: 600;">Sort:</label>
               <select id="gallery-sort" onchange="sortGallery()" style="padding: 0.35rem 0.65rem; border-radius: 4px; border: 1px solid var(--border-subtle); background: var(--bg-surface); color: var(--ink-primary); font-family: var(--font-sans); font-size: 0.85rem; cursor: pointer;">
-                <option value="default">Curated Archive Order</option>
+                <option value="default">Archive Order</option>
                 <option value="rank">Evidence Rank (Rank 1 → 2 → 3)</option>
                 <option value="id">Case ID (A–Z)</option>
               </select>
@@ -3223,7 +3223,7 @@ def build_full_html():
       <div class="footer-stats-strip" id="footer-reads-badge" data-reads-state="loading" title="Loading shared read count">
         <span>Survey Reads: <strong id="footer-reads-count" class="reads-num">&mdash;</strong></span>
         <span style="opacity: 0.35;">·</span>
-        <span>Global Research Horizon Scan</span>
+        <span>MIT CSAIL CDFG Living Survey</span>
       </div>
     </footer>
 

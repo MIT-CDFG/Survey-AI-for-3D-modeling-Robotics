@@ -518,10 +518,10 @@ available claims alongside their execution environments, missing
 protocols, and reproducibility limits (Tables <a href="#tab:eval-3d" class="academic-ref-link">3</a>, <a href="#tab:eval-robot" class="academic-ref-link">4</a>, and <a href="#tab:speed" class="academic-ref-link">5</a>).
 While GPT-6 Astra is the most extensively documented system in this
 recent record, comparative evaluations against other frontier model
-families—including Anthropic Claude <a href="#ref-anthropic2024claude" class="citation-link" data-refs="ref-anthropic2024claude" title="[18] View in References">(Anthropic 2024)</a>, Google
+families, including Anthropic Claude <a href="#ref-anthropic2024claude" class="citation-link" data-refs="ref-anthropic2024claude" title="[18] View in References">(Anthropic 2024)</a>, Google
 Gemini <a href="#ref-geminiteam2024gemini" class="citation-link" data-refs="ref-geminiteam2024gemini" title="[108] View in References">(Gemini
 Team, Google 2023)</a>, xAI Grok <a href="#ref-xai2024grok" class="citation-link" data-refs="ref-xai2024grok" title="[369] View in References">(<span class="nocase">xAI</span> 2024)</a>,
-and Moonshot Kimi <a href="#ref-moonshot2024kimi" class="citation-link" data-refs="ref-moonshot2024kimi" title="[230] View in References">(Moonshot AI 2024)</a>—bound
+and Moonshot Kimi <a href="#ref-moonshot2024kimi" class="citation-link" data-refs="ref-moonshot2024kimi" title="[230] View in References">(Moonshot AI 2024)</a>, bound
 conclusions regarding frontier models generally.</p>
 <p><strong>Conventions.</strong> Two distinctions recur throughout this
 survey and shape how its results should be read. We use <em>harness</em>
@@ -867,32 +867,30 @@ workflows.</p>
 <h1 data-number="3" id="sec:technology"><span
 class="header-section-number">3</span> Harnesses, Tool Interfaces, and
 Feedback</h1>
-<p>We distinguish interface paradigms by the operations they expose to
-the model and the sensory or validation feedback they return; Table <a href="#tab:agentic-tools" class="academic-ref-link">1</a> summarizes the overarching
-agentic tool layer. Application access, robot interfaces, and operating
-regimes specify available operations; undocumented implementations
-remain outside this assessment. Direct operating-system computer use
-(e.g., Wolfe’s Blender session), structured tool servers exposing
-application APIs under the Model Context Protocol (e.g., Gray’s CGM
-kernel wrapper in Varghese’s session), and robotic motion harnesses
-(e.g., ENPIRE’s planning interface) expose fundamentally different
-action spaces and verification checks <span class="citation-group">(<a href="#ref-wolfe2026werewolf" class="citation-link" data-refs="ref-wolfe2026werewolf" title="[361] View in References">Wolfe
-2026</a>; <a href="#ref-varghese2026turbofan" class="citation-link" data-refs="ref-varghese2026turbofan" title="[349] View in References">Varghese 2026</a>; <a href="#ref-zhang2026enpirereply" class="citation-link" data-refs="ref-zhang2026enpirereply" title="[401] View in References">Zhang 2026a</a>)</span>. These architectural
-distinctions dictate which components must be held strictly constant in
-empirical evaluations.</p>
+<p>We distinguish interfaces by the operations they expose to the model
+and the sensory or validation feedback they return; Table <a href="#tab:agentic-tools" class="academic-ref-link">1</a> summarizes the tool layer in
+the archive. Application access, robot interfaces, and operating regimes
+specify available operations; undocumented implementations remain
+outside this assessment. Direct operating-system computer use (e.g.,
+Wolfe’s Blender session), structured tool servers exposing application
+APIs under the Model Context Protocol (e.g., Gray’s CGM kernel wrapper
+in Varghese’s session), and robotic motion harnesses (e.g., ENPIRE’s
+planning interface) expose different action spaces and checks <span class="citation-group">(<a href="#ref-wolfe2026werewolf" class="citation-link" data-refs="ref-wolfe2026werewolf" title="[361] View in References">Wolfe
+2026</a>; <a href="#ref-varghese2026turbofan" class="citation-link" data-refs="ref-varghese2026turbofan" title="[349] View in References">Varghese 2026</a>; <a href="#ref-zhang2026enpirereply" class="citation-link" data-refs="ref-zhang2026enpirereply" title="[401] View in References">Zhang 2026a</a>)</span>. These differences determine
+which components must be held constant in an evaluation.</p>
 <h2 data-number="3.1" id="sec:tech-applications"><span
 class="header-section-number">3.1</span> Application interfaces:
 Computer use, MCP, and tool servers</h2>
 <p><span id="sec:tech-computer-use"
 data-label="sec:tech-computer-use"></span></p>
-<p>Models interface with software applications through three distinct
-modalities: operating an application directly via graphical user
-interfaces (computer use), invoking exposed application programming
-interfaces (tool servers and MCP), or authoring standalone code/scripts
-for offline execution and import. Each route establishes a distinct
-division of labor between the model and the target application. Wolfe
-describes GPT-6 Astra directly manipulating Blender’s interface to
-construct a humanoid character <a href="#ref-wolfe2026werewolf" class="citation-link" data-refs="ref-wolfe2026werewolf" title="[361] View in References">(Wolfe 2026)</a>. Davis reports
+<p>Models interface with software applications through three routes:
+operating an application directly via graphical user interfaces
+(computer use), invoking exposed application programming interfaces
+(tool servers and MCP), or authoring standalone code/scripts for offline
+execution and import. Each route establishes a distinct division of
+labor between the model and the target application. Wolfe describes
+GPT-6 Astra directly manipulating Blender’s interface to construct a
+humanoid character <a href="#ref-wolfe2026werewolf" class="citation-link" data-refs="ref-wolfe2026werewolf" title="[361] View in References">(Wolfe 2026)</a>. Davis reports
 automated timeline management, clip placement, and color grading in
 Final Cut Pro via desktop automation, “just clicking stuff how I would”,
 alongside Affinity Photo selections and Blender modeling <a href="#ref-davis2026ship" class="citation-link" data-refs="ref-davis2026ship" title="[68] View in References">(Davis 2026)</a>. The
@@ -920,7 +918,7 @@ scheduling timeline motion <span class="citation-group">(<a href="#ref-shiker20
 confirm topological integrity <a href="#ref-varghese2026turbofan" class="citation-link" data-refs="ref-varghese2026turbofan" title="[349] View in References">(Varghese 2026)</a>, MecAgent’s
 multi-body assemblies lack independent engineering stress-tests in the
 public record, and existing commercial reports withhold low-level
-harness schemas required for rigorous replication.</p>
+harness schemas needed for independent replication.</p>
 <p>Hyper3D by Deemos reports full procedural town construction from a
 single text prompt, delegating high-level spatial planning to the Jev
 world builder while routing asset generation to HYPER3D via an MCP
@@ -939,9 +937,9 @@ the local machine directly <a href="#ref-wolff2026datacenter" class="citation-l
 Developers creator account, Ricouard combines model-generated Blender
 Python scripts, offline background rendering, and visual inspection,
 supplemented by curated Poly Haven <a href="#ref-polyhaven" class="citation-link" data-refs="ref-polyhaven" title="[257] View in References">(Poly Haven 2026)</a> assets and human
-review <a href="#ref-ricouard2026architectural" class="citation-link" data-refs="ref-ricouard2026architectural" title="[273] View in References">(Ricouard 2026a)</a>. A
-rigorous evaluation must therefore separate the quality of the generated
-project from the operational harness used to produce it.</p>
+review <a href="#ref-ricouard2026architectural" class="citation-link" data-refs="ref-ricouard2026architectural" title="[273] View in References">(Ricouard 2026a)</a>. An
+evaluation must therefore separate the quality of the generated project
+from the operational harness used to produce it.</p>
 <h4>The agentic tool
 layer.</h4>
 <p>The archive encompasses MCP servers across 3D and CAD suites, native
@@ -953,13 +951,12 @@ skills for boundary-representation solid synthesis with
 OpenCASCADE/cadgen, automated 2D engineering drafting, multi-process
 design-for-manufacturing (DFM) rule audits, and kinematic compilation to
 URDF, SRDF, and SDF formats <a href="#ref-fitzgerald2026texttocad" class="citation-link" data-refs="ref-fitzgerald2026texttocad" title="[98] View in References">(Fitzgerald 2026b)</a>. As
-specialist tools assume greater generative responsibility, observed
-performance reflects the joint synergy between model and harness; any
-empirical capability claim must explicitly report the toolchain
-alongside model identifiers. This attribution formalizes the
-model-versus-harness distinction (Section <a href="#sec:eval-attribution" class="academic-ref-link">5.6</a>), ensuring that evaluation
-metrics reflect true model generalization rather than bespoke harness
-engineering.</p>
+specialist tools take on more of the generation work, observed
+performance reflects both the model and the harness, so reports must
+state the toolchain alongside the model version. This attribution
+formalizes the model-versus-harness distinction (Section <a href="#sec:eval-attribution" class="academic-ref-link">5.6</a>), so that evaluation
+metrics reflect model behavior rather than harness engineering
+alone.</p>
 <div class="academic-table-card" id="tab:agentic-tools">
   <div class="table-caption"><strong>Table 1:</strong> The agentic tool layer in the archive. Representative examples
 grouped by kind; HYPER3D Agentic Mode is a tooling announcement, not an
@@ -1063,17 +1060,17 @@ harness <a href="#ref-zhang2026gpt6astrarobodojo" class="citation-link" data-re
 Local lower-level controllers interpolate these targets into smooth
 joint-space trajectories, while permitting the model to request episode
 termination <a href="#ref-zhang2026gpt6astrarobodojo" class="citation-link" data-refs="ref-zhang2026gpt6astrarobodojo" title="[403] View in References">(W. Zhang et al. 2026)</a>.
-This intermediate harness layer provides an essential locus for
-enforcing software safety interlocks, joint velocity limits, and
-real-time execution logging to mitigate physical damage, as motivated by
-safety evaluations in RoboHarm and recent AI security incidents <span class="citation-group">(<a href="#ref-aisi2026cyberincident" class="citation-link" data-refs="ref-aisi2026cyberincident" title="[341] View in References">UK AI Security
-Institute 2026</a>; <a href="#ref-robocurve2026roboharm" class="citation-link" data-refs="ref-robocurve2026roboharm" title="[318] View in References">E. Sun et al. 2026a</a>)</span>. Crucially, high-level model
-decision frequencies (typically 0.1–1 Hz) and lower-level actuator
-control rates (typically 50–500 Hz) operate on vastly different
-timescales, demanding separate latency measurements (Section <a href="#sec:risk-speed" class="academic-ref-link">7.2</a>).</p>
+This intermediate harness layer is where software safety interlocks,
+joint velocity limits, and real-time execution logs must run to prevent
+physical damage, as motivated by safety evaluations in RoboHarm and
+recent AI security incidents <span class="citation-group">(<a href="#ref-aisi2026cyberincident" class="citation-link" data-refs="ref-aisi2026cyberincident" title="[341] View in References">UK AI Security
+Institute 2026</a>; <a href="#ref-robocurve2026roboharm" class="citation-link" data-refs="ref-robocurve2026roboharm" title="[318] View in References">E. Sun et al. 2026a</a>)</span>. High-level model decision
+frequencies (typically 0.1–1 Hz) and lower-level actuator control rates
+(typically 50–500 Hz) run on different timescales and require separate
+latency measurements (Section <a href="#sec:risk-speed" class="academic-ref-link">7.2</a>).</p>
 <p>Beyond direct target command, hybrid architectures position the
-frontier model as a high-level cognitive supervisor over an underlying
-policy. For example, Su et al. <a href="#ref-su2026gptaspolicy" class="citation-link" data-refs="ref-su2026gptaspolicy" title="[314] View in References">(Su et al. 2026)</a> employ GPT-6
+frontier model as a high-level supervisor over an underlying policy. For
+example, Su et al. <a href="#ref-su2026gptaspolicy" class="citation-link" data-refs="ref-su2026gptaspolicy" title="[314] View in References">(Su et al. 2026)</a> employ GPT-6
 Astra to monitor continuous action streams from the learned <span
 class="math inline"><em>π</em><sub>0.5</sub></span> policy, selectively
 intervening when goal deviations or execution failures are
@@ -1081,7 +1078,7 @@ detected <a href="#ref-pi2025pi05" class="citation-link" data-refs="ref-pi2025p
 Intelligence et al. 2025)</a>. Quantifying the efficacy of such
 hybrid systems requires tracking intervention frequencies alongside
 baseline policy success. Alternatively, in programmatic control
-paradigms like RoboPianist and Drone-Bench, models author parameterized
+workflows like RoboPianist and Drone-Bench, models author parameterized
 control code that is evaluated offline prior to deployment <span class="citation-group">(<a href="#ref-zhang2026gpt6astrarobodojo" class="citation-link" data-refs="ref-zhang2026gpt6astrarobodojo" title="[403] View in References">W.
 Zhang et al. 2026</a>; <a href="#ref-andonlabs2026dronebench" class="citation-link" data-refs="ref-andonlabs2026dronebench" title="[17] View in References">Andon Labs 2026e</a>)</span>. This design decouples
 test-time model computation from actual hardware execution speed.</p>
@@ -1119,7 +1116,7 @@ draws the loop and the checks that close it in each domain. The kitchen
 digital-twin pipeline by Dou <a href="#ref-dou2026kitchentwin" class="citation-link" data-refs="ref-dou2026kitchentwin" title="[76] View in References">(Dou 2026b)</a> runs offline but
 produces scene assets rather than a controller; Goldberg’s
 Graph-as-Policy (GaP) <a href="#ref-graphaspolicy" class="citation-link" data-refs="ref-graphaspolicy" title="[53] View in References">(K. Chen et al. 2026)</a> controller and
-Zhu’s pen-spinning policy utilize offline development <span class="citation-group">(<a href="#ref-zhu2026penspinning" class="citation-link" data-refs="ref-zhu2026penspinning" title="[412] View in References">Zhu 2026b</a>;
+Zhu’s pen-spinning policy use offline development <span class="citation-group">(<a href="#ref-zhu2026penspinning" class="citation-link" data-refs="ref-zhu2026penspinning" title="[412] View in References">Zhu 2026b</a>;
 <a href="#ref-goldberg2026agenticrobotics" class="citation-link" data-refs="ref-goldberg2026agenticrobotics" title="[114] View in References">Goldberg 2026a</a>)</span>. Conversely, ENPIRE and the pen-pickup experiment
 by Dou <a href="#ref-dou2026so101pen" class="citation-link" data-refs="ref-dou2026so101pen" title="[77] View in References">(Dou
 2026c)</a> operate via online action selection <a href="#ref-xiao2026camerarate" class="citation-link" data-refs="ref-xiao2026camerarate" title="[371] View in References">(Xiao 2026b)</a>. Isola categorizes
@@ -2864,14 +2861,14 @@ on the same rig <a href="#ref-menon2026astrarobotarms" class="citation-link" da
 successful motions <span class="citation-group">(<a href="#ref-nichol2026so101" class="citation-link" data-refs="ref-nichol2026so101" title="[235] View in References">Nichol
 2026a</a>, <a href="#ref-nichol2026unreachable" class="citation-link" data-refs="ref-nichol2026unreachable" title="[236] View in References">2026b</a>; <a href="#ref-dou2026so101pen" class="citation-link" data-refs="ref-dou2026so101pen" title="[77] View in References">Dou 2026c</a>)</span>. In one SO-101 <a href="#ref-soarm100" class="citation-link" data-refs="ref-soarm100" title="[331] View in References">(The Robot Studio 2026)</a> sequence, dumping
 blocks before the next pickup moved them, and the last block ended up
-out of reach. The pen-pickup experiment reported by Dou <a href="#ref-dou2026so101pen" class="citation-link" data-refs="ref-dou2026so101pen" title="[77] View in References">(Dou 2026c)</a>
-leverages xhigh reasoning effort, a static third-person RGB camera, and
-modular kinematics and coordinate-transform routines; a single
-successful pickup required approximately 22 minutes of elapsed
-execution. The author notes that quasi-static movement makes
-manipulation easier by removing most of the dynamics, at the expense of
-operational speed. Neither evaluation reports a completion distribution
-across varied spatial poses or execution velocities.</p>
+out of reach. The pen-pickup experiment reported by Dou <a href="#ref-dou2026so101pen" class="citation-link" data-refs="ref-dou2026so101pen" title="[77] View in References">(Dou 2026c)</a> uses
+xhigh reasoning effort, a static third-person RGB camera, and modular
+kinematics and coordinate-transform routines; a single successful pickup
+required approximately 22 minutes of elapsed execution. The author notes
+that quasi-static movement makes manipulation easier by removing most of
+the dynamics, at the expense of operational speed. Neither evaluation
+reports a completion distribution across varied spatial poses or
+execution velocities.</p>
 <h4>Bimanual tasks.</h4>
 <p>Bimanual trials often record intermediate progress without task
 completion. StationeryBench’s five desk tasks involve a marker, paper
@@ -3321,10 +3318,10 @@ generated sneaker video <a href="#ref-floraai2026animation" class="citation-lin
 camera trajectories via Blender MCP as a reference for AI video
 generation with MiniMax H3 and Magnific <a href="#ref-lew2026blender" class="citation-link" data-refs="ref-lew2026blender" title="[180] View in References">(Lew 2026)</a>, Ameen directs camera
 framing and keypress timing in Codex for product film animatics <a href="#ref-ameen2026previsualization" class="citation-link" data-refs="ref-ameen2026previsualization" title="[11] View in References">(Ameen
-2026)</a>, and PixVerse utilizes stylized martial-arts motion
-references to constrain generative character video <a href="#ref-pixverse2026reference" class="citation-link" data-refs="ref-pixverse2026reference" title="[256] View in References">(PixVerse
-2026)</a>. The authors report that these 3D layouts help keep
-generated video consistent, though none measures the improvement.</p>
+2026)</a>, and PixVerse uses stylized martial-arts motion references
+to constrain generative character video <a href="#ref-pixverse2026reference" class="citation-link" data-refs="ref-pixverse2026reference" title="[256] View in References">(PixVerse 2026)</a>. The authors
+report that these 3D layouts help keep generated video consistent,
+though none measures the improvement.</p>
 <h4>Conclusion.</h4>
 <p>Animation follows the same pattern as 3D modeling: models direct
 motion and write scripts, while external software handles time-stepping,
@@ -6009,9 +6006,9 @@ Robotics 2026d</a>, <a href="#ref-manda2026real2simthread" class="citation-link"
 reconstructed into NVIDIA Isaac Sim assets across five frontier systems
 (GPT-6 Astra, Opus 5.5, Fable 5.1, GPT-6 Sol, and Gemini 3.8 Flash),
 demonstrating sub-<span class="math inline">1%</span> dimensional
-agreement on a soda can while showing that functional articulation—such
-as linking corkscrew wings to an internal drivetrain—remains fragile; of
-the three models tested on the corkscrew, only Fable 5.1 linked the
+agreement on a soda can while showing that functional articulation, such
+as linking corkscrew wings to an internal drivetrain, remains fragile;
+of the three models tested on the corkscrew, only Fable 5.1 linked the
 wings (Figure <a href="#fig:eval-real2sim" class="academic-ref-link">13</a>).</p>
 
     <figure class="academic-figure figure-main" id="fig:eval-real2sim">
@@ -7915,12 +7912,12 @@ than eliminated jobs <a href="#ref-gmyrek2025jobs" class="citation-link" data-r
 used, what sources they drew on, and which steps were independently
 verified. Curricula should shift emphasis from routine drafting toward
 evaluation, specification, and verification, while preserving unassisted
-problem solving through “manual gates” <a href="#ref-mitchell2026engineerskills" class="citation-link" data-refs="ref-mitchell2026engineerskills" title="[225] View in References">(Mitchell
-2026)</a>—deliberate checkpoints where students must model, trace
-root causes, or debug without AI assistance before consulting models.
-Evaluations should report efficiency and hardware requirements alongside
-results, and productivity studies should measure expert hours per
-validated deliverable rather than task exposure (Section <a href="#sec:recommendations" class="academic-ref-link">8</a>).</p>
+problem solving through “manual gates” <a href="#ref-mitchell2026engineerskills" class="citation-link" data-refs="ref-mitchell2026engineerskills" title="[225] View in References">(Mitchell 2026)</a>,
+checkpoints where students must model, trace root causes, or debug
+without AI assistance before consulting models. Evaluations should
+report efficiency and hardware requirements alongside results, and
+productivity studies should measure expert hours per validated
+deliverable rather than task exposure (Section <a href="#sec:recommendations" class="academic-ref-link">8</a>).</p>
 <h2 data-number="7.7" id="sec:risk-assessment"><span
 class="header-section-number">7.7</span> Limitations of this
 assessment</h2>
@@ -8074,15 +8071,16 @@ completion.</p>
 <h1 data-number="9" id="sec:conclusion"><span
 class="header-section-number">9</span> Conclusion</h1>
 <p>This survey has examined how frontier models are being used across 3D
-modeling, computer-aided design, and robotics, drawing on 1903 public
-posts describing 789 cases together with the benchmark evaluations
-available for them. The central development is a change in the form of
-model output: rather than images or fused meshes, current models produce
-artifacts in the formats engineers use, including editable Blender
-scenes, parametric CAD assemblies, and controllers that run on physical
-robots. The record supports three findings. First, frontier models are
-now effective drafting tools for 3D and CAD work, with measurable gains
-on benchmarks that hold the harness fixed <span class="citation-group">(<a href="#ref-parametric2026cadbenchv2" class="citation-link" data-refs="ref-parametric2026cadbenchv2" title="[251] View in References">Parametric CAD Bench
+modeling, computer-aided design, robotics, animation, and reverse
+engineering, drawing on 1903 public posts describing 789 cases together
+with the benchmark evaluations available for them. The central
+development is a change in the form of model output: rather than images
+or fused meshes, current models produce artifacts in the formats
+engineers use, including editable Blender scenes, parametric CAD
+assemblies, and controllers that run on physical robots. The record
+supports three findings. First, frontier models are now effective
+drafting tools for 3D and CAD work, with measurable gains on benchmarks
+that hold the harness fixed <span class="citation-group">(<a href="#ref-parametric2026cadbenchv2" class="citation-link" data-refs="ref-parametric2026cadbenchv2" title="[251] View in References">Parametric CAD Bench
 2026</a>; <a href="#ref-tang2026bvb" class="citation-link" data-refs="ref-tang2026bvb" title="[326] View in References">Y. Y. Tang, Shimada, et al. 2026</a>)</span>. Second, in robotics they
 are most effective in offline development, where they write controllers
 that subsequently run locally on the robot; in online operation, they
@@ -8113,8 +8111,8 @@ once failed attempts and human effort are counted (Sections <a href="#sec:risk-e
 On StationeryBench, for example, high intermediate progress rarely
 becomes task completion <a href="#ref-zhang2026stationerybench" class="citation-link" data-refs="ref-zhang2026stationerybench" title="[407] View in References">(Z. J. Zhang et al. 2026)</a>.
 Most outputs still need expert checking and repair, most cases are
-demonstrated rather than reproduced, and most evidence concerns GPT-6
-Astra (Section <a href="#sec:risk-assessment" class="academic-ref-link">7.7</a>).</p>
+demonstrated rather than reproduced, and GPT-6 Astra appears in more
+cases than any other model (Section <a href="#sec:risk-assessment" class="academic-ref-link">7.7</a>).</p>
 <div class="keybox">
 <h3 class="keybox-title">Open questions</h3>
 <ol>
@@ -8151,55 +8149,45 @@ produce to what their outputs can be shown to do.</p>
 <h1 data-number="10" id="sec:intro-methods"><span id="sec:intro-scope"></span><span
 class="header-section-number">10</span> Materials and methods</h1>
 
-<p>This assessment is grounded in a systematic, list-based curation and
-empirical audit of public reports spanning 3D scene generation,
-computer-aided design (CAD), robotic manipulation, procedural animation,
-and reverse engineering. The archival search captured recent public
-posts, technical reports, and benchmark evaluations across X, LinkedIn,
-YouTube, Bilibili, Reddit, Hacker News, and itch.io, covering emerging
-foundation model release windows. Inclusion required either: (1) a
-primary source attributing a concrete 3D artifact, CAD model,
-physical/simulated robot trajectory, or reverse-engineered program, file
-format, or device interface to the model, or (2) a formal benchmark
-evaluation with a disclosed execution interface and quantitative
-outcome. Purely promotional announcements, general product tutorials,
-and unverified roundups lacking demonstrable technical artifacts were
-excluded. Non-public communications and platforms outside the designated
-search protocol (such as Rednote) were strictly excluded.</p>
-<p>To capture the rapid, decentralized dissemination of frontier model
-developments across public engineering communities, the curation
-workflow combined targeted keyword search with AI-assisted discovery:
-compilers utilized frontier reasoning assistants (including GPT Pro and
-Claude) to surface candidate developer threads, query technical keywords
-across distributed repositories, and trace cross-platform repost
-networks. Archival curators then followed these candidate references to
-verify primary source repositories, developer threads, arXiv preprints,
-benchmark leaderboards, and vendor documentation <a href="#ref-dou2026awesomeastra" class="citation-link" data-refs="ref-dou2026awesomeastra" title="[75] View in References">(Dou 2026a)</a>. The companion
-repository <a href="#ref-dou2026awesomeastra" class="citation-link" data-refs="ref-dou2026awesomeastra" title="[75] View in References">(Dou
-2026a)</a> expands this corpus to 789 curated cases across five
-primary capability domains (478 in 3D modeling, 55 in industrial design
-and CAD, 122 in robot control, 122 in animation and dynamic motion, and
-12 in reverse engineering), paired with 105 quantitative benchmark
-suites. This protocol does not represent an automated platform-wide
-query or random probability sample; rather, it provides a curated
-natural experiment capturing early technical adoption across diverse
-domain specialists.</p>
+<p>This assessment is based on a list-based collection and review of
+public reports spanning 3D scene generation, computer-aided design
+(CAD), robotic manipulation, procedural animation, and reverse
+engineering. The archival search captured recent public posts, technical
+reports, and benchmark evaluations across X, LinkedIn, YouTube,
+Bilibili, Reddit, Hacker News, and itch.io, covering emerging foundation
+model release windows. Inclusion required either: (1) a primary source
+attributing a concrete 3D artifact, CAD model, physical/simulated robot
+trajectory, or reverse-engineered program, file format, or device
+interface to the model, or (2) a formal benchmark evaluation with a
+disclosed execution interface and quantitative outcome. Purely
+promotional announcements, general product tutorials, and unverified
+roundups lacking demonstrable technical artifacts were excluded.
+Non-public communications and platforms outside the search protocol
+(such as Rednote) were excluded.</p>
+<p>Because public posts appear across many platforms quickly, we
+combined keyword search with AI-assisted discovery: compilers used
+reasoning assistants (including GPT Pro and Claude) to find candidate
+threads, search repositories, and trace cross-platform reposts. Curators
+then opened each primary source to verify the repository, thread, arXiv
+preprint, benchmark leaderboard, or vendor documentation <a href="#ref-dou2026awesomeastra" class="citation-link" data-refs="ref-dou2026awesomeastra" title="[75] View in References">(Dou 2026a)</a>.
+The companion repository <a href="#ref-dou2026awesomeastra" class="citation-link" data-refs="ref-dou2026awesomeastra" title="[75] View in References">(Dou 2026a)</a> holds 789 cases
+across five domains (478 in 3D modeling, 55 in industrial design and
+CAD, 122 in robot control, 122 in animation and dynamic motion, and 12
+in reverse engineering), alongside 105 benchmark suites. This collection
+is not a random sample or an automated platform-wide scrape; it is a
+maintained observational record of early technical use.</p>
 <h4>Methodological framing:
 The archive as a distributed user study.</h4>
-<p>We analyze the corpus as a large-scale, crowdsourced natural
-experiment. This methodology captures open-ended participation across
-self-selected tasks, documenting real-world implementation barriers,
-toolchain friction, and repair patterns at an empirical scale beyond
-what controlled laboratory user studies can achieve in early adoption
-phases. It is specifically suited to observing where independent
-engineering teams converge in capability assessments, what edge cases
-cause failure, and how much human repair is required to achieve
-functional deliverables. Conversely, population-wide success rates,
-controlled ablation baselines, and true incident frequencies lie outside
-the measurement scope of voluntary showcases. In this survey,
-qualitative practitioner impressions are explicitly presented as
-subjective reports, whereas all quantitative performance metrics derive
-strictly from formal benchmarks with published evaluation protocols.</p>
+<p>We read the corpus as an observational record of real-world trials.
+Independent practitioners test models on self-selected tasks, exposing
+implementation barriers, toolchain friction, and manual repair patterns
+at a breadth that early laboratory studies rarely reach. This record
+shows where practitioners converge on what works, what edge cases fail,
+and how much human repair a usable result takes. It cannot estimate
+population-wide success rates, controlled ablation baselines, or true
+incident frequencies. In this survey, qualitative practitioner
+impressions are reported as subjective accounts, and quantitative scores
+come from benchmarks with published protocols.</p>
 <h4>Corpus taxonomy and
 indexing hierarchy.</h4>
 <p>A <em>post</em> is defined as a unique, permanent source URL. A
@@ -8242,48 +8230,42 @@ capability domains: 3D modeling (478 cases), industrial design and CAD
 cases), and reverse engineering (12 cases).</p>
 <h4>Evidence ranking and
 reproducibility hierarchy.</h4>
-<p>To provide practitioners and researchers with unambiguous visibility
-into which findings can be independently executed versus which represent
-unverified visual demonstrations, we classify all 789 cases under a
-three-tier reproducibility protocol:</p>
+<p>To separate results that readers can run or inspect directly from
+visual demonstrations alone, we sort all 789 cases into three tiers:</p>
 <ul>
 <li><p><strong>Rank 1 (Highest · Code Provided, 194 cases)</strong>:
-Cases providing both an execution demo and source code, Python scripts,
-CAD kernel harnesses, or public GitHub repositories available for
-inspection and verification.</p></li>
+Cases with both a demonstration and public source code, Python scripts,
+CAD kernel harnesses, or GitHub repositories for inspection and
+testing.</p></li>
 <li><p><strong>Rank 2 (Intermediate · Interactive Verification, 198
-cases)</strong>: Cases providing an execution demo accompanied by a
-live, inspectable web application, 3D interactive viewer, or public
-cloud CAD project link (e.g., Onshape, Twigl, ChatGPT Sites) for direct
-runtime inspection.</p></li>
+cases)</strong>: Cases with a demonstration and a live web application,
+3D viewer, or public cloud CAD project link (e.g., Onshape, Twigl,
+ChatGPT Sites) that readers can inspect directly.</p></li>
 <li><p><strong>Rank 3 (Baseline · Demonstration Only, 397
-cases)</strong>: Recorded demonstration media, animations, or screen
-captures without public code repositories or hosted interactive runtime
-environments, retained for empirical horizon scanning.</p></li>
+cases)</strong>: Recorded video, animations, or screenshots without
+public code or an interactive viewer, retained to record reported
+capabilities.</p></li>
 </ul>
 <h4>Verification protocol and
 evidentiary standards.</h4>
-<p>We systematically audited reported claims and empirical figures
-against accessible primary documentation, source tables, and code
-repositories. In Tables <a href="#tab:eval-3d" class="academic-ref-link">3</a> and <a href="#tab:eval-robot" class="academic-ref-link">4</a>,
-explicit columns document evaluation protocols, sample sizes, and
-missing denominators, explicitly noting where figures rely on vendor
-self-reports, leaderboard snapshots, or project READMEs; similarly, Table <a href="#tab:speed" class="academic-ref-link">5</a> provides itemized accounting
-denominators for all latency and cost metrics.</p>
-<p>To ensure epistemic rigor, this assessment adheres to four
-standardized evidential designations:</p>
+<p>We checked reported claims and figures against primary documentation,
+source tables, and code repositories. In Tables <a href="#tab:eval-3d" class="academic-ref-link">3</a> and <a href="#tab:eval-robot" class="academic-ref-link">4</a>,
+dedicated columns record evaluation protocols, sample sizes, and missing
+denominators, noting where figures come from vendor reports, leaderboard
+snapshots, or project READMEs; Table <a href="#tab:speed" class="academic-ref-link">5</a> records
+the matching denominators for latency and cost figures.</p>
+<p>We label claims with four evidence levels:</p>
 <ul>
-<li><p><strong>Established</strong>: A capability or safety property
-rigorously validated by an independent, reproducible benchmark with
-published protocols and fixed baselines.</p></li>
-<li><p><strong>Partial</strong>: A capability demonstrated under
-constrained or non-representative operating conditions, where key
-dependencies or failure modes remain unaddressed.</p></li>
-<li><p><strong>Not Established</strong>: A claim where accessible source
-evidence is conflicting, unverified, or methodologically insufficient to
-support the asserted property.</p></li>
-<li><p><strong>Absent</strong>: The explicit lack of published results
-in a designated benchmark suite during verified audits.</p></li>
+<li><p><strong>Established</strong>: Tested by an independent,
+reproducible benchmark with published protocols and fixed
+baselines.</p></li>
+<li><p><strong>Partial</strong>: Shown under constrained or
+non-representative conditions, with key dependencies or failure modes
+still untested.</p></li>
+<li><p><strong>Not Established</strong>: Conflicting, unverified, or too
+incomplete to support the claim.</p></li>
+<li><p><strong>Absent</strong>: No published results for that model
+exist in the benchmark suite as of our review.</p></li>
 </ul>
 <p>Non-English source materials (Japanese and Chinese) were examined via
 verified translation, with original text preserved in source
@@ -8293,13 +8275,13 @@ class="nocase">@aigeboku</span> 2026</a>; <a href="#ref-pepperien2026character" 
 2026</a>)</span>.</p>
 <h4>Code and artifact
 audit.</h4>
-<p>We recently audited candidate code repositories linked from posts and
-technical papers, validating repository existence, software licenses,
-README documentation, and component alignment. Verified code releases
-exist for 194 cases across concrete demonstrations and benchmark
-evaluation suites. These include public evaluation harnesses, simulation
-environments, and grading scripts, without implying permissive
-open-source licenses or complete autonomous execution pipelines.</p>
+<p>We audited the code repositories linked from posts and papers,
+checking repository availability, licenses, documentation, and whether
+the released files match the reported demo. Verified code releases exist
+for 194 cases across demonstrations and benchmarks. These include public
+evaluation harnesses, simulation environments, and grading scripts,
+without implying permissive open-source licenses or complete autonomous
+execution pipelines.</p>
 <p>Our empirical corpus is actively maintained to track recent
 developments. Detailed preservation notes, licensing audits, and
 archival limitations are compiled in Section <a href="#sec:risk-assessment" class="academic-ref-link">7.7</a> and Appendix <a href="#app:archive-notes" class="academic-ref-link">B</a>,
@@ -9593,7 +9575,7 @@ sources.</p>
           <span class="callout-tag">Interactive Archive Explorer</span>
           <h4>Explore All 789 Cases Filtered by Evidence Rank</h4>
         </div>
-        <p>In addition to the printed registry below, the web portal provides an interactive tile gallery with instant filtering by Evidence Rank (Rank 1 Code, Rank 2 Interactive, Rank 3 Demo Only), domain scope (3D, CAD, Robotics, Animation, Reverse Engineering), keyword search, and media lightboxes. All primary demonstration media, runnable reproduction harnesses, and benchmark datasets are publicly archived and continuously maintained in the companion open-source repository: <a href="https://github.com/Frank-ZY-Dou/awesome-ai-3d-modeling-robotics" target="_blank" rel="noopener noreferrer" style="color: var(--mit-red); font-weight: 600; text-decoration: underline;">Frank-ZY-Dou/awesome-ai-3d-modeling-robotics ↗</a>.</p>
+        <p>Alongside the table below, the Case Archive tab lets you filter all 789 cases by Evidence Rank (Rank 1 Code, Rank 2 Interactive, Rank 3 Media Only), domain (3D, CAD, Robotics, Animation, Reverse Engineering), and keyword. Demo media, linked code, and benchmark tables are maintained at <a href="https://github.com/Frank-ZY-Dou/awesome-ai-3d-modeling-robotics" target="_blank" rel="noopener noreferrer" style="color: var(--mit-red); font-weight: 600; text-decoration: underline;">Frank-ZY-Dou/awesome-ai-3d-modeling-robotics ↗</a>.</p>
         <div style="display: flex; gap: 0.75rem; flex-wrap: wrap; margin-top: 0.75rem;">
           <button class="btn-callout-switch" onclick="switchView('view-gallery');">
             <span>Explore Cases in Interactive Gallery →</span>
@@ -35500,33 +35482,33 @@ to the companion archive through pull requests.</p>
         <!-- Metric Summary Cards -->
         <div class="stat-summary-grid">
           <div class="stat-card">
+            <div class="stat-val">1903</div>
+            <div class="stat-desc">Public Posts Audited</div>
+          </div>
+          <div class="stat-card">
             <div class="stat-val">789</div>
-            <div class="stat-desc">Archived Cases</div>
+            <div class="stat-desc">Archived Cases Across 5 Domains</div>
           </div>
           <div class="stat-card">
-            <div class="stat-val">5 Domains</div>
-            <div class="stat-desc">3D, CAD, Robotics, Animation, and Reverse Engineering</div>
+            <div class="stat-val">105</div>
+            <div class="stat-desc">Benchmark Suites Tracked</div>
           </div>
           <div class="stat-card">
-            <div class="stat-val">95.9%</div>
-            <div class="stat-desc">BenchCAD Mean Voxel IoU (with tools)</div>
+            <div class="stat-val">84.8%</div>
+            <div class="stat-desc">Parametric CAD Bench v2 (100 FreeCAD Tasks)</div>
           </div>
           <div class="stat-card">
-            <div class="stat-val">0.902</div>
-            <div class="stat-desc">RoboPianist Twinkle Bimanual Note F1 Score</div>
+            <div class="stat-val">76.4</div>
+            <div class="stat-desc">BVB Live Leaderboard Top Score (Fable 5.2)</div>
           </div>
           <div class="stat-card">
             <div class="stat-val">28.97</div>
             <div class="stat-desc">RoboDojo-Sim Score (vs 1.13 GPT-5.5)</div>
           </div>
-          <div class="stat-card">
-            <div class="stat-val">73.3</div>
-            <div class="stat-desc">PhysBrain 1.5 Average Across 28 Embodied Tasks</div>
-          </div>
         </div>
 
         <!-- Domain Distribution Table -->
-        <h3 class="subsection-title">1. Domain Coverage &amp; Evidentiary Tier Distribution</h3>
+        <h3 class="subsection-title">1. Domain Coverage &amp; Evidence Distribution</h3>
         <div class="table-container">
         <table class="academic-table">
           <thead>
@@ -35535,7 +35517,7 @@ to the companion archive through pull requests.</p>
               <th>Cases</th>
               <th>Share</th>
               <th>Representative Targets / Workflows</th>
-              <th>Primary Evidentiary Tier</th>
+              <th>Evidence Status</th>
             </tr>
           </thead>
           <tbody>
@@ -36484,35 +36466,35 @@ to the companion archive through pull requests.</p>
         </div>
     
 
-        <!-- Evidentiary Standards for Claims -->
-        <h3 class="subsection-title" style="margin-top:2.5rem;">3. Four Evidentiary Standards for Empirical Claims</h3>
+        <!-- Evidence Levels for Claims -->
+        <h3 class="subsection-title" style="margin-top:2.5rem;">3. Four Evidence Levels for Claims</h3>
         <div class="tier-matrix-grid">
           <div class="tier-card t1">
-            <div class="tier-badge">Standard · Established</div>
-            <h4>Independently Reproduced with Open Code</h4>
-            <p>Verified by independent academic teams with open model weights, fixed API seeds, and deterministic evaluation scripts providing multi-seed confidence intervals (e.g., BVB, Parametric CAD Bench v2).</p>
+            <div class="tier-badge">Level · Established</div>
+            <h4>Independent Reproducible Benchmarks</h4>
+            <p>Tested on independent benchmarks with published protocols, graders, and fixed baselines (e.g., BVB, Parametric CAD Bench v2, RoboDojo).</p>
           </div>
           <div class="tier-card t2">
-            <div class="tier-badge">Standard · Partial</div>
-            <h4>Technical Reports & Disclosed Telemetry</h4>
-            <p>Conducted on standardized benchmarks and reported in vendor whitepapers or closed dashboards, but lacking full end-to-end rollouts or raw environment traces (e.g., PhysBrain 1.5, Blueprint-Bench 2).</p>
+            <div class="tier-badge">Level · Partial</div>
+            <h4>Constrained Conditions or Vendor Reports</h4>
+            <p>Shown under constrained setups, vendor self-reports, or closed dashboards without full rollouts or independent reruns (e.g., BenchCAD 2.1, PhysBrain 1.5, Blueprint-Bench 2).</p>
           </div>
           <div class="tier-card t3">
-            <div class="tier-badge">Standard · Not Established</div>
-            <h4>Single Social Media Demonstration Clips</h4>
-            <p>Curated single-take screen recordings lacking full prompt histories, retry attempts, and complete execution toolchains, subject to significant survivor and selection bias.</p>
+            <div class="tier-badge">Level · Not Established</div>
+            <h4>Unreproduced Clips or Conflicting Accounts</h4>
+            <p>Single-take recordings or incomplete accounts that omit prompts, retries, or full toolchains, leaving reliability and failure rates untested.</p>
           </div>
           <div class="tier-card t4">
-            <div class="tier-badge">Standard · Absent / Refuted</div>
-            <h4>Physical Transfer Failures & Safety Boundaries</h4>
-            <p>Direct deployment to physical hardware encountering operational bottlenecks: joint overheating, mechanical collisions, DFM tolerance failures, and RoboHarm physical safety refusal failures.</p>
+            <div class="tier-badge">Level · Absent</div>
+            <h4>No Published Benchmark Results</h4>
+            <p>Established benchmarks with no published results for the target model as of our review (e.g., BlenderGym, SGP-Bench, Text2CAD, EmbodiedBench, SIMPLER).</p>
           </div>
         </div>
       </div>
     </section>
 
     <!-- ====================================================================
-         VIEW 3: VISUAL CASE ARCHIVE (789 Verified Showcases)
+         VIEW 3: VISUAL CASE ARCHIVE (789 Cases)
          ==================================================================== -->
     <section id="view-gallery" class="view-panel" role="tabpanel" aria-labelledby="tab-view-gallery">
       <div class="gallery-page-layout">
@@ -36993,16 +36975,16 @@ to the companion archive through pull requests.</p>
     
 
         <div class="gallery-container">
-          <h2 class="panel-section-title">Visual Case Archive (789 Verified Cases)</h2>
+          <h2 class="panel-section-title">Visual Case Archive (789 Cases)</h2>
         <p class="panel-section-desc">
-          A systematic visual registry compiling all 789 multi-domain cases documented across the survey appendix. The underlying dataset and raw demonstration media are actively maintained in the open-source repository: <a href="https://github.com/Frank-ZY-Dou/awesome-ai-3d-modeling-robotics" target="_blank" rel="noopener noreferrer" style="color: var(--mit-red); font-weight: 600; text-decoration: underline;">Frank-ZY-Dou/awesome-ai-3d-modeling-robotics ↗</a>.
+          All 789 cases cataloged in the survey appendix. Source posts, demo media, and linked code repositories are maintained at <a href="https://github.com/Frank-ZY-Dou/awesome-ai-3d-modeling-robotics" target="_blank" rel="noopener noreferrer" style="color: var(--mit-red); font-weight: 600; text-decoration: underline;">Frank-ZY-Dou/awesome-ai-3d-modeling-robotics ↗</a>.
         </p>
 
-        <!-- Evidence Ranking & Reproducibility Protocol -->
+        <!-- Evidence Ranking by Public Verifiability -->
         <div class="ranking-protocol-section">
           <div class="ranking-protocol-header">
-            <h3 class="subsection-title" style="margin-bottom: 0.35rem;">Evidence Ranking &amp; Reproducibility Hierarchy</h3>
-            <p class="ranking-protocol-desc">A three-tier empirical audit protocol categorizing all 789 archived cases by verification depth, code availability, and runtime inspectability. Click any card below to filter the archive directly.</p>
+            <h3 class="subsection-title" style="margin-bottom: 0.35rem;">Evidence Ranking by Public Verifiability</h3>
+            <p class="ranking-protocol-desc">Every archived case is sorted into one of three tiers based on what an outside reader can run or inspect directly. Click any card below to filter the archive.</p>
           </div>
           
           <div class="ranking-rules-grid">
@@ -37013,11 +36995,11 @@ to the companion archive through pull requests.</p>
                 <span class="tier-tag-pill">Code Provided</span>
               </div>
               <h4 class="tier-card-title">Demo + Implementation Code</h4>
-              <p class="tier-card-desc">Cases providing both an execution demo and source code, Python scripts, CAD kernel harnesses, or GitHub repositories available for inspection and verification.</p>
+              <p class="tier-card-desc">Cases with both a demonstration and public source code, Python scripts, CAD kernel harnesses, or GitHub repositories available to inspect and run.</p>
               <ul class="tier-criteria-list">
-                <li><span class="check-icon">✓</span> Publicly accessible code repository / script</li>
-                <li><span class="check-icon">✓</span> Runnable CAD kernel or robot control harness</li>
-                <li><span class="check-icon">✓</span> Code provided for independent verification</li>
+                <li><span class="check-icon">✓</span> Public code repository or script</li>
+                <li><span class="check-icon">✓</span> Runnable CAD, 3D, or robot harness</li>
+                <li><span class="check-icon">✓</span> Code available for independent checks</li>
               </ul>
             </div>
 
@@ -37025,14 +37007,14 @@ to the companion archive through pull requests.</p>
             <div class="ranking-tier-card tier-2" role="button" tabindex="0" aria-pressed="false" data-rank="rank-2" onclick="selectRankCard('rank-2')" title="Click to filter by Rank 2 cases">
               <div class="tier-card-header">
                 <span class="tier-pill-badge pill-t2">RANK 2 · INTERMEDIATE</span>
-                <span class="tier-tag-pill">Interactive Verification</span>
+                <span class="tier-tag-pill">Interactive Demo</span>
               </div>
               <h4 class="tier-card-title">Demo + Interactive Web Link</h4>
-              <p class="tier-card-desc">Cases providing an execution demo accompanied by a live, inspectable web application, 3D interactive viewer, or public cloud CAD project link (e.g. Onshape, Godot, Three.js) for runtime inspection.</p>
+              <p class="tier-card-desc">Cases with a demonstration and a live web application, 3D viewer, or public cloud CAD link (e.g., Onshape, Godot, Three.js) that readers can inspect directly.</p>
               <ul class="tier-criteria-list">
-                <li><span class="check-icon">✓</span> Publicly reachable interactive URL / viewer</li>
-                <li><span class="check-icon">✓</span> Online model inspection or live interaction</li>
-                <li><span class="check-icon">✓</span> Direct user-driven runtime verification</li>
+                <li><span class="check-icon">✓</span> Publicly reachable interactive URL or viewer</li>
+                <li><span class="check-icon">✓</span> Live inspection of geometry or behavior</li>
+                <li><span class="check-icon">✓</span> Directly testable in the browser</li>
               </ul>
             </div>
 
@@ -37040,14 +37022,14 @@ to the companion archive through pull requests.</p>
             <div class="ranking-tier-card tier-3" role="button" tabindex="0" aria-pressed="false" data-rank="rank-3" onclick="selectRankCard('rank-3')" title="Click to filter by Rank 3 cases">
               <div class="tier-card-header">
                 <span class="tier-pill-badge pill-t3">RANK 3 · BASELINE</span>
-                <span class="tier-tag-pill">Demonstration Only</span>
+                <span class="tier-tag-pill">Media Only</span>
               </div>
               <h4 class="tier-card-title">Demonstration Media Only</h4>
-              <p class="tier-card-desc">Cases providing recorded video clips, animations, or screen captures without public code repositories or hosted interactive runtime environments. Retained for empirical capability scanning.</p>
+              <p class="tier-card-desc">Cases documented by recorded video, animations, or screenshots without public code or an interactive viewer. Retained to record reported capabilities.</p>
               <ul class="tier-criteria-list">
-                <li><span class="check-icon">✓</span> High-fidelity recorded demonstration media</li>
-                <li><span class="cross-icon">✗</span> No public code repository released</li>
-                <li><span class="cross-icon">✗</span> No hosted interactive environment available</li>
+                <li><span class="check-icon">✓</span> Recorded demonstration video or images</li>
+                <li><span class="cross-icon">✗</span> No public code repository</li>
+                <li><span class="cross-icon">✗</span> No hosted interactive viewer</li>
               </ul>
             </div>
           </div>
@@ -37116,7 +37098,7 @@ to the companion archive through pull requests.</p>
             <div class="gallery-sort-wrap" style="display: flex; align-items: center; gap: 0.5rem; font-family: var(--font-sans); font-size: 0.85rem;">
               <label for="gallery-sort" style="color: var(--ink-secondary); font-weight: 600;">Sort:</label>
               <select id="gallery-sort" onchange="sortGallery()" style="padding: 0.35rem 0.65rem; border-radius: 4px; border: 1px solid var(--border-subtle); background: var(--bg-surface); color: var(--ink-primary); font-family: var(--font-sans); font-size: 0.85rem; cursor: pointer;">
-                <option value="default">Curated Archive Order</option>
+                <option value="default">Archive Order</option>
                 <option value="rank">Evidence Rank (Rank 1 → 2 → 3)</option>
                 <option value="id">Case ID (A–Z)</option>
               </select>
@@ -60889,7 +60871,7 @@ to the companion archive through pull requests.</p>
       <div class="footer-stats-strip" id="footer-reads-badge" data-reads-state="loading" title="Loading shared read count">
         <span>Survey Reads: <strong id="footer-reads-count" class="reads-num">&mdash;</strong></span>
         <span style="opacity: 0.35;">·</span>
-        <span>Global Research Horizon Scan</span>
+        <span>MIT CSAIL CDFG Living Survey</span>
       </div>
     </footer>
 
