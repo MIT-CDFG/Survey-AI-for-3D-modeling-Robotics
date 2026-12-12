@@ -935,6 +935,7 @@ def get_gallery_items(cases, readme_text=None):
                     "demo_url": demo_url,
                     "demo_label": demo_label,
                     "model": model_name,
+                    "model_labels": model_labels(model_name, gid),
                     "tools": tools_name
                 })
 
@@ -1816,6 +1817,201 @@ def slugify(text):
     s = re.sub(r'[^a-z0-9]+', '-', s)
     return s.strip('-')
 
+# ---------------------------------------------------------------------------
+# Model labels on the gallery cards (maintainer request, 2026-12-12: "我希望我们在card上标注是哪些模型").
+# The labels come from each case's Model field in the archive README. Names are normalized
+# (GPT-6.3 Astra, Claude Opus 5.5, Gemini 4 Neon); spellings quoted from posts are not read,
+# except commit co-author lines. A broader name (Claude, GPT-6) is dropped when a fuller name of
+# the same model line is also given. Image, video and 3D generators listed as tools are not shown.
+# A card shows at most three labels and "+N" for the rest.
+# ---------------------------------------------------------------------------
+MODEL_LABEL_MAX = 3
+# Names an author used that the vendor had not announced: shown as written, with a dashed outline.
+UNANNOUNCED_MODEL_NAMES = {"Claude Fable 5.5": "Fable 5.5", "Claude Opus 5.6": "Opus 5.6", "Claude Sonnet 5.6": "Sonnet 5.6"}
+# Model fields the general rules read wrongly.
+MODEL_LABEL_OVERRIDES = {
+    "M98": ["GPT-6 Sol"],          # Astra is mentioned only in a usage comparison
+    "M104": ["GPT-6 Astra"],       # the other two names belong to the skill release, not the case
+    "R99": ["Codex"],              # Astra appears only in a reply's praise
+    "E01": ["Any model"],          # not tied to one model
+    "E03": ["Any model", "Claude Opus 5.5"],  # the user's choice; Opus 5.5 gave the best results
+    "R05": ["GPT-6 Astra"],        # MolmoAct2 is the dataset, not a model in the run
+    "R14": ["GPT-6 Astra"],        # MolmoAct2 is the simulation environment
+    "M440": ["Claude Fable 5.2", "Claude Opus 5.5", "GPT-6.2 Astra"],  # "Astra 6.2" is quoted from the post
+    "R63": ["Claude Fable 5", "Claude Opus 4.8", "GPT-5.5", "GPT-5.6 Sol", "GPT-6 Astra"],  # "Codex Astra 6" in v2
+}
+_NUM = r"(\d+(?:\.\d+)?)"
+
+
+def _qwen_suffix(x):
+    """Max, Flash, Flash Next, or a size such as 35B-A3B."""
+    if re.match(r"\d", x):
+        return re.sub(r"[- ]", "-", x.upper())
+    return x.replace("-", " ")
+
+_MODEL_PATTERNS = [
+    # (pattern, builder, tier): tier 2 names a model, 1 only a model line, 0 only a harness
+    (r"\b(?:Chat)?GPT[- ]?" + _NUM + r"(?:[- ](Astra|Sol|Luna|Terra|Turbo))?(?: (Pro))?\b",
+     lambda m: "GPT-" + m.group(1) + (" " + m.group(2) if m.group(2) else "") + (" Pro" if m.group(3) else ""), 2),
+    (r"\b(?:Astra|ASTRA|astra)[- ]?" + _NUM + r"\b", lambda m: "GPT-" + m.group(1) + " Astra", 2),
+    (r"\b" + _NUM + r" ?(?:Astra|astra)\b", lambda m: "GPT-" + m.group(1) + " Astra", 2),
+    (r"\bCodex (?:Sol|sol) ?" + _NUM + r"\b", lambda m: "GPT-" + m.group(1) + " Sol", 2),
+    (r"\bSol " + _NUM + r"\b", lambda m: "GPT-" + m.group(1) + " Sol", 2),
+    (r"\b(?:Claude )?(Opus|Sonnet|Haiku|Fable)[ -]?" + _NUM + r"\b", lambda m: "Claude " + m.group(1) + " " + m.group(2), 2),
+    (r"\bGemini " + _NUM + r"(?: (Argon|Neon|Carbon|Hydrogen|Pro|Flash|Ultra))?\b",
+     lambda m: "Gemini " + m.group(1) + (" " + m.group(2) if m.group(2) else ""), 2),
+    (r"\bGemini (Flash|Pro) " + _NUM + r"\b", lambda m: "Gemini " + m.group(2) + " " + m.group(1), 2),
+    (r"\b(?:Gemini )?(Argon|Neon|Carbon|Hydrogen)\b", lambda m: "Gemini 4 " + m.group(1), 2),
+    (r"\bGrok ?" + _NUM + r"(?: ([Ff]ast))?\b", lambda m: "Grok " + m.group(1) + (" Fast" if m.group(2) else ""), 2),
+    (r"\bKimi K?" + _NUM + r"(?: (Pro))?\b", lambda m: "Kimi K" + m.group(1) + (" Pro" if m.group(2) else ""), 2),
+    (r"\bDeepSeek[ -]?[Vv]" + _NUM + r"(?:[ -](Flash|Pro))?\b", lambda m: "DeepSeek V" + m.group(1) + (" " + m.group(2) if m.group(2) else ""), 2),
+    (r"\bQwen ?" + _NUM + r"(-VL)?(?:[- ](Max|Flash-Next|Flash|\d+[Bb](?:[- ][Aa]\d+[Bb])?))?",
+     lambda m: "Qwen" + m.group(1) + (m.group(2) or "") + (" " + _qwen_suffix(m.group(3)) if m.group(3) else ""), 2),
+    (r"\bGLM[- ]?" + _NUM + r"(?:[- ](Flash))?\b", lambda m: "GLM-" + m.group(1) + (" Flash" if m.group(2) else ""), 2),
+    (r"\bMiniMax[- ]?([MH]\d+(?:\.\d+)?)(?: (Flash|Max))?\b", lambda m: "MiniMax " + m.group(1) + (" " + m.group(2) if m.group(2) else ""), 2),
+    (r"\bMeta Muse Spark " + _NUM + r"\b", lambda m: "Meta Muse Spark " + m.group(1), 2),
+    (r"\b(?:Muse Wonder|muse-wonder-1\.0)\b", lambda m: "Meta Muse Wonder" + (" 1.0" if "1.0" in m.group(0) else ""), 2),
+    (r"\bMeta Muse\b|\bMuse AI\b", lambda m: "Meta Muse", 2),
+    (r"\b(?:Doubao )?Seed[- ]?" + _NUM + r"[- ]Pro\b", lambda m: "Seed " + m.group(1) + " Pro", 2),
+    (r"\bInkling (\d+) (Small|Mini)\b", lambda m: "Inkling " + m.group(1) + " " + m.group(2), 2),
+    (r"\bHy4\b", lambda m: "Hy4", 2),
+    (r"\bMiMo-V" + _NUM + r"-Pro\b", lambda m: "MiMo-V" + m.group(1) + "-Pro", 2),
+    (r"\bMIMO " + _NUM + r"\b", lambda m: "MiMo " + m.group(1), 2),
+    (r"\bStepFun Step ?" + _NUM + r"\b", lambda m: "StepFun Step " + m.group(1), 2),
+    (r"\bAmazon Ergo " + _NUM + r"\b", lambda m: "Amazon Ergo " + m.group(1), 2),
+    (r"\bMolmoAct2\b", lambda m: "MolmoAct2", 2),
+    (r"π0\.5", lambda m: "π0.5", 2),
+    (r"\bInternVL" + _NUM + r"\b", lambda m: "InternVL" + m.group(1), 2),
+    (r"\bJev(?: " + _NUM + r")?\b", lambda m: "Jev" + (" " + m.group(1) if m.group(1) else ""), 2),
+    (r"\bUnion Alpha\b", lambda m: "Union Alpha", 2),
+    (r"\b(?:GPT |Codex )?(Astra|Luna|Sol)\b", lambda m: "GPT " + m.group(1), 1),
+    (r"\b(?:Claude )?(Opus|Fable|Sonnet|Haiku)\b", lambda m: "Claude " + m.group(1), 1),
+    (r"\bClaude\b(?! Code)", lambda m: "Claude", 1),
+    (r"\bGemini\b", lambda m: "Gemini", 1),
+    (r"\bDeepSeek\b", lambda m: "DeepSeek", 1),
+    (r"\bGrok\b", lambda m: "Grok", 1),
+    (r"\bClaude Code\b", lambda m: "Claude Code", 0),
+    (r"\bCodex\b", lambda m: "Codex", 0),
+]
+_MODEL_RX = [(re.compile(p), b, t) for p, b, t in _MODEL_PATTERNS]
+_SHARED_PREFIX = [
+    (re.compile(r"\b(Grok|(?:Claude )?(?:Opus|Sonnet|Haiku|Fable)) (\d+(?:\.\d+)?) and (\d+(?:\.\d+)?)\b"), r"\1 \2 and \1 \3"),
+    (re.compile(r"\bDeepSeek [Vv]?(\d+(?:\.\d+)?) (Flash|Pro) and (\d+(?:\.\d+)?) (Flash|Pro)\b"), r"DeepSeek V\1 \2 and DeepSeek V\3 \4"),
+    (re.compile(r"\bInkling (\d+) (Small|Mini) and (Small|Mini)\b"), r"Inkling \1 \2 and Inkling \1 \3"),
+]
+_QUOTED_RX = re.compile(r'"[^"]*"|“[^”]*”|「[^」]*」|`[^`]*`')
+
+
+def model_vendor(name):
+    if name.startswith(("GPT", "Codex")):
+        return "openai"
+    if name.startswith("Claude") or name in UNANNOUNCED_MODEL_NAMES.values():
+        return "anthropic"
+    if name.startswith("Gemini"):
+        return "google"
+    if name in ("Any model", "Model not named"):
+        return "none"
+    return "other"
+
+
+def _model_key(name):
+    """(vendor, line, version) for the names a broader name can stand for."""
+    m = re.match(r"^GPT(?:-(\d+(?:\.\d+)?))?(?: (.+))?$", name)
+    if m:
+        return ("openai", m.group(2), m.group(1))
+    m = re.match(r"^Claude(?: (Opus|Sonnet|Haiku|Fable))?(?: (\d+(?:\.\d+)?))?$", name)
+    if m:
+        return ("anthropic", m.group(1), m.group(2))
+    m = re.match(r"^Gemini(?: (\d+(?:\.\d+)?))?(?: (.+))?$", name)
+    if m:
+        return ("google", m.group(2), m.group(1))
+    return None
+
+
+def _subsumed(name, others):
+    k = _model_key(name)
+    for o in others:
+        if o == name:
+            continue
+        if k is None:
+            # bare family names only (DeepSeek, Grok): Qwen 3.8 and Qwen3.8 27B are separate entries
+            if not re.search(r"\d", name) and o.startswith(name + " "):
+                return True
+            continue
+        ko = _model_key(o)
+        if not ko or ko[0] != k[0]:
+            continue
+        if (k[1] is None or k[1] == ko[1]) and (k[2] is None or k[2] == ko[2]) and (k[1], k[2]) != (ko[1], ko[2]):
+            return True
+    return False
+
+
+def _scan_models(text):
+    found, taken = [], [False] * len(text)
+    for rx, build, tier in _MODEL_RX:
+        for m in rx.finditer(text):
+            if any(taken[m.start():m.end()]):
+                continue
+            for k in range(m.start(), m.end()):
+                taken[k] = True
+            attributed = "attributed to" in text[max(0, m.start() - 16):m.start()]
+            found.append((m.start(), build(m), tier, attributed))
+    found.sort()
+    return found
+
+
+def model_labels(model_text, case_id=""):
+    """Normalized model names for a case card, in the order the Model field gives them:
+    a list of (label, vendor, unverified)."""
+    if case_id in MODEL_LABEL_OVERRIDES:
+        return [(n, model_vendor(n), False) for n in MODEL_LABEL_OVERRIDES[case_id]]
+    t = re.sub(r"\[([^\]]+)\]\([^)\s]+\)", r"\1", (model_text or "")).strip()
+    for rx, rep_with in _SHARED_PREFIX:
+        t = rx.sub(rep_with, t)
+    if not t or t.lower().startswith("unnamed"):
+        return [("Model not named", "none", False)]
+    # quoted spellings are not read, except commit co-author lines
+    found = _scan_models(_QUOTED_RX.sub(lambda q: q.group(0) if "Co-Authored-By" in q.group(0) else " ", t))
+    if not found:
+        found = _scan_models(t)
+    named = [f for f in found if f[2] > 0]
+    if not named:
+        named = found
+    names = []
+    for f in named:
+        if f[1] not in names:
+            names.append(f[1])
+    keep = [n for n in names if not _subsumed(n, names)]
+    out = []
+    for n in keep:
+        unverified = n in UNANNOUNCED_MODEL_NAMES or any(f[1] == n and f[3] for f in named)
+        out.append((UNANNOUNCED_MODEL_NAMES.get(n, n), model_vendor(n), unverified))
+    return out or [("Model not named", "none", False)]
+
+
+def model_chips_html(labels):
+    """The model row of a card: at most MODEL_LABEL_MAX labels, then "+N". In the page, fitModelRow()
+    keeps only the names that fit whole in the card's width and counts the others in "+N"."""
+    shown, rest = labels[:MODEL_LABEL_MAX], labels[MODEL_LABEL_MAX:]
+    chips = []
+    for name, vendor, unverified in shown:
+        if vendor == "none":
+            tip = "The post names no model" if name == "Model not named" else "The work is not tied to one model"
+        elif unverified:
+            tip = f"{name}: the name the author gives; the vendor had not announced or released a model by that name"
+        else:
+            tip = name
+        cls = f"model-chip vendor-{vendor}" + (" is-unverified" if unverified else "")
+        chips.append(f'<span class="{cls}" title="{html_escape(tip)}">{html_escape(name)}</span>')
+    more = ", ".join(n for n, _, _ in rest)
+    rest_attr = html_escape("|".join(n for n, _, _ in rest))
+    more_extra = f' title="Also: {html_escape(more)}"' if rest else " hidden"
+    chips.append(f'<span class="model-chip model-chip-more" data-rest="{rest_attr}"{more_extra}>+{len(rest)}</span>')
+    every = ", ".join(n for n, _, _ in labels)
+    data = html_escape(json.dumps([[n, v, 1 if u else 0] for n, v, u in labels], ensure_ascii=False))
+    return f'<div class="tile-models" aria-label="Models: {html_escape(every)}" data-labels="{data}">{"".join(chips)}</div>'
+
+
 def render_tile_html(item, stack_id=""):
     domain_class = f"cat-{item['domain']}"
     source_url = item.get("source_url", "#")
@@ -1960,6 +2156,7 @@ def render_tile_html(item, stack_id=""):
     <div class="gallery-tile {domain_class} {rank_class}{co_class}" data-domain="{item['domain']}" data-rank="{item['rank']}" data-rank-num="{item['rank_num']}" data-order="{item['order_index']}" data-id="{item['id']}" data-author="{html_escape(item['author'])}" data-desc="{html_escape(item['title'] + ' ' + item['desc'])}" data-search="{html_escape(search_blob)}"{stack_attr}>
       {media_wrap_html}
       <div class="tile-meta">
+        {model_chips_html(item.get("model_labels") or model_labels(item.get("model", ""), item["id"]))}
         <div class="tile-author">{author_html}</div>
         <div class="tile-desc">{desc_html}</div>
         <div class="tile-footer">{actions_html}</div>
@@ -2040,6 +2237,14 @@ def render_stack_html(stack_id, members, domain_title):
         f'{"" if c else " hidden"}>{c}</span>'
         for r, c in zip((1, 2, 3), ranks))
     ids = " ".join(it["id"] for it in members)
+    stack_labels, seen_labels = [], set()
+    for it in members:
+        for lab in it.get("model_labels") or model_labels(it.get("model", ""), it["id"]):
+            if lab[0] not in seen_labels:
+                seen_labels.add(lab[0])
+                stack_labels.append(lab)
+    if len(stack_labels) > 1:  # "Model not named" only when no member names a model
+        stack_labels = [lab for lab in stack_labels if lab[0] != "Model not named"] or stack_labels
     label = html_escape(f"Open the {n} cases by {plain_author} in {sub_text}")
     return f"""
     <div class="gallery-stack cat-{first['domain']}" data-stack-id="{stack_id}" data-domain="{first['domain']}" data-domain-title="{html_escape(domain_title)}" data-sub="{html_escape(sub_text)}" data-author-name="{html_escape(plain_author)}" data-author-url="{profile}" data-members="{ids}">
@@ -2054,6 +2259,7 @@ def render_stack_html(stack_id, members, domain_title):
           <div class="stack-strip" aria-hidden="true">{thumbs}{more}</div>
         </div>
         <div class="tile-meta">
+          {model_chips_html(stack_labels)}
           <div class="tile-author">{author_html}</div>
           <div class="tile-desc stack-titles">{titles}</div>
           <div class="tile-footer stack-footer">
@@ -2727,7 +2933,7 @@ def build_full_html():
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inconsolata:wght@400;500;600;700&family=Libertinus+Sans:ital,wght@0,400;0,700;1,400&family=Libertinus+Serif:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="css/style.css?v=20261126-stacks">
+  <link rel="stylesheet" href="css/style.css?v=20261212-models">
 </head>
 <body id="top">
 
@@ -3521,6 +3727,18 @@ def build_full_html():
       }}
       var titles = s.querySelector('.stack-titles');
       if (titles) titles.textContent = vis.slice(0, 3).map(tileTitle).join('; ');
+      var mrow = s.querySelector('.tile-models');
+      if (mrow) {{
+        var seenModel = {{}}, labs = [];
+        vis.forEach(function(m) {{
+          var r = m.querySelector('.tile-models');
+          JSON.parse((r && r.getAttribute('data-labels')) || '[]').forEach(function(l) {{
+            if (!seenModel[l[0]]) {{ seenModel[l[0]] = 1; labs.push(l); }}
+          }});
+        }});
+        if (labs.length > 1) labs = labs.filter(function(l) {{ return l[0] !== 'Model not named'; }});
+        if (labs.length) renderModelRow(mrow, labs);
+      }}
       [1, 2, 3].forEach(function(r) {{
         var dot = s.querySelector('[data-rank-dot="' + r + '"]');
         if (!dot) return;
@@ -3551,6 +3769,103 @@ def build_full_html():
       return !!(sm && sm.classList.contains('active'));
     }}
 
+    /* Model labels (2026-12-12): each card has one row of model names of the same height.
+       The row keeps the first names that fit whole (at most three) and "+N" counts the rest;
+       it is fitted when it comes into view, after a resize, and when the stack viewer copies a card. */
+    var modelRowObserver = null;
+    function fitModelRow(row) {{
+      var w = row.clientWidth;
+      if (!w || row.getAttribute('data-fit-w') === String(w)) return;
+      var chips = Array.prototype.slice.call(row.querySelectorAll('.model-chip:not(.model-chip-more)'));
+      var more = row.querySelector('.model-chip-more');
+      var restAttr = more ? (more.getAttribute('data-rest') || '') : '';
+      var rest = restAttr ? restAttr.split('|') : [];
+      row.classList.add('measuring');
+      chips.forEach(function(c) {{ c.style.display = ''; }});
+      var gap = parseFloat(getComputedStyle(row).columnGap) || 4;
+      var widths = chips.map(function(c) {{ return c.offsetWidth; }});
+      function moreWidth(k) {{
+        if (!more || k <= 0) return 0;
+        more.hidden = false;
+        more.textContent = '+' + k;
+        return more.offsetWidth + gap;
+      }}
+      var shown = chips.length;
+      while (shown > 1) {{
+        var used = gap * (shown - 1);
+        for (var i = 0; i < shown; i++) used += widths[i];
+        if (used + moreWidth(chips.length - shown + rest.length) <= w - 2) break;
+        shown--;
+      }}
+      var left = chips.slice(shown).map(function(c) {{ return c.textContent; }}).concat(rest);
+      chips.forEach(function(c, i) {{ c.style.display = i < shown ? '' : 'none'; }});
+      if (more) {{
+        more.hidden = left.length === 0;
+        more.textContent = '+' + left.length;
+        if (left.length) more.title = 'Also: ' + left.join(', ');
+        else more.removeAttribute('title');
+      }}
+      row.classList.remove('measuring');
+      row.setAttribute('data-fit-w', String(w));
+    }}
+    function renderModelRow(row, labels) {{
+      row.textContent = '';
+      labels.slice(0, 3).forEach(function(l) {{
+        var c = document.createElement('span');
+        c.className = 'model-chip vendor-' + l[1] + (l[2] ? ' is-unverified' : '');
+        c.textContent = l[0];
+        c.title = l[1] === 'none' ? (l[0] === 'Model not named' ? 'The post names no model' : 'The work is not tied to one model')
+          : (l[2] ? l[0] + ': the name the author gives; the vendor had not announced or released a model by that name' : l[0]);
+        row.appendChild(c);
+      }});
+      var rest = labels.slice(3).map(function(l) {{ return l[0]; }});
+      var more = document.createElement('span');
+      more.className = 'model-chip model-chip-more';
+      more.setAttribute('data-rest', rest.join('|'));
+      more.textContent = '+' + rest.length;
+      if (rest.length) more.title = 'Also: ' + rest.join(', ');
+      else more.hidden = true;
+      row.appendChild(more);
+      row.setAttribute('aria-label', 'Models: ' + labels.map(function(l) {{ return l[0]; }}).join(', '));
+      row.setAttribute('data-labels', JSON.stringify(labels));
+      row.removeAttribute('data-fit-w');
+      fitModelRow(row);
+    }}
+    function observeModelRows(root) {{
+      var rows = (root || document).querySelectorAll('.tile-models');
+      if (!('IntersectionObserver' in window)) {{
+        Array.prototype.forEach.call(rows, fitModelRow);
+        return;
+      }}
+      if (!modelRowObserver) {{
+        modelRowObserver = new IntersectionObserver(function(entries) {{
+          entries.forEach(function(e) {{ if (e.isIntersecting) fitModelRow(e.target); }});
+        }}, {{ rootMargin: '300px 0px' }});
+      }}
+      Array.prototype.forEach.call(rows, function(r) {{ modelRowObserver.observe(r); }});
+    }}
+    var modelRowResizeTimer = null;
+    window.addEventListener('resize', function() {{
+      clearTimeout(modelRowResizeTimer);
+      modelRowResizeTimer = setTimeout(function() {{
+        if (modelRowObserver) modelRowObserver.disconnect();
+        observeModelRows(document);
+      }}, 150);
+    }});
+    if (document.readyState === 'loading') {{
+      document.addEventListener('DOMContentLoaded', function() {{ observeModelRows(document); }});
+    }} else {{
+      observeModelRows(document);
+    }}
+    if (document.fonts && document.fonts.ready) {{
+      // names measured before the web fonts arrived are measured again
+      document.fonts.ready.then(function() {{
+        Array.prototype.forEach.call(document.querySelectorAll('.tile-models[data-fit-w]'), function(r) {{ r.removeAttribute('data-fit-w'); }});
+        if (modelRowObserver) modelRowObserver.disconnect();
+        observeModelRows(document);
+      }});
+    }}
+
     function openStackModal(stack, focusId) {{
       if (!stack) return;
       var modal = document.getElementById('stack-modal');
@@ -3569,6 +3884,7 @@ def build_full_html():
         if (im) im.setAttribute('loading', 'eager');
         grid.appendChild(c);
       }});
+      observeModelRows(grid);
       var n = members.length;
       var name = stack.getAttribute('data-author-name') || '';
       var url = stack.getAttribute('data-author-url') || '';

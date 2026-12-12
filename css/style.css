@@ -2665,6 +2665,52 @@ code, pre, kbd, samp, tt {
   overflow-wrap: anywhere;
 }
 
+/* Model labels: one row of the same height on every card, so the rows line up.
+   The page script keeps the names that fit whole (at most three) and counts the rest in "+N";
+   only a single name longer than the card is cut with an ellipsis. */
+.tile-models {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 4px;
+  height: 1.2rem;
+  margin-bottom: 0.4rem;
+  overflow: hidden;
+}
+
+.model-chip {
+  --chip-bg: #F3F4F6;
+  --chip-border: #D1D5DB;
+  --chip-ink: #374151;
+  flex: 0 1 auto;
+  min-width: 0;
+  height: 1.2rem;
+  box-sizing: border-box;
+  display: inline-block;
+  padding: 0 0.45rem;
+  border: 1px solid var(--chip-border);
+  border-radius: 999px;
+  background: var(--chip-bg);
+  color: var(--chip-ink);
+  font-family: var(--font-sans);
+  font-size: 0.66rem;
+  font-weight: 600;
+  line-height: calc(1.2rem - 2px);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.model-chip.vendor-openai { --chip-bg: #E8F5EF; --chip-border: #B5DCC9; --chip-ink: #0E5841; }
+.model-chip.vendor-anthropic { --chip-bg: #FBF0E8; --chip-border: #EDCBB4; --chip-ink: #873A12; }
+.model-chip.vendor-google { --chip-bg: #EAF0FC; --chip-border: #C3D3F3; --chip-ink: #1D4C9B; }
+.model-chip.vendor-other { --chip-bg: #F2F2F5; --chip-border: #D3D3DB; --chip-ink: #3E3E49; }
+.model-chip.vendor-none { --chip-bg: transparent; --chip-ink: #6B7280; font-style: italic; font-weight: 500; }
+.model-chip.is-unverified { border-style: dashed; }
+.model-chip.model-chip-more { --chip-bg: transparent; --chip-ink: #4B5563; flex: none; }
+.model-chip[hidden] { display: none; }
+.tile-models.measuring .model-chip { flex: none; }
+
 .tile-author-link {
   color: var(--mit-red);
   text-decoration: none;
