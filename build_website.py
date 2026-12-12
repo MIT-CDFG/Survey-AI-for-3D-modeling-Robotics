@@ -662,7 +662,7 @@ def build_appendix_c_html(bib_urls, gallery_items=None, intro_html="", caption_h
           <span class="callout-tag">Interactive Archive Explorer</span>
           <h4>Explore All {len(gallery_items)} Cases Filtered by Evidence Rank</h4>
         </div>
-        <p>Alongside the table below, the Case Archive tab lets you filter all {len(gallery_items)} cases by Evidence Rank (Rank 1 Code, Rank 2 Interactive, Rank 3 Media Only), domain (3D, CAD, Robotics, Animation, Reverse Engineering), and keyword. Demo media, linked code, and benchmark tables are maintained at <a href="https://github.com/Frank-ZY-Dou/awesome-ai-3d-modeling-robotics" target="_blank" rel="noopener noreferrer" style="color: var(--mit-red); font-weight: 600; text-decoration: underline;">Frank-ZY-Dou/awesome-ai-3d-modeling-robotics ↗</a>.</p>
+        <p>Alongside the table below, the Case Archive tab lets you filter all {len(gallery_items)} cases by Evidence Rank (Rank 1 Code, Rank 2 Interactive, Rank 3 Media Only), domain (3D, CAD, Robotics, Animation, Reverse Engineering, Audio), and keyword. Demo media, linked code, and benchmark tables are maintained at <a href="https://github.com/Frank-ZY-Dou/awesome-ai-3d-modeling-robotics" target="_blank" rel="noopener noreferrer" style="color: var(--mit-red); font-weight: 600; text-decoration: underline;">Frank-ZY-Dou/awesome-ai-3d-modeling-robotics ↗</a>.</p>
         <div style="display: flex; gap: 0.75rem; flex-wrap: wrap; margin-top: 0.75rem;">
           <button class="btn-callout-switch" onclick="switchView('view-gallery');">
             <span>Explore Cases in Interactive Gallery →</span>
@@ -758,6 +758,8 @@ def get_gallery_items(cases, readme_text=None):
             domain = "animation"
         elif "Reverse Engineering" in sec_title:
             domain = "reverse"
+        elif sec_title.strip() == "Audio":
+            domain = "audio"
         if not domain:
             continue
 
@@ -983,7 +985,7 @@ def parse_benchmarks_section(readme_text):
     for line in readme_text.split('\n'):
         if line.startswith('## '):
             cur = {'3D Modeling': '3d', 'Industrial Design and CAD': 'cad', 'Robot Control': 'robotics', 'Animation': 'animation',
-                   'Reverse Engineering': 'reverse'}.get(line[3:].strip())
+                   'Reverse Engineering': 'reverse', 'Audio': 'audio'}.get(line[3:].strip())
         mm = re.search(r'name="case-([a-z0-9]+)"', line)
         if mm and cur:
             domain_of[mm.group(1).upper()] = cur
@@ -1539,6 +1541,7 @@ def convert_paper_html(bib_urls=None):
         ("galleryrobotb", "fig:gallery-robot-b", "figures/gallery_robot_b.tex", "robotics"),
         ("galleryanim", "fig:gallery-anim", "figures/gallery_anim.tex", "animation"),
         ("galleryre", "fig:gallery-re", "figures/gallery_re.tex", "reverse"),
+        ("galleryaudio", "fig:gallery-audio", "figures/gallery_audio.tex", "audio"),
     ):
         figure_html[key] = build_latex_gallery_figure_html(
             fig_id, fig_number(fig_id), figcaption(key, fig_id), tex_file, domain, gallery_data_by_id)
@@ -1809,6 +1812,19 @@ DOMAINS_CONFIG = [
             "Robots, vehicles and devices": "Robots & Devices",
             "3D games and engines": "3D Games & Engines"
         }
+    },
+    {
+        "id": "audio",
+        "badge": "Domain 06",
+        "title": "Audio & Sound",
+        "short_title": "Audio",
+        "desc": "{count} archived cases in which models listen, write music or make sound: they recover events from sound and picture, transcribe recordings, compose and produce music, and build the sound of films, games and animations.",
+        "sub_short_names": {
+            "Audio-visual understanding": "Audio-Visual Understanding",
+            "Music transcription and analysis": "Transcription & Analysis",
+            "Music and sound generation": "Music & Sound Generation",
+            "Sound for animation, games and video": "Sound for Media"
+        }
     }
 ]
 
@@ -1960,11 +1976,20 @@ def _scan_models(text):
     return found
 
 
+# On multi-model cards the newest frontier models come first; the rest keep the Model field's order.
+MODEL_LABEL_PRIORITY = ["GPT-6.3 Astra", "Claude Fable 5.2", "Claude Opus 5.5", "Gemini 4 Neon", "Gemini 4 Carbon", "GPT-6.2 Astra", "GPT-6.2 Sol"]
+
+
+def order_labels(labels):
+    rank = {n: i for i, n in enumerate(MODEL_LABEL_PRIORITY)}
+    return sorted(labels, key=lambda l: rank.get(l[0], len(rank)))
+
+
 def model_labels(model_text, case_id=""):
-    """Normalized model names for a case card, in the order the Model field gives them:
-    a list of (label, vendor, unverified)."""
+    """Normalized model names for a case card, newest frontier models first (MODEL_LABEL_PRIORITY), then in the
+    order the Model field gives them: a list of (label, vendor, unverified)."""
     if case_id in MODEL_LABEL_OVERRIDES:
-        return [(n, model_vendor(n), False) for n in MODEL_LABEL_OVERRIDES[case_id]]
+        return order_labels([(n, model_vendor(n), False) for n in MODEL_LABEL_OVERRIDES[case_id]])
     t = re.sub(r"\[([^\]]+)\]\([^)\s]+\)", r"\1", (model_text or "")).strip()
     for rx, rep_with in _SHARED_PREFIX:
         t = rx.sub(rep_with, t)
@@ -1986,7 +2011,7 @@ def model_labels(model_text, case_id=""):
     for n in keep:
         unverified = n in UNANNOUNCED_MODEL_NAMES or any(f[1] == n and f[3] for f in named)
         out.append((UNANNOUNCED_MODEL_NAMES.get(n, n), model_vendor(n), unverified))
-    return out or [("Model not named", "none", False)]
+    return order_labels(out) or [("Model not named", "none", False)]
 
 
 def model_chips_html(labels):
@@ -2778,6 +2803,7 @@ def build_full_html():
     robot_count = len([x for x in gallery_items if x["domain"] == "robotics"])
     anim_count = len([x for x in gallery_items if x["domain"] == "animation"])
     re_count = len([x for x in gallery_items if x["domain"] == "reverse"])
+    audio_count = len([x for x in gallery_items if x["domain"] == "audio"])
 
     pdf_pages, pdf_size_str = read_pdf_info()
     latest_date_iso = get_latest_update_date()
@@ -2794,7 +2820,7 @@ def build_full_html():
     meta_description = (
         f"A living survey from MIT CSAIL CDFG covering {CORPUS['posts']} public posts across "
         f"{total_count} cases and {n_suites} benchmark suites on frontier multimodal models in "
-        f"3D modeling, parametric CAD, robotics, animation, and reverse engineering."
+        f"3D modeling, parametric CAD, robotics, animation, reverse engineering, and audio."
     )
 
     scholarly_json_ld = build_scholarly_json_ld(
@@ -3063,7 +3089,7 @@ def build_full_html():
               </div>
               <div class="pillar-tagline">Tracking fast-moving public evidence</div>
               <p>
-                New model releases and public engineering demos arrive much faster than peer-reviewed venues can cover them. This site keeps a single dated record of what frontier models have done in 3D modeling, parametric CAD, robotics, animation, and reverse engineering, together with benchmark scores, failures, and physical safety limits.
+                New model releases and public engineering demos arrive much faster than peer-reviewed venues can cover them. This site keeps a single dated record of what frontier models have done in 3D modeling, parametric CAD, robotics, animation, reverse engineering, and audio, together with benchmark scores, failures, and physical safety limits.
               </p>
             </div>
 
@@ -3123,7 +3149,7 @@ def build_full_html():
       <div class="stats-container">
         <h2 class="panel-section-title">Empirical Benchmark & Corpus Statistics Dashboard</h2>
         <p class="panel-section-desc">
-          Summary of {CORPUS["posts"]} public posts across {total_count} cases and {n_suites} benchmark suites covering 3D modeling, parametric CAD, robotics, animation, and reverse engineering.
+          Summary of {CORPUS["posts"]} public posts across {total_count} cases and {n_suites} benchmark suites covering 3D modeling, parametric CAD, robotics, animation, reverse engineering, and audio.
         </p>
 
         <!-- Metric Summary Cards -->
@@ -3134,7 +3160,7 @@ def build_full_html():
           </div>
           <div class="stat-card">
             <div class="stat-val">{total_count}</div>
-            <div class="stat-desc">Archived Cases Across 5 Domains</div>
+            <div class="stat-desc">Archived Cases Across 6 Domains</div>
           </div>
           <div class="stat-card">
             <div class="stat-val">{n_suites}</div>
@@ -3202,6 +3228,13 @@ def build_full_html():
               <td>{(re_count / total_count * 100):.1f}%</td>
               <td>FreeCAD binaries rewired into an agent-built MCP server, device protocols and firmware, 3D game code ({case_id_ranges(gallery_items, 'reverse', ['E'])})</td>
               <td><span class="badge-tier tier-1">Tier 1 (Code Released)</span></td>
+            </tr>
+            <tr>
+              <td><strong>Audio</strong></td>
+              <td>{audio_count} Cases</td>
+              <td>{(audio_count / total_count * 100):.1f}%</td>
+              <td>Events recovered from sound and picture, transcription, composition, sound for films and games ({case_id_ranges(gallery_items, 'audio', ['S'])})</td>
+              <td><span class="badge-tier tier-3">Tier 3 (Mostly Video)</span></td>
             </tr>
           </tbody>
         </table>
@@ -3351,6 +3384,9 @@ def build_full_html():
               </button>
               <button class="filter-pill domain-pill" aria-pressed="false" data-domain="reverse" onclick="setDomainFilter('reverse')">
                 Reverse Engineering ({re_count})
+              </button>
+              <button class="filter-pill domain-pill" aria-pressed="false" data-domain="audio" onclick="setDomainFilter('audio')">
+                Audio ({audio_count})
               </button>
               <button class="filter-pill domain-pill tools-pill" aria-pressed="false" data-domain="design2d" onclick="setDomainFilter('design2d')" title="Applications, agent connectors and components for 2D image, video and design work; not cases">
                 2D Image, Video &amp; Design ({design_count})
@@ -4947,7 +4983,7 @@ def build_full_html():
         r1_count=r1_count,
         r2_count=r2_count,
         r3_count=r3_count,
-        domain_counts=(m_count, cad_count, robot_count, anim_count, re_count),
+        domain_counts=(m_count, cad_count, robot_count, anim_count, re_count, audio_count),
         pdf_pages=pdf_pages,
         pdf_size_str=pdf_size_str,
         latest_date_iso=latest_date_iso,
@@ -5057,7 +5093,7 @@ def write_paper_landing_page(total_count, n_suites, r1_count, r2_count, r3_count
     citation_pdf_url rule) always parse the complete citation metadata and abstract."""
     if not ENABLE_PDF_DOWNLOAD:
         return
-    m_count, cad_count, robot_count, anim_count, re_count = domain_counts
+    m_count, cad_count, robot_count, anim_count, re_count, audio_count = domain_counts
     abstract_html = read_abstract_html()
     latest_slash = latest_date_iso.replace("-", "/")
     month_year = format_month_year(latest_date_iso)
@@ -5271,7 +5307,7 @@ def write_paper_landing_page(total_count, n_suites, r1_count, r2_count, r3_count
       <p>
         This edition covers {CORPUS["posts"]} public posts grouped into {total_count} cases
         ({m_count} in 3D modeling, {cad_count} in industrial design and CAD, {robot_count} in robot control,
-        {anim_count} in animation, and {re_count} in reverse engineering) alongside {n_suites} benchmark suites.
+        {anim_count} in animation, {re_count} in reverse engineering, and {audio_count} in audio) alongside {n_suites} benchmark suites.
         By public verifiability, {r1_count} cases provide runnable code (Rank 1), {r2_count} provide an interactive web link (Rank 2),
         and {r3_count} provide demonstration media only (Rank 3).
       </p>
