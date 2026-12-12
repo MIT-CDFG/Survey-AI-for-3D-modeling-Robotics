@@ -1855,6 +1855,7 @@ MODEL_LABEL_OVERRIDES = {
     "R14": ["GPT-6 Astra"],        # MolmoAct2 is the simulation environment
     "M440": ["Claude Fable 5.2", "Claude Opus 5.5", "GPT-6.2 Astra"],  # "Astra 6.2" is quoted from the post
     "R63": ["Claude Fable 5", "Claude Opus 4.8", "GPT-5.5", "GPT-5.6 Sol", "GPT-6 Astra"],  # "Codex Astra 6" in v2
+    "S64": ["GPT-6.3 Astra", "Gemini 4 Neon", "Qwen3-Omni"],  # the parser shortens "Qwen3-Omni" to "Qwen3"
 }
 _NUM = r"(\d+(?:\.\d+)?)"
 
