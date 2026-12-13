@@ -7,6 +7,7 @@ Website generator for Frontier 3D & Robotics Survey (MIT CSAIL CDFG):
 4. Interactive evidence filtering by 3-tier empirical verification protocols.
 """
 
+import collections
 import os
 import re
 import glob
@@ -662,7 +663,7 @@ def build_appendix_c_html(bib_urls, gallery_items=None, intro_html="", caption_h
           <span class="callout-tag">Interactive Archive Explorer</span>
           <h4>Explore All {len(gallery_items)} Cases Filtered by Evidence Rank</h4>
         </div>
-        <p>Alongside the table below, the Case Archive tab lets you filter all {len(gallery_items)} cases by Evidence Rank (Rank 1 Code, Rank 2 Interactive, Rank 3 Media Only), domain (3D, CAD, Robotics, Animation, Reverse Engineering, Audio), and keyword. Demo media, linked code, and benchmark tables are maintained at <a href="https://github.com/Frank-ZY-Dou/awesome-ai-3d-modeling-robotics" target="_blank" rel="noopener noreferrer" style="color: var(--mit-red); font-weight: 600; text-decoration: underline;">Frank-ZY-Dou/awesome-ai-3d-modeling-robotics ↗</a>.</p>
+        <p>Alongside the table below, the Case Archive tab lets you filter all {len(gallery_items)} cases by Evidence Rank (Rank 1 Code, Rank 2 Interactive, Rank 3 Media Only), domain (3D, CAD, Robotics, Animation, Reverse Engineering, Audio), model, and keyword. Demo media, linked code, and benchmark tables are maintained at <a href="https://github.com/Frank-ZY-Dou/awesome-ai-3d-modeling-robotics" target="_blank" rel="noopener noreferrer" style="color: var(--mit-red); font-weight: 600; text-decoration: underline;">Frank-ZY-Dou/awesome-ai-3d-modeling-robotics ↗</a>.</p>
         <div style="display: flex; gap: 0.75rem; flex-wrap: wrap; margin-top: 0.75rem;">
           <button class="btn-callout-switch" onclick="switchView('view-gallery');">
             <span>Explore Cases in Interactive Gallery →</span>
@@ -2038,6 +2039,124 @@ def model_chips_html(labels):
     return f'<div class="tile-models" aria-label="Models: {html_escape(every)}" data-labels="{data}">{"".join(chips)}</div>'
 
 
+# ---------------------------------------------------------------------------
+# Model filter (2026-12-13, maintainer request): the gallery's Model row. It filters by the names on the
+# cards (model_labels). The row shows, for each of the three main vendors, the newest model (first in
+# MODEL_LABEL_PRIORITY) and the model with the most cases; "Show all N models" opens every name, grouped by
+# vendor, with one pill per vendor for all its models. Counts are cases: a case that names several models
+# counts once for each, so the counts add up to more than the number of cases.
+# ---------------------------------------------------------------------------
+MODEL_FILTER_GROUPS = [("openai", "OpenAI"), ("anthropic", "Anthropic"), ("google", "Google"),
+                       ("other", "Other"), ("none", "No specific model")]
+MODEL_FILTER_VENDOR_PILL = {"openai": "All OpenAI models", "anthropic": "All Anthropic models",
+                            "google": "All Google models", "other": "All other models"}
+MODEL_FILTER_FEATURED_VENDORS = ("openai", "anthropic", "google")
+# Claude lines in the order the vendor ranks them; other families sort by name
+MODEL_FILTER_FAMILY_ORDER = {"claude fable": 0, "claude opus": 1, "claude sonnet": 2, "claude haiku": 3}
+
+
+def _model_filter_sort_key(name, vendor=""):
+    """Within a vendor group: model lines in order, newest version first; names without a version last.
+    For GPT and Gemini a bare version ("GPT-6", "Gemini 4") leaves the line open, so it follows that
+    version's named lines; elsewhere a bare version is the base model and comes first."""
+    prio = {n: i for i, n in enumerate(MODEL_LABEL_PRIORITY)}
+    m = re.search(r"\d+(?:\.\d+)?", name)
+    if not m:
+        return (1, 0, name.lower(), 0.0, 0, 0, name.lower())
+    fam = name[:m.start()].strip().lower()
+    open_line = 1 if vendor in ("openai", "google") and not name[m.end():].strip() else 0
+    return (0, MODEL_FILTER_FAMILY_ORDER.get(fam, 9), fam, -float(m.group(0)), open_line, prio.get(name, 99), name.lower())
+
+
+def _model_pill_html(name, vendor, count, unverified=False, compact=False):
+    if vendor == "none":
+        tip = "Cases whose posts name no model" if name == "Model not named" else "Works not tied to one model"
+    elif unverified:
+        tip = f"{name}: the name the author gives; the vendor had not announced or released a model by that name"
+    else:
+        tip = f"{count} {'case names' if count == 1 else 'cases name'} {name}"
+    cls = (f"filter-pill model-pill vendor-{vendor}" + (" is-unverified" if unverified else "")
+           + (" is-compact" if compact else ""))
+    return (f'<button type="button" class="{cls}" aria-pressed="false" data-model="{html_escape(name)}" '
+            f'title="{html_escape(tip)}" onclick="setModelFilter(this.dataset.model)">'
+            f'<span class="vendor-dot" aria-hidden="true"></span><span>{html_escape(name)} ({count})</span></button>')
+
+
+def build_model_filter_html(gallery_items):
+    counts, flagged, vendor_of = collections.Counter(), collections.Counter(), {}
+    vendor_cases = collections.Counter()
+    for it in gallery_items:
+        labels = it.get("model_labels") or model_labels(it.get("model", ""), it["id"])
+        names = []
+        for name, vendor, unverified in labels:
+            if name in names:
+                continue
+            names.append(name)
+            counts[name] += 1
+            flagged[name] += 1 if unverified else 0
+            vendor_of[name] = vendor
+        for v in {vendor_of[n] for n in names}:
+            vendor_cases[v] += 1
+    # a pill gets the dashed outline only when every card that names the model has it
+    unverified_of = {n: flagged[n] == counts[n] for n in counts}
+
+    featured = []
+    for v in MODEL_FILTER_FEATURED_VENDORS:
+        named = [n for n in counts if vendor_of[n] == v and re.search(r"\d", n) and not unverified_of[n]]
+        newest = next((n for n in MODEL_LABEL_PRIORITY if n in named), None)
+        most = max(named, key=lambda n: (counts[n], n), default=None)
+        for n in (newest, most):
+            if n and n not in featured:
+                featured.append(n)
+
+    featured_html = "".join(_model_pill_html(n, vendor_of[n], counts[n]) for n in featured)
+    groups_html = []
+    for v, title in MODEL_FILTER_GROUPS:
+        names = sorted((n for n in counts if vendor_of[n] == v), key=lambda n: _model_filter_sort_key(n, v))
+        if not names:
+            continue
+        pills = []
+        if v in MODEL_FILTER_VENDOR_PILL:
+            pills.append(
+                f'<button type="button" class="filter-pill model-pill vendor-{v} is-vendor is-compact" aria-pressed="false" '
+                f'data-model="vendor:{v}" title="Cases that name at least one {html_escape(title if v != "other" else "other")} model" '
+                f'onclick="setModelFilter(this.dataset.model)"><span class="vendor-dot" aria-hidden="true"></span>'
+                f'<span>{MODEL_FILTER_VENDOR_PILL[v]} ({vendor_cases[v]})</span></button>')
+        pills += [_model_pill_html(n, v, counts[n], unverified_of[n], compact=True) for n in names]
+        groups_html.append(
+            f'<div class="model-group" role="group" aria-label="{html_escape(title)}">'
+            f'<div class="model-group-label">{html_escape(title)}</div>'
+            f'<div class="filter-pills">{"".join(pills)}</div></div>')
+
+    n_models = len(counts)
+    note = "Names are as the cards show them. A case that names several models is counted under each."
+    if any(unverified_of.values()):
+        note += " A dashed outline marks a name the author used for a model the vendor had not announced."
+    return f"""
+          <!-- Row 3: Model Filter -->
+          <div class="filter-row model-filter-row">
+            <div class="filter-label">Model:</div>
+            <div class="model-filter-body">
+              <div class="filter-pills model-featured" role="group" aria-label="Filter by model">
+                <button type="button" class="filter-pill model-pill active" aria-pressed="true" data-model="all" onclick="setModelFilter('all')">
+                  All Models ({len(gallery_items)})
+                </button>
+                {featured_html}
+                <button type="button" class="filter-pill model-pill model-chosen" id="model-chosen-pill" aria-pressed="false" data-model="" onclick="setModelFilter(this.dataset.model)" hidden></button>
+                <button type="button" class="filter-pill model-more-toggle" id="model-more-toggle" aria-expanded="false" aria-controls="model-more-panel" onclick="toggleModelMore()">
+                  <span class="model-more-text" data-open="Show all {n_models} models" data-close="Hide the model list">Show all {n_models} models</span>
+                  <span class="model-more-chev" aria-hidden="true">▾</span>
+                </button>
+              </div>
+              <div class="model-more-panel" id="model-more-panel" hidden>
+                {"".join(groups_html)}
+                <p class="model-more-note">{note}</p>
+              </div>
+            </div>
+          </div>
+"""
+
+
 def render_tile_html(item, stack_id=""):
     domain_class = f"cat-{item['domain']}"
     source_url = item.get("source_url", "#")
@@ -2178,11 +2297,15 @@ def render_tile_html(item, stack_id=""):
 
     stack_attr = f' data-stack="{stack_id}"' if stack_id else ""
     co_class = " has-coauthors" if item.get("coauthors") else ""
+    labels = item.get("model_labels") or model_labels(item.get("model", ""), item["id"])
+    # for the Model filter: the card's model names and their vendors, "|"-separated
+    models_attr = (f' data-models="{html_escape("|".join(dict.fromkeys(l[0] for l in labels)))}"'
+                   f' data-vendors="{"|".join(sorted({l[1] for l in labels}))}"')
     return f"""
-    <div class="gallery-tile {domain_class} {rank_class}{co_class}" data-domain="{item['domain']}" data-rank="{item['rank']}" data-rank-num="{item['rank_num']}" data-order="{item['order_index']}" data-id="{item['id']}" data-author="{html_escape(item['author'])}" data-desc="{html_escape(item['title'] + ' ' + item['desc'])}" data-search="{html_escape(search_blob)}"{stack_attr}>
+    <div class="gallery-tile {domain_class} {rank_class}{co_class}" data-domain="{item['domain']}" data-rank="{item['rank']}" data-rank-num="{item['rank_num']}" data-order="{item['order_index']}" data-id="{item['id']}" data-author="{html_escape(item['author'])}" data-desc="{html_escape(item['title'] + ' ' + item['desc'])}" data-search="{html_escape(search_blob)}"{models_attr}{stack_attr}>
       {media_wrap_html}
       <div class="tile-meta">
-        {model_chips_html(item.get("model_labels") or model_labels(item.get("model", ""), item["id"]))}
+        {model_chips_html(labels)}
         <div class="tile-author">{author_html}</div>
         <div class="tile-desc">{desc_html}</div>
         <div class="tile-footer">{actions_html}</div>
@@ -2805,6 +2928,7 @@ def build_full_html():
     anim_count = len([x for x in gallery_items if x["domain"] == "animation"])
     re_count = len([x for x in gallery_items if x["domain"] == "reverse"])
     audio_count = len([x for x in gallery_items if x["domain"] == "audio"])
+    model_filter_html = build_model_filter_html(gallery_items)
 
     pdf_pages, pdf_size_str = read_pdf_info()
     latest_date_iso = get_latest_update_date()
@@ -2960,7 +3084,7 @@ def build_full_html():
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inconsolata:wght@400;500;600;700&family=Libertinus+Sans:ital,wght@0,400;0,700;1,400&family=Libertinus+Serif:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="css/style.css?v=20261212-models">
+  <link rel="stylesheet" href="css/style.css?v=20261213-model-filter">
 </head>
 <body id="top">
 
@@ -3397,7 +3521,7 @@ def build_full_html():
               </button>
             </div>
           </div>
-
+{model_filter_html}
           <!-- Search Input, Sort Selector & Live Counter Row -->
           <div class="gallery-search-wrap">
             <div class="search-input-wrap">
@@ -3628,6 +3752,7 @@ def build_full_html():
 
     var activeDomain = 'all';
     var activeRank = 'all';
+    var activeModel = 'all';  // a model name from the cards, 'vendor:<id>', or 'all'
 
     function selectRankCard(rank) {{
       setRankFilter(activeRank === rank ? 'all' : rank);
@@ -3658,6 +3783,62 @@ def build_full_html():
         p.setAttribute('aria-pressed', on ? 'true' : 'false');
       }});
       applyGalleryFilters();
+    }}
+
+    function syncModelPills() {{
+      // a model picked from the full list also shows in the short row, so it stays in view when the list is closed
+      var chosen = document.getElementById('model-chosen-pill');
+      if (chosen) {{
+        var featured = false, src = null;
+        document.querySelectorAll('.model-featured .model-pill:not(.model-chosen)').forEach(function(p) {{
+          if (p.getAttribute('data-model') === activeModel) featured = true;
+        }});
+        if (activeModel !== 'all' && !featured) {{
+          document.querySelectorAll('#model-more-panel .model-pill').forEach(function(p) {{
+            if (p.getAttribute('data-model') === activeModel) src = p;
+          }});
+        }}
+        if (src) {{
+          chosen.className = src.className.replace(/\\bis-compact\\b/, '').replace(/\\s+/g, ' ').trim() + ' model-chosen';
+          chosen.innerHTML = src.innerHTML;
+          chosen.title = src.title;
+          chosen.setAttribute('data-model', activeModel);
+          chosen.hidden = false;
+        }} else {{
+          chosen.hidden = true;
+          chosen.setAttribute('data-model', '');
+        }}
+      }}
+      document.querySelectorAll('.filter-pill.model-pill').forEach(function(p) {{
+        var on = p.getAttribute('data-model') === activeModel;
+        p.classList.toggle('active', on);
+        p.setAttribute('aria-pressed', on ? 'true' : 'false');
+      }});
+    }}
+
+    function setModelFilter(model) {{
+      activeModel = model || 'all';
+      syncModelPills();
+      applyGalleryFilters();
+    }}
+
+    function toggleModelMore(open) {{
+      var panel = document.getElementById('model-more-panel');
+      var tog = document.getElementById('model-more-toggle');
+      if (!panel || !tog) return;
+      if (typeof open !== 'boolean') open = panel.hidden;
+      panel.hidden = !open;
+      tog.setAttribute('aria-expanded', open ? 'true' : 'false');
+      var label = tog.querySelector('.model-more-text');
+      if (label) label.textContent = label.getAttribute(open ? 'data-close' : 'data-open');
+    }}
+
+    function tileMatchesModel(t) {{
+      if (activeModel === 'all') return true;
+      var isVendor = activeModel.indexOf('vendor:') === 0;
+      var list = t.getAttribute(isVendor ? 'data-vendors' : 'data-models');
+      if (!list) return false;  // tools name no model
+      return list.split('|').indexOf(isVendor ? activeModel.slice(7) : activeModel) !== -1;
     }}
 
     function searchGallery() {{
@@ -4019,8 +4200,9 @@ def build_full_html():
         var matchesDomain = (activeDomain === 'all' || d === activeDomain);
         var matchesRank = (activeRank === 'all' || r === activeRank);
         var matchesSearch = (!q || q.split(/\\s+/).every(function(term) {{ return haystack.indexOf(term) !== -1; }}));
+        var matchesModel = tileMatchesModel(t);
 
-        var matches = matchesDomain && matchesRank && matchesSearch;
+        var matches = matchesDomain && matchesRank && matchesSearch && matchesModel;
         t.setAttribute('data-match', matches ? '1' : '0');
         if (matches) {{
           t.style.display = 'flex';
@@ -4120,6 +4302,8 @@ def build_full_html():
         c.classList.remove('active');
         c.setAttribute('aria-pressed', 'false');
       }});
+      activeModel = 'all';
+      syncModelPills();
       setDomainFilter(domain || 'all');
     }}
 
