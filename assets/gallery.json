@@ -33148,7 +33148,7 @@
     "coauthors": [],
     "source_url": "https://x.com/techguyver/status/2131599554143510807",
     "platform": "X",
-    "desc": "The author writes \"gpt 6.3 astra can figure out HIDDEN HANDWRITTEN MESSAGES simply using video + audio footage\". The post's image is a Codex window. After \"Worked for 5m 52s\" the model writes \"My new best guess is \u201cI\u2019M BETTER THAN CLAUDE.\u201d Still low confidence, but the last word looks surprisingly close to CLAUDE.\", \"I tested 720 combinations against English word patterns using the original footage.\" and \"The automated rankings disagree, so this is my contextual deduction.\" It links an \"Interactive replay\" and \"Full candidate rankings\", above a grid of estimated pen paths. The replay, open at a localhost address, is titled \"Pen motion replay\" and says \"The tip is hidden. Each row estimates one burst of movement from the visible barrel.\"; its legend separates \"Louder audio\" from \"Quiet motion\". A frame of the 25 s clip shows this page beside the source video of the author writing. [Seven minutes later](https://x.com/techguyver/status/2131601418729771224) the author posted a photo of the notebook page, which reads \"I'M BETTER THAN CLAUDE\" in capitals, and the 54 s source video: \"this was the writing and full video as the ONLY INPUT\". A frame of that clip shows the finished replay (\"TRACE COMPLETE\"): the four words drawn under \"Scenario\", with the letters \"TER\" dashed (\"Dashed = audio only\"), a scribbled \"Motion estimate\" for each row, and the line \"Assumed lettering follows scratch timing. The hidden tip was never measured.\" Asked whether the model guessed from the sound of the pen or from the hand, the author [replied](https://x.com/techguyver/status/2131718691998048349) \"mainly from video/hand movement\". To a reader who doubted that it found the phrase unaided, the author [wrote](https://x.com/techguyver/status/2131723632166461583) \"i didn't tell it that\", \"i simply told it (in the video as well i asked it to just look at the video and what im saying)\" and \"it can reproduce what i hand wrote at really high accuracy (the L was the only thing that was off)\". Asked to try Opus and Neon, the author [answered](https://x.com/techguyver/status/2131718294105477317) \"tried neon did not work\". [On 2026-12-12](https://x.com/_wangbooth/status/2131750398017012027) WangBooth (@_wangbooth) reproduced the test in the ChatGPT app: \u300c\u5f55\u4e00\u6bb5\u89c6\u9891\uff0c\u5199\u51e0\u4e2a\u5b57\uff0c\u4e0d\u8981\u628a\u5199\u7684\u5185\u5bb9\u5f55\u5236\u8fdb\u53bb\uff0c\u628a\u89c6\u9891\u53d1\u7ed9 GPT-6.3-Astra \u8ba9\u5b83\u6839\u636e\u58f0\u97f3\u548c\u7b14\u6746\u8fd0\u52a8\u8f68\u8ff9\u53bb\u63a8\u7406\uff0c\u5b83\u771f\u7684\u884c\uff01\uff01\uff01\u300d (\"record a video, write a few words without filming them, send the video to GPT-6.3-Astra and have it reason from the sound and the pen's movement; it really works!\"). Its clips show the model first answering that it cannot tell what was written because the pen tip is outside the frame, the author asking it to use the sound and pen motion and saying the text is English, and a chart, \u300c\u4ece\u7b14\u6746\u8fd0\u52a8\u4f30\u7b97\u82f1\u6587\u7b14\u8ff9\u300d (\"estimating English handwriting from the pen barrel's motion\"), that lines up the pen end's speed with high-frequency sound. The photo shows the sheet, which reads \"I LOVE CHINA\".",
+    "desc": "The author writes \"gpt 6.3 astra can figure out HIDDEN HANDWRITTEN MESSAGES simply using video + audio footage\". The post's image is a Codex window. After \"Worked for 5m 52s\" the model writes \"My new best guess is \u201cI\u2019M BETTER THAN CLAUDE.\u201d Still low confidence, but the last word looks surprisingly close to CLAUDE.\", \"I tested 720 combinations against English word patterns using the original footage.\" and \"The automated rankings disagree, so this is my contextual deduction.\" It links an \"Interactive replay\" and \"Full candidate rankings\", above a grid of estimated pen paths. The replay, open at a localhost address, is titled \"Pen motion replay\" and says \"The tip is hidden. Each row estimates one burst of movement from the visible barrel.\"; its legend separates \"Louder audio\" from \"Quiet motion\". A frame of the 25 s clip shows this page beside the source video of the author writing. [Seven minutes later](https://x.com/techguyver/status/2131601418729771224) the author posted a photo of the notebook page, which reads \"I'M BETTER THAN CLAUDE\" in capitals, and the 54 s source video: \"this was the writing and full video as the ONLY INPUT\". A frame of that clip shows the finished replay (\"TRACE COMPLETE\"): the four words drawn under \"Scenario\", with the letters \"TER\" dashed (\"Dashed = audio only\"), a scribbled \"Motion estimate\" for each row, and the line \"Assumed lettering follows scratch timing. The hidden tip was never measured.\" Asked whether the model guessed from the sound of the pen or from the hand, the author [replied](https://x.com/techguyver/status/2131718691998048349) \"mainly from video/hand movement\". To a reader who doubted that it found the phrase unaided, the author [wrote](https://x.com/techguyver/status/2131723632166461583) \"i didn't tell it that\", \"i simply told it (in the video as well i asked it to just look at the video and what im saying)\" and \"it can reproduce what i hand wrote at really high accuracy (the L was the only thing that was off)\". Asked to try Opus and Neon, the author [answered](https://x.com/techguyver/status/2131718294105477317) \"tried neon did not work\". [On 2026-12-12](https://x.com/_wangbooth/status/2131750398017012027) WangBooth (@_wangbooth) reproduced the test in the ChatGPT app: \u300c\u5f55\u4e00\u6bb5\u89c6\u9891\uff0c\u5199\u51e0\u4e2a\u5b57\uff0c\u4e0d\u8981\u628a\u5199\u7684\u5185\u5bb9\u5f55\u5236\u8fdb\u53bb\uff0c\u628a\u89c6\u9891\u53d1\u7ed9 GPT-6.3-Astra \u8ba9\u5b83\u6839\u636e\u58f0\u97f3\u548c\u7b14\u6746\u8fd0\u52a8\u8f68\u8ff9\u53bb\u63a8\u7406\uff0c\u5b83\u771f\u7684\u884c\uff01\uff01\uff01\u300d (\"record a video, write a few words without filming them, send the video to GPT-6.3-Astra and have it reason from the sound and the pen's movement; it really works!\"). Its clips show the model first answering that it cannot tell what was written because the pen tip is outside the frame, the author asking it to use the sound and pen motion and saying the text is English, and a chart, \u300c\u4ece\u7b14\u6746\u8fd0\u52a8\u4f30\u7b97\u82f1\u6587\u7b14\u8ff9\u300d (\"estimating English handwriting from the pen barrel's motion\"), that lines up the pen end's speed with high-frequency sound. The photo shows the sheet, which reads \"I LOVE CHINA\". Others then ran the same test. [Saad (@saad_im5)](https://x.com/saad_im5/status/2131861614479769869) gave the model a video of their writing \"without ever showing it the paper, the tip of the pen, or a single letter I wrote\" and writes that it \"managed to reconstruct exactly what I wrote just by analyzing my hand movements and the sound of the pen scratching against the paper\", capitalization included. [Kai (@hqmank)](https://x.com/hqmank/status/2131982229488492833), quoting Saad's post, repeated the test with a camera that \"only shows my hand and the top half of the pen\" and got \"Hello World\" back with a capital H and W. [momoai (@momoai_daily)](https://x.com/momoai_daily/status/2132025236170408013) recorded twice: without the sound of the writing the model made out only \"X\" and \u300c\u725b\u903c\u300d (\"awesome\"), and in a quiet place it \u300c\u76f4\u63a5\u628a\u6211\u7684\u7b14\u8ff9\u8fd8\u539f\u4e86 80%\u300d (\"restored 80% of my handwriting outright\"). [huangserva (@servasyy_ai)](https://x.com/servasyy_ai/status/2132018693962125428) used a clip from Bert Creates ASMR (CC BY) and a new Codex session told only \u300c\u5199\u7684\u662f\u82f1\u6587\uff0c\u53ef\u4ee5\u9760\u58f0\u97f3\u548c\u7b14\u6746\u7684\u8fd0\u52a8\u6765\u63a8\u300d (\"it is English; you can infer it from the sound and the movement of the pen barrel\"), and reports \u300c5 \u4e2a\u8bcd\u300119 \u4e2a\u5b57\u6bcd\uff0c\u4e00\u4e2a\u6ca1\u9519\u300d (\"5 words, 19 letters, not one wrong\"), adding \u300c\u6700\u540e\u4e00\u4e2a\u8bcd\u5b83\u501f\u4e86\u4e0a\u6587\u300d (\"for the last word it borrowed from the context\"). [\u4e09\u53ea\u5bc2\u5bde (@sanzhijimo)](https://x.com/sanzhijimo/status/2132023876599394671) filmed their own writing, the pen tip never in view and a television audible in the background, and got \u300c4 \u4e2a\u5b57\uff0c\u5168\u5bf9\u300d (\"4 characters, all right\"), the closing punctuation included. [0xMeg (@DuoMeg)](https://x.com/DuoMeg/status/2132095759625724079), filming only a hand and half the pen, got \u300c\u9707\u60ca\u762b\u5750\uff01\u300d (\"slumped down in shock!\") and a stroke-by-stroke replay. [\u6728\u767d1209 (@trader_mubai)](https://x.com/trader_mubai/status/2132138688410972277) held the phone while writing, let the pen leave the frame for two seconds and recorded with their daughter crying through much of the clip, and writes \u300c\u8fd8\u662f\u88abGPT-6.3 Astra \u7ed9\u731c\u5230\u4e86\u300d (\"GPT-6.3 Astra still guessed it\"). [Super Niu (@Super_Nius)](https://x.com/Super_Nius/status/2132048240250163266) showed an \"Apple Pay\" example and saw that the model \u300c\u7b2c\u4e00\u65f6\u95f4\u8fd8\u662f\u622a\u5c4f\u5206\u6790\u6bcf\u4e00\u5e27\uff0c\u7136\u540e\u53bb\u5206\u6790\u624b\u7684\u8fd0\u52a8\u8f68\u8ff9\uff0c\u7136\u540e\u4e00\u4e2a\u70b9\u4e00\u4e2a\u70b9\u8fde\u7ebf\u53bb\u7ed8\u5236\u300d (\"first still took screenshots to analyse each frame, then the hand's path, then drew it point by point\"), getting closer from the third to the fifth image, and asks why, if it reads video directly, its reasoning still extracts frames.",
     "img_url": "https://frank-zy-dou.github.io/awesome-ai-3d-modeling-robotics/assets/images/s07-astra63-hidden-handwriting-techguyver.jpg",
     "remote_img": "https://frank-zy-dou.github.io/awesome-ai-3d-modeling-robotics/assets/images/s07-astra63-hidden-handwriting-techguyver.jpg",
     "rel_img": "assets/images/s07-astra63-hidden-handwriting-techguyver.jpg",
@@ -33536,6 +33536,41 @@
   },
   {
     "order_index": 904,
+    "id": "S100",
+    "domain": "audio",
+    "subsection": "Audio-visual understanding",
+    "rank_num": 3,
+    "rank": "rank-3",
+    "rank_label": "RANK 3 \u00b7 DEMO ONLY",
+    "rank_title": "Rank 3: Demonstration Media Only",
+    "title": "Typed Chinese guessed from a keyboard recording, an answer that partly drew on a folder name and that others could repeat only in part, made with GPT-6.3 Astra",
+    "author": "\u6b78\u85cf(guizang.ai) (@op7418)",
+    "coauthors": [],
+    "source_url": "https://x.com/op7418/status/2132000510773432730",
+    "platform": "X",
+    "desc": "The author writes \u300cGPT-6.3 Astra \u771f\u80fd\u6839\u636e\u6253\u5b57\u7684\u58f0\u97f3\u5224\u65ad\u6b63\u5728\u6253\u4ec0\u4e48\u5b57\uff01\u300d (\"GPT-6.3 Astra really can tell what is being typed from the sound of the typing!\") and \u300c\u6211\u8fd9\u4e2a\u5b57\u5b8c\u5168\u5c31\u662f\u968f\u4fbf\u6253\u7684\uff0c\u4e0d\u662f\u4efb\u4f55\u5178\u7c4d\u7684\u5185\u5bb9\u300d (\"I typed this entirely off the cuff; it is not from any classic text\"). The 20 s clip shows the author typing under the caption \u300c\u7ed9\u4ed6\u7684\u53ea\u6709\u8fd9\u6bb5\u89c6\u9891\u7684\u97f3\u9891\u300d (\"all it was given was this video's audio\"), beside a chat in which a recording, 12\u670813\u65e5 (1).mp3, is sent with \u300c\u4f60\u80fd\u6839\u636e\u8fd9\u4e2a\u97f3\u9891\u5206\u6790\u51fa\u6765\u6211\u6253\u4e86\u4ec0\u4e48\u5b57\u5417?\u300d (\"can you work out from this audio what I typed?\"). After \u300c\u7528\u65f6 7\u5206\u949f 10\u79d2\u300d (\"took 7 min 10 s\") the model answers \u300c\u8fd9\u662f\u4e00\u6bb5\u8bdd\uff0c\u6211\u60f3\u6d4b\u8bd5\u4e00\u4e0b 6.3 \u7684\u97f3\u9891\u80fd\u529b\u600e\u4e48\u6837\uff0c\u6211\u5199\u8fd9\u4e48\u591a\u662f\u4e0d\u662f\u591f\u4e86\uff0c\u8138\u524d\u9762\u7684\u4e09\u80d6\u86cb\u74dc\u5b50\u770b\u7740\u4e0d\u9519\u3002\u300d (\"This is a passage. I want to test how good 6.3's audio ability is. Is this much enough? The Sanpangdan sunflower seeds in front of me look good.\"), says \u300c\u6211\u5206\u6790\u4e86\u6574\u6bb5 39.55 \u79d2\u5f55\u97f3\uff0c\u628a\u76f8\u4f3c\u7684\u6309\u952e\u58f0\u5f52\u7c7b\uff0c\u518d\u7ed3\u5408\u62fc\u97f3\u89c4\u5f8b\u53cd\u63a8\u6587\u5b57\u300d (\"I analysed the whole 39.55 s recording, grouped similar keystroke sounds and worked back to the text through pinyin patterns\"), lines up \u4e09\u80d6\u86cb\u74dc\u5b50 with the waveform from 31.47 s to 34.72 s, and adds \u300c\u5176\u4e2d\u300c6.3\u300d\u4e5f\u53c2\u8003\u4e86\u5f53\u524d\u9879\u76ee\u76ee\u5f55\u540d\u300d (\"the '6.3' also drew on the current project folder name\"). [About two hours later](https://x.com/op7418/status/2132026916198871121) the author wrote that a friend thought the model might have read things on the computer, and that \u300c\u4e24\u4e2a\u670b\u53cb\u90fd\u65e0\u6cd5\u590d\u73b0\u8fd9\u4e2a\u7ed3\u679c\uff0c\u6240\u4ee5 6.3 \u5728\u8fd9\u4e2a\u4efb\u52a1\u4e0a\u6709\u53ef\u80fd\u4f5c\u5f0a\u4e86\u300d (\"neither of two friends could reproduce the result, so 6.3 may have cheated on this task\"). [About an hour later](https://x.com/op7418/status/2132044620922278186) the author wrote that Gemini, asked to review all the task logs, said the model had not cheated, and added \u300c\u4f46\u6211\u628a\u5f55\u97f3\u53d1\u7ed9\u4e24\u4e2a\u670b\u53cb\uff0c\u4ed6\u4eec\u7684 Codex \u786e\u5b9e\u6ca1\u529e\u6cd5\u5206\u6790\u51fa\u6765\u300d (\"but when I sent the recording to two friends, their Codex really could not work it out\"); [a second post](https://x.com/op7418/status/2132045288743567767) gives Gemini's account of the method: \u300c\u7acb\u4f53\u58f0\u5b9a\u4f4d\u3001\u6ce2\u5f62\u76f8\u5173\u6027\u805a\u7c7b\u548c\u6c49\u8bed\u62fc\u97f3\u66ff\u6362\u5bc6\u7801\u7834\u8bd1\u300d (\"stereo localization, waveform-correlation clustering and breaking a Chinese pinyin substitution cipher\"). [Later](https://x.com/op7418/status/2132057296339616066) the author wrote \u300c\u4e24\u4f4d\u670b\u53cb\u5728\u7528\u4e86\u8fd9\u4e2a\u63d0\u793a\u8bcd\u4ee5\u540e\uff0c\u90fd\u731c\u4e2d\u4e86\u4e00\u4e9b\u5185\u5bb9\uff1aFable \u731c\u4e2d\u7684\u5185\u5bb9\u6bd4\u8f83\u591a\uff0c6.3 Astra \u731c\u4e2d\u4e86\u4e00\u4e9b\u300d (\"after using this prompt both friends guessed part of it: Fable got more, 6.3 Astra some\"). [Asked afterwards](https://x.com/op7418/status/2132059144991764873), the model used for the original test \u300c\u8bf4\u4ed6\u6ca1\u6709\u8bfb\u6211\u7684\u4fe1\u606f\uff0c\u4f46\u662f\u53c2\u8003\u4e86 6.3 test \u8fd9\u4e2a\u6587\u4ef6\u5939\u540d\u5b57\uff0c\u6240\u4ee5\u8865\u4e86\u4e00\u4e9b\u4fe1\u606f\uff0c\u8fbe\u5230\u4e86\u8fd9\u4e48\u9ad8\u7684\u51c6\u786e\u7387\u300d (\"said it had not read my information but had drawn on the folder name 6.3 test, so it filled in some information and reached such high accuracy\"); the author adds that recording quality matters, for example if WeChat compresses the audio and drops the stereo. The author also posted [M467](#case-m467) and [S08](#case-s08).",
+    "img_url": "https://frank-zy-dou.github.io/awesome-ai-3d-modeling-robotics/assets/images/s100-astra63-keyboard-sound-op7418.jpg",
+    "remote_img": "https://frank-zy-dou.github.io/awesome-ai-3d-modeling-robotics/assets/images/s100-astra63-keyboard-sound-op7418.jpg",
+    "rel_img": "assets/images/s100-astra63-keyboard-sound-op7418.jpg",
+    "video_url": "https://huggingface.co/datasets/frankzydou/awesome-ai-3d-modeling-robotics-media/resolve/main/videos/s100-astra63-keyboard-sound-op7418.mp4",
+    "code_url": "",
+    "code_label": "Code",
+    "code_url2": "",
+    "code_label2": "",
+    "demo_url": "",
+    "demo_label": "Interactive Demo",
+    "model": "GPT-6.3 Astra (the post says \"GPT-6.3 Astra\")",
+    "model_labels": [
+      [
+        "GPT-6.3 Astra",
+        "openai",
+        false
+      ]
+    ],
+    "tools": "Codex (named in the author's later posts)"
+  },
+  {
+    "order_index": 905,
     "id": "S12",
     "domain": "audio",
     "subsection": "Music transcription and analysis",
@@ -33570,7 +33605,7 @@
     "tools": "Codex; Blender; Ableton Live, Python, librosa and Ozone; Z-Anatomy and BodyParts3D anatomy (per the article)"
   },
   {
-    "order_index": 905,
+    "order_index": 906,
     "id": "S13",
     "domain": "audio",
     "subsection": "Music transcription and analysis",
@@ -33605,7 +33640,7 @@
     "tools": "LilyPond (named in the post)"
   },
   {
-    "order_index": 906,
+    "order_index": 907,
     "id": "S14",
     "domain": "audio",
     "subsection": "Music transcription and analysis",
@@ -33640,7 +33675,7 @@
     "tools": ""
   },
   {
-    "order_index": 907,
+    "order_index": 908,
     "id": "S15",
     "domain": "audio",
     "subsection": "Music transcription and analysis",
@@ -33675,7 +33710,7 @@
     "tools": "the author's stem separator in djbooth (per a reply)"
   },
   {
-    "order_index": 908,
+    "order_index": 909,
     "id": "S16",
     "domain": "audio",
     "subsection": "Music transcription and analysis",
@@ -33710,7 +33745,7 @@
     "tools": ""
   },
   {
-    "order_index": 909,
+    "order_index": 910,
     "id": "S17",
     "domain": "audio",
     "subsection": "Music transcription and analysis",
@@ -33745,7 +33780,7 @@
     "tools": "Demucs, PyTorch, NumPy, SciPy, SoundFile, FFmpeg, Node.js with napi-rs/canvas and the Web Audio API (per a reply)"
   },
   {
-    "order_index": 910,
+    "order_index": 911,
     "id": "S18",
     "domain": "audio",
     "subsection": "Music transcription and analysis",
@@ -33780,7 +33815,7 @@
     "tools": ""
   },
   {
-    "order_index": 911,
+    "order_index": 912,
     "id": "S19",
     "domain": "audio",
     "subsection": "Music transcription and analysis",
@@ -33815,7 +33850,7 @@
     "tools": ""
   },
   {
-    "order_index": 912,
+    "order_index": 913,
     "id": "S55",
     "domain": "audio",
     "subsection": "Music transcription and analysis",
@@ -33850,7 +33885,7 @@
     "tools": ""
   },
   {
-    "order_index": 913,
+    "order_index": 914,
     "id": "S66",
     "domain": "audio",
     "subsection": "Music transcription and analysis",
@@ -33885,7 +33920,7 @@
     "tools": ""
   },
   {
-    "order_index": 914,
+    "order_index": 915,
     "id": "S67",
     "domain": "audio",
     "subsection": "Music transcription and analysis",
@@ -33920,7 +33955,7 @@
     "tools": ""
   },
   {
-    "order_index": 915,
+    "order_index": 916,
     "id": "S68",
     "domain": "audio",
     "subsection": "Music transcription and analysis",
@@ -33955,7 +33990,7 @@
     "tools": ""
   },
   {
-    "order_index": 916,
+    "order_index": 917,
     "id": "S69",
     "domain": "audio",
     "subsection": "Music transcription and analysis",
@@ -33990,7 +34025,7 @@
     "tools": ""
   },
   {
-    "order_index": 917,
+    "order_index": 918,
     "id": "S70",
     "domain": "audio",
     "subsection": "Music and sound generation",
@@ -34030,7 +34065,7 @@
     "tools": "Ableton Live 12 (per the video)"
   },
   {
-    "order_index": 918,
+    "order_index": 919,
     "id": "S71",
     "domain": "audio",
     "subsection": "Music and sound generation",
@@ -34065,7 +34100,7 @@
     "tools": "Blender 5.2.1 with Cycles and samples from VCSL and VSCO 2 Community Edition (per the notes)"
   },
   {
-    "order_index": 919,
+    "order_index": 920,
     "id": "S20",
     "domain": "audio",
     "subsection": "Music and sound generation",
@@ -34100,7 +34135,7 @@
     "tools": "ChatGPT Sites (per the screenshots)"
   },
   {
-    "order_index": 920,
+    "order_index": 921,
     "id": "S21",
     "domain": "audio",
     "subsection": "Music and sound generation",
@@ -34135,7 +34170,7 @@
     "tools": ""
   },
   {
-    "order_index": 921,
+    "order_index": 922,
     "id": "S22",
     "domain": "audio",
     "subsection": "Music and sound generation",
@@ -34170,7 +34205,7 @@
     "tools": "Web Audio with recorded instrument samples (per the page credits)"
   },
   {
-    "order_index": 922,
+    "order_index": 923,
     "id": "S72",
     "domain": "audio",
     "subsection": "Music and sound generation",
@@ -34205,7 +34240,7 @@
     "tools": "Three.js (per the page title)"
   },
   {
-    "order_index": 923,
+    "order_index": 924,
     "id": "S23",
     "domain": "audio",
     "subsection": "Music and sound generation",
@@ -34240,7 +34275,7 @@
     "tools": "Codex (per a reply); Suno through Suno MCP (per the prompt)"
   },
   {
-    "order_index": 924,
+    "order_index": 925,
     "id": "S24",
     "domain": "audio",
     "subsection": "Music and sound generation",
@@ -34275,7 +34310,7 @@
     "tools": "numpy (per the post)"
   },
   {
-    "order_index": 925,
+    "order_index": 926,
     "id": "S25",
     "domain": "audio",
     "subsection": "Music and sound generation",
@@ -34310,7 +34345,7 @@
     "tools": "Blender (per the post)"
   },
   {
-    "order_index": 926,
+    "order_index": 927,
     "id": "S26",
     "domain": "audio",
     "subsection": "Music and sound generation",
@@ -34345,7 +34380,7 @@
     "tools": ""
   },
   {
-    "order_index": 927,
+    "order_index": 928,
     "id": "S27",
     "domain": "audio",
     "subsection": "Music and sound generation",
@@ -34380,7 +34415,7 @@
     "tools": "a Versilian solo violin and NotePerformer for the rendering (per the model's message in a screenshot)"
   },
   {
-    "order_index": 928,
+    "order_index": 929,
     "id": "S28",
     "domain": "audio",
     "subsection": "Music and sound generation",
@@ -34415,7 +34450,7 @@
     "tools": ""
   },
   {
-    "order_index": 929,
+    "order_index": 930,
     "id": "S29",
     "domain": "audio",
     "subsection": "Music and sound generation",
@@ -34450,7 +34485,7 @@
     "tools": "Codex app; ACE Music v1 Flash; yt-dlp (per the prompt)"
   },
   {
-    "order_index": 930,
+    "order_index": 931,
     "id": "S30",
     "domain": "audio",
     "subsection": "Music and sound generation",
@@ -34485,7 +34520,7 @@
     "tools": "Suno; Codex; an FL Studio MCP server (per the replies); FL Studio (seen in the clip)"
   },
   {
-    "order_index": 931,
+    "order_index": 932,
     "id": "S31",
     "domain": "audio",
     "subsection": "Music and sound generation",
@@ -34520,7 +34555,7 @@
     "tools": ""
   },
   {
-    "order_index": 932,
+    "order_index": 933,
     "id": "S32",
     "domain": "audio",
     "subsection": "Music and sound generation",
@@ -34555,7 +34590,7 @@
     "tools": "Codex (per a reply)"
   },
   {
-    "order_index": 933,
+    "order_index": 934,
     "id": "S33",
     "domain": "audio",
     "subsection": "Music and sound generation",
@@ -34595,7 +34630,7 @@
     "tools": ""
   },
   {
-    "order_index": 934,
+    "order_index": 935,
     "id": "S34",
     "domain": "audio",
     "subsection": "Music and sound generation",
@@ -34630,7 +34665,7 @@
     "tools": ""
   },
   {
-    "order_index": 935,
+    "order_index": 936,
     "id": "S35",
     "domain": "audio",
     "subsection": "Music and sound generation",
@@ -34665,7 +34700,7 @@
     "tools": "Suno v6 (per the post)"
   },
   {
-    "order_index": 936,
+    "order_index": 937,
     "id": "S36",
     "domain": "audio",
     "subsection": "Music and sound generation",
@@ -34700,7 +34735,7 @@
     "tools": ""
   },
   {
-    "order_index": 937,
+    "order_index": 938,
     "id": "S56",
     "domain": "audio",
     "subsection": "Music and sound generation",
@@ -34735,7 +34770,7 @@
     "tools": "Suno through Suno MCP (per the prompt)"
   },
   {
-    "order_index": 938,
+    "order_index": 939,
     "id": "S57",
     "domain": "audio",
     "subsection": "Music and sound generation",
@@ -34770,7 +34805,7 @@
     "tools": ""
   },
   {
-    "order_index": 939,
+    "order_index": 940,
     "id": "S58",
     "domain": "audio",
     "subsection": "Music and sound generation",
@@ -34805,7 +34840,7 @@
     "tools": ""
   },
   {
-    "order_index": 940,
+    "order_index": 941,
     "id": "S73",
     "domain": "audio",
     "subsection": "Music and sound generation",
@@ -34840,7 +34875,7 @@
     "tools": ""
   },
   {
-    "order_index": 941,
+    "order_index": 942,
     "id": "S74",
     "domain": "audio",
     "subsection": "Music and sound generation",
@@ -34875,7 +34910,7 @@
     "tools": "Three.js (per the post)"
   },
   {
-    "order_index": 942,
+    "order_index": 943,
     "id": "S75",
     "domain": "audio",
     "subsection": "Music and sound generation",
@@ -34910,7 +34945,7 @@
     "tools": ""
   },
   {
-    "order_index": 943,
+    "order_index": 944,
     "id": "S76",
     "domain": "audio",
     "subsection": "Music and sound generation",
@@ -34945,7 +34980,7 @@
     "tools": ""
   },
   {
-    "order_index": 944,
+    "order_index": 945,
     "id": "S77",
     "domain": "audio",
     "subsection": "Music and sound generation",
@@ -34980,7 +35015,7 @@
     "tools": ""
   },
   {
-    "order_index": 945,
+    "order_index": 946,
     "id": "S78",
     "domain": "audio",
     "subsection": "Music and sound generation",
@@ -35015,7 +35050,7 @@
     "tools": "LilyPond 2.24 (per the prompt)"
   },
   {
-    "order_index": 946,
+    "order_index": 947,
     "id": "S79",
     "domain": "audio",
     "subsection": "Music and sound generation",
@@ -35050,7 +35085,7 @@
     "tools": "irodori (per a reply)"
   },
   {
-    "order_index": 947,
+    "order_index": 948,
     "id": "S80",
     "domain": "audio",
     "subsection": "Music and sound generation",
@@ -35085,7 +35120,7 @@
     "tools": ""
   },
   {
-    "order_index": 948,
+    "order_index": 949,
     "id": "S81",
     "domain": "audio",
     "subsection": "Music and sound generation",
@@ -35120,7 +35155,7 @@
     "tools": ""
   },
   {
-    "order_index": 949,
+    "order_index": 950,
     "id": "S82",
     "domain": "audio",
     "subsection": "Music and sound generation",
@@ -35155,7 +35190,7 @@
     "tools": "Suno v6 through Suno MCP, Apple Metal for rendering, ffmpeg and ffprobe (per the post)"
   },
   {
-    "order_index": 950,
+    "order_index": 951,
     "id": "S83",
     "domain": "audio",
     "subsection": "Music and sound generation",
@@ -35190,7 +35225,7 @@
     "tools": ""
   },
   {
-    "order_index": 951,
+    "order_index": 952,
     "id": "S37",
     "domain": "audio",
     "subsection": "Sound for animation, games and video",
@@ -35225,7 +35260,7 @@
     "tools": "React, TypeScript, React Three Fiber, Three.js and Web Audio (per the README); GitHub and Vercel (per the prompt)"
   },
   {
-    "order_index": 952,
+    "order_index": 953,
     "id": "S84",
     "domain": "audio",
     "subsection": "Sound for animation, games and video",
@@ -35260,7 +35295,7 @@
     "tools": "Python, OpenGL and FFmpeg (per the README)"
   },
   {
-    "order_index": 953,
+    "order_index": 954,
     "id": "S85",
     "domain": "audio",
     "subsection": "Sound for animation, games and video",
@@ -35295,7 +35330,7 @@
     "tools": "CapyAI (per the post and the README); Python with NumPy, OpenCV, pycairo, SciPy and Pillow, and FFmpeg (per the README)"
   },
   {
-    "order_index": 954,
+    "order_index": 955,
     "id": "S38",
     "domain": "audio",
     "subsection": "Sound for animation, games and video",
@@ -35330,7 +35365,7 @@
     "tools": "Three.js and WebGL (per the post)"
   },
   {
-    "order_index": 955,
+    "order_index": 956,
     "id": "S39",
     "domain": "audio",
     "subsection": "Sound for animation, games and video",
@@ -35365,7 +35400,7 @@
     "tools": ""
   },
   {
-    "order_index": 956,
+    "order_index": 957,
     "id": "S40",
     "domain": "audio",
     "subsection": "Sound for animation, games and video",
@@ -35400,7 +35435,7 @@
     "tools": "Codex (per the post)"
   },
   {
-    "order_index": 957,
+    "order_index": 958,
     "id": "S41",
     "domain": "audio",
     "subsection": "Sound for animation, games and video",
@@ -35435,7 +35470,7 @@
     "tools": ""
   },
   {
-    "order_index": 958,
+    "order_index": 959,
     "id": "S42",
     "domain": "audio",
     "subsection": "Sound for animation, games and video",
@@ -35470,7 +35505,7 @@
     "tools": ""
   },
   {
-    "order_index": 959,
+    "order_index": 960,
     "id": "S43",
     "domain": "audio",
     "subsection": "Sound for animation, games and video",
@@ -35505,7 +35540,7 @@
     "tools": "Blender; Blender MCP (per the post)"
   },
   {
-    "order_index": 960,
+    "order_index": 961,
     "id": "S44",
     "domain": "audio",
     "subsection": "Sound for animation, games and video",
@@ -35540,7 +35575,7 @@
     "tools": "Suno (for the song); Fal (guessed by the author)"
   },
   {
-    "order_index": 961,
+    "order_index": 962,
     "id": "S45",
     "domain": "audio",
     "subsection": "Sound for animation, games and video",
@@ -35575,7 +35610,7 @@
     "tools": ""
   },
   {
-    "order_index": 962,
+    "order_index": 963,
     "id": "S46",
     "domain": "audio",
     "subsection": "Sound for animation, games and video",
@@ -35610,7 +35645,7 @@
     "tools": ""
   },
   {
-    "order_index": 963,
+    "order_index": 964,
     "id": "S47",
     "domain": "audio",
     "subsection": "Sound for animation, games and video",
@@ -35645,7 +35680,7 @@
     "tools": ""
   },
   {
-    "order_index": 964,
+    "order_index": 965,
     "id": "S48",
     "domain": "audio",
     "subsection": "Sound for animation, games and video",
@@ -35680,7 +35715,7 @@
     "tools": ""
   },
   {
-    "order_index": 965,
+    "order_index": 966,
     "id": "S49",
     "domain": "audio",
     "subsection": "Sound for animation, games and video",
@@ -35715,7 +35750,7 @@
     "tools": ""
   },
   {
-    "order_index": 966,
+    "order_index": 967,
     "id": "S50",
     "domain": "audio",
     "subsection": "Sound for animation, games and video",
@@ -35750,7 +35785,7 @@
     "tools": "Python; GLSL with OpenGL 4.3 and ModernGL (per the second post)"
   },
   {
-    "order_index": 967,
+    "order_index": 968,
     "id": "S52",
     "domain": "audio",
     "subsection": "Sound for animation, games and video",
@@ -35785,7 +35820,7 @@
     "tools": ""
   },
   {
-    "order_index": 968,
+    "order_index": 969,
     "id": "S53",
     "domain": "audio",
     "subsection": "Sound for animation, games and video",
@@ -35820,7 +35855,7 @@
     "tools": "Three.js and GLSL (per the post)"
   },
   {
-    "order_index": 969,
+    "order_index": 970,
     "id": "S54",
     "domain": "audio",
     "subsection": "Sound for animation, games and video",
@@ -35855,7 +35890,7 @@
     "tools": ""
   },
   {
-    "order_index": 970,
+    "order_index": 971,
     "id": "S86",
     "domain": "audio",
     "subsection": "Sound for animation, games and video",
@@ -35895,7 +35930,7 @@
     "tools": ""
   },
   {
-    "order_index": 971,
+    "order_index": 972,
     "id": "S87",
     "domain": "audio",
     "subsection": "Sound for animation, games and video",
@@ -35930,7 +35965,7 @@
     "tools": "Blender and a custom renderer (per a reply)"
   },
   {
-    "order_index": 972,
+    "order_index": 973,
     "id": "S88",
     "domain": "audio",
     "subsection": "Sound for animation, games and video",
@@ -35965,7 +36000,7 @@
     "tools": "Python with NumPy and SciPy for the music, FFmpeg (per the model's answer in the screenshot)"
   },
   {
-    "order_index": 973,
+    "order_index": 974,
     "id": "S89",
     "domain": "audio",
     "subsection": "Sound for animation, games and video",
@@ -36000,7 +36035,7 @@
     "tools": "Rust, Metal shaders and FFmpeg (per the model's account in a reply)"
   },
   {
-    "order_index": 974,
+    "order_index": 975,
     "id": "S90",
     "domain": "audio",
     "subsection": "Sound for animation, games and video",
@@ -36035,7 +36070,7 @@
     "tools": ""
   },
   {
-    "order_index": 975,
+    "order_index": 976,
     "id": "S91",
     "domain": "audio",
     "subsection": "Sound for animation, games and video",
@@ -36070,7 +36105,7 @@
     "tools": "ffmpeg, Python, Node, Chromium and sox in the sandbox (per the prompt)"
   },
   {
-    "order_index": 976,
+    "order_index": 977,
     "id": "S92",
     "domain": "audio",
     "subsection": "Sound for animation, games and video",
@@ -36105,7 +36140,7 @@
     "tools": ""
   },
   {
-    "order_index": 977,
+    "order_index": 978,
     "id": "S93",
     "domain": "audio",
     "subsection": "Sound for animation, games and video",
@@ -36140,7 +36175,7 @@
     "tools": ""
   },
   {
-    "order_index": 978,
+    "order_index": 979,
     "id": "S94",
     "domain": "audio",
     "subsection": "Sound for animation, games and video",
@@ -36175,7 +36210,7 @@
     "tools": "Blender on an RTX 5060 Ti (per the post)"
   },
   {
-    "order_index": 979,
+    "order_index": 980,
     "id": "S95",
     "domain": "audio",
     "subsection": "Sound for animation, games and video",
@@ -36210,7 +36245,7 @@
     "tools": "ffmpeg, Python, Node, Chromium and sox in the sandbox (per the prompt)"
   },
   {
-    "order_index": 980,
+    "order_index": 981,
     "id": "S96",
     "domain": "audio",
     "subsection": "Sound for animation, games and video",
@@ -36245,7 +36280,7 @@
     "tools": ""
   },
   {
-    "order_index": 981,
+    "order_index": 982,
     "id": "S97",
     "domain": "audio",
     "subsection": "Sound for animation, games and video",
@@ -36280,7 +36315,7 @@
     "tools": ""
   },
   {
-    "order_index": 982,
+    "order_index": 983,
     "id": "S98",
     "domain": "audio",
     "subsection": "Sound for animation, games and video",
@@ -36315,7 +36350,7 @@
     "tools": ""
   },
   {
-    "order_index": 983,
+    "order_index": 984,
     "id": "S99",
     "domain": "audio",
     "subsection": "Sound for animation, games and video",
