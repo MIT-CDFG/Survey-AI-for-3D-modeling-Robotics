@@ -2132,7 +2132,32 @@ def build_model_filter_html(gallery_items):
     note = "Names are as the cards show them. A case that names several models is counted under each."
     if any(unverified_of.values()):
         note += " A dashed outline marks a name the author used for a model the vendor had not announced."
-    return f"""
+
+    # The model dock (2026-12-13, maintainer request): the same choices in one select at the bottom of the
+    # screen, shown once the filter card has scrolled away, so a reader deep in the gallery can switch model.
+    def opt(value, label):
+        return f'<option value="{html_escape(value)}">{html_escape(label)}</option>'
+    dock_groups = [f'<optgroup label="Newest and most used">{"".join(opt(n, f"{n} ({counts[n]})") for n in featured)}</optgroup>']
+    for v, title in MODEL_FILTER_GROUPS:
+        names = sorted((n for n in counts if vendor_of[n] == v), key=lambda n: _model_filter_sort_key(n, v))
+        if not names:
+            continue
+        opts = [opt(f"vendor:{v}", f"{MODEL_FILTER_VENDOR_PILL[v]} ({vendor_cases[v]})")] if v in MODEL_FILTER_VENDOR_PILL else []
+        opts += [opt(n, f"{n} ({counts[n]})") for n in names]
+        dock_groups.append(f'<optgroup label="{html_escape(title)}">{"".join(opts)}</optgroup>')
+    dock_html = f"""
+        <!-- Model dock: switch model from the bottom of the screen -->
+        <div class="model-dock" id="model-dock" role="region" aria-label="Switch model" hidden>
+          <label class="model-dock-label" for="model-dock-select">Model</label>
+          <select id="model-dock-select" onchange="dockSetModel(this.value)">
+            <option value="all">All models ({len(gallery_items)})</option>
+            {"".join(dock_groups)}
+          </select>
+          <span class="model-dock-count" aria-live="polite"><strong id="model-dock-count">{len(gallery_items)}</strong> <span id="model-dock-noun">cases</span></span>
+          <button type="button" class="model-dock-filters" onclick="scrollToAnchor(document.querySelector('.gallery-controls-card'), true)">All filters ↑</button>
+        </div>
+"""
+    row_html = f"""
           <!-- Row 3: Model Filter -->
           <div class="filter-row model-filter-row">
             <div class="filter-label">Model:</div>
@@ -2155,6 +2180,7 @@ def build_model_filter_html(gallery_items):
             </div>
           </div>
 """
+    return row_html, dock_html
 
 
 def render_tile_html(item, stack_id=""):
@@ -2928,7 +2954,7 @@ def build_full_html():
     anim_count = len([x for x in gallery_items if x["domain"] == "animation"])
     re_count = len([x for x in gallery_items if x["domain"] == "reverse"])
     audio_count = len([x for x in gallery_items if x["domain"] == "audio"])
-    model_filter_html = build_model_filter_html(gallery_items)
+    model_filter_html, model_dock_html = build_model_filter_html(gallery_items)
 
     pdf_pages, pdf_size_str = read_pdf_info()
     latest_date_iso = get_latest_update_date()
@@ -3084,7 +3110,7 @@ def build_full_html():
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inconsolata:wght@400;500;600;700&family=Libertinus+Sans:ital,wght@0,400;0,700;1,400&family=Libertinus+Serif:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="css/style.css?v=20261213-model-filter">
+  <link rel="stylesheet" href="css/style.css?v=20261213-model-dock">
 </head>
 <body id="top">
 
@@ -3548,6 +3574,7 @@ def build_full_html():
 
         <!-- Archival Sections Grouped by Domain and Subsection -->
         {gallery_sections_html}
+{model_dock_html}
       </div>
     </div>
   </section>
@@ -3814,6 +3841,11 @@ def build_full_html():
         p.classList.toggle('active', on);
         p.setAttribute('aria-pressed', on ? 'true' : 'false');
       }});
+      var dockSel = document.getElementById('model-dock-select');
+      if (dockSel) {{
+        dockSel.value = activeModel;
+        if (dockSel.value !== activeModel) dockSel.value = 'all';
+      }}
     }}
 
     function setModelFilter(model) {{
@@ -3832,6 +3864,29 @@ def build_full_html():
       var label = tog.querySelector('.model-more-text');
       if (label) label.textContent = label.getAttribute(open ? 'data-close' : 'data-open');
     }}
+
+    // The dock at the bottom of the screen: switch model, then show the results from their start
+    function dockSetModel(value) {{
+      setModelFilter(value);
+      var first = null;
+      document.querySelectorAll('.gallery-domain-section').forEach(function(s) {{
+        if (!first && s.style.display !== 'none') first = s;
+      }});
+      var target = first || document.querySelector('.gallery-controls-card');
+      if (target) scrollToAnchor(target, true);
+    }}
+
+    // The dock appears once the filter card has scrolled up under the top bar, and hides again near it
+    (function() {{
+      var dock = document.getElementById('model-dock');
+      var card = document.querySelector('.gallery-controls-card');
+      if (!dock || !card || !('IntersectionObserver' in window)) return;
+      new IntersectionObserver(function(entries) {{
+        entries.forEach(function(e) {{
+          dock.hidden = !(!e.isIntersecting && e.boundingClientRect.bottom < 0);
+        }});
+      }}, {{ rootMargin: '-64px 0px 0px 0px' }}).observe(card);
+    }})();
 
     function tileMatchesModel(t) {{
       if (activeModel === 'all') return true;
@@ -4282,6 +4337,12 @@ def build_full_html():
       var countEl = document.getElementById('gallery-visible-count');
       if (countEl) {{
         countEl.innerText = visibleCount;
+      }}
+      var dockCount = document.getElementById('model-dock-count');
+      if (dockCount) {{
+        dockCount.innerText = visibleCount;
+        var dockNoun = document.getElementById('model-dock-noun');
+        if (dockNoun) dockNoun.innerText = visibleCount === 1 ? 'case' : 'cases';
       }}
       var toolsEl = document.getElementById('gallery-visible-tools');
       if (toolsEl) toolsEl.innerText = toolCount;

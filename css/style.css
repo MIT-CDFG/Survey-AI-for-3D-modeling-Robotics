@@ -2399,6 +2399,97 @@ code, pre, kbd, samp, tt {
   color: var(--ink-secondary);
 }
 
+/* Model dock (2026-12-13): a model switch at the bottom of the screen once the filter card has scrolled away */
+.model-dock {
+  position: fixed;
+  left: 50%;
+  bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+  transform: translateX(-50%);
+  z-index: 1400; /* under the Contents button (1500) and the viewers */
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  max-width: min(600px, calc(100vw - 24px));
+  padding: 0.4rem 0.45rem 0.4rem 1rem;
+  background: var(--bg-surface, #fff);
+  border: 1px solid var(--border-line);
+  border-radius: var(--radius-full);
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.16);
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+}
+
+.model-dock[hidden] {
+  display: none;
+}
+
+.model-dock-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--ink-secondary);
+}
+
+.model-dock select {
+  flex: 1 1 auto;
+  min-width: 0;
+  max-width: 280px;
+  padding: 0.3rem 0.6rem;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-full);
+  background: #fff;
+  color: var(--ink-primary);
+  font-family: inherit;
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+
+.model-dock-count {
+  color: var(--ink-secondary);
+  white-space: nowrap;
+}
+
+.model-dock-count strong {
+  color: var(--ink-primary);
+}
+
+.model-dock-filters {
+  border: none;
+  background: transparent;
+  color: var(--mit-red);
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 700;
+  white-space: nowrap;
+  padding: 0.35rem 0.65rem;
+  border-radius: var(--radius-full);
+  cursor: pointer;
+}
+
+.model-dock-filters:hover,
+.model-dock-filters:focus-visible {
+  background: rgba(117, 0, 20, 0.07);
+}
+
+@media (max-width: 768px) {
+  .model-dock {
+    left: 12px;
+    right: 12px;
+    transform: none;
+    max-width: none;
+    bottom: calc(72px + env(safe-area-inset-bottom, 0px)); /* above the Contents button */
+  }
+
+  .model-dock select {
+    max-width: none;
+  }
+
+  .model-dock-filters {
+    display: none;
+  }
+}
+
 @media (max-width: 768px) {
   .model-group {
     flex-direction: column;
