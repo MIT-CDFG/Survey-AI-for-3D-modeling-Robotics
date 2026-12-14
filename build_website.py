@@ -370,6 +370,7 @@ LABEL_DATA = {
     "tab:workflow-comparison": ("Table", "2"),
     "tab:eval-3d": ("Table", "3"),
     "tab:eval-robot": ("Table", "4"),
+    "tab:eval-av": ("Table", "5"),
     "tab:speed": ("Table", "5"),
     "tab:eval-protocols": ("Table", "6"),
     "tab:index": ("Table", "7"),
@@ -402,6 +403,7 @@ LABEL_DATA = {
     "sec:evaluation": ("Section", "5"),
     "sec:eval-3d": ("Section", "5.1"),
     "sec:eval-robot": ("Section", "5.2"),
+    "sec:eval-av": ("Section", "5.3"),
     "sec:eval-demonstrations": ("Section", "5.3"),
     "sec:eval-generations": ("Section", "5.4"),
     "sec:eval-field": ("Section", "5.5"),
@@ -953,7 +955,7 @@ def get_gallery_items(cases, readme_text=None):
     return items
 
 def count_benchmark_rows(readme_text):
-    """Rows in the archive's two benchmark tables: (robotics, 3D/CAD/spatial)."""
+    """Rows in the archive's benchmark tables: (robotics, 3D/CAD/spatial, video and audio, reverse engineering)."""
     lines = readme_text.split("\n")
     def rows(head):
         if head not in lines:
@@ -966,13 +968,13 @@ def count_benchmark_rows(readme_text):
             if l.startswith("| ") and not l.startswith("| Evaluation |"):
                 n += 1
         return n
-    return rows("### Robotics and embodied"), rows("### 3D, CAD and spatial")
+    return rows("### Robotics and embodied"), rows("### 3D, CAD and spatial"), rows("### Video and audio understanding"), rows("### Reverse engineering of programs")
 
 
 def parse_benchmarks_section(readme_text):
     m = re.search(r'## Benchmarks\s*(.*?)(?=\n## |\Z)', readme_text, re.DOTALL)
     if not m:
-        return "", "", "", ""
+        return "", "", "", "", "", ""
     
     bm_sec = m.group(1)
     subsecs = re.split(r'\n###\s+', bm_sec)
@@ -1039,6 +1041,8 @@ def parse_benchmarks_section(readme_text):
 
     robotics_html = ""
     cad_html = ""
+    av_html = ""
+    re_html = ""
     notes_html = ""
 
     for s in subsecs[1:]:
@@ -1048,6 +1052,10 @@ def parse_benchmarks_section(readme_text):
         
         if "Robotics" in sub_title or "embodied" in sub_title:
             robotics_html = format_table(body)
+        elif "Video" in sub_title or "audio" in sub_title:
+            av_html = format_table(body)
+        elif "Reverse" in sub_title:
+            re_html = format_table(body)
         elif "3D" in sub_title or "CAD" in sub_title or "spatial" in sub_title:
             table_part = body
             if "Notes on coverage:" in body:
@@ -1064,11 +1072,11 @@ def parse_benchmarks_section(readme_text):
                 notes_html = "\n".join(note_lis)
             cad_html = format_table(table_part)
 
-    return intro, robotics_html, cad_html, notes_html
+    return intro, robotics_html, cad_html, av_html, re_html, notes_html
 
 def build_benchmarks_section_html(readme_text):
-    intro, robotics_table, cad_table, notes_html = parse_benchmarks_section(readme_text)
-    n_robot, n_cad = count_benchmark_rows(readme_text)
+    intro, robotics_table, cad_table, av_table, re_table, notes_html = parse_benchmarks_section(readme_text)
+    n_robot, n_cad, n_av, n_re = count_benchmark_rows(readme_text)
     
     html = f'''
         <!-- Quantitative Benchmark Section -->
@@ -1095,6 +1103,24 @@ def build_benchmarks_section_html(readme_text):
           <div class="table-scroll-hint" aria-hidden="true">Swipe sideways to see every column →</div>
           <div class="table-container">
             {cad_table}
+          </div>
+
+          <h4 style="font-family: var(--font-sans); font-size: 1.05rem; font-weight: 700; color: var(--ink-primary); margin: 2.25rem 0 0.75rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem;">
+            <span>2.3 Video &amp; Audio Understanding ({n_av} Benchmark Suites)</span>
+            <span style="font-size: 0.75rem; font-weight: 600; padding: 0.2rem 0.6rem; border-radius: 4px; background: #dcfce7; color: #166534;">Speech &amp; Sound · First-person Video · Long Video</span>
+          </h4>
+          <div class="table-scroll-hint" aria-hidden="true">Swipe sideways to see every column →</div>
+          <div class="table-container">
+            {av_table}
+          </div>
+
+          <h4 style="font-family: var(--font-sans); font-size: 1.05rem; font-weight: 700; color: var(--ink-primary); margin: 2.25rem 0 0.75rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem;">
+            <span>2.4 Reverse Engineering ({n_re} Benchmark Suites)</span>
+            <span style="font-size: 0.75rem; font-weight: 600; padding: 0.2rem 0.6rem; border-radius: 4px; background: #ede9fe; color: #5b21b6;">Compiled Programs · Firmware · Protocols</span>
+          </h4>
+          <div class="table-scroll-hint" aria-hidden="true">Swipe sideways to see every column →</div>
+          <div class="table-container">
+            {re_table}
           </div>
 
           <div class="benchmark-coverage-card" style="margin-top: 1.75rem; padding: 1.25rem 1.5rem; background: var(--bg-surface); border: 1px solid var(--border-subtle); border-left: 4px solid var(--mit-red); border-radius: 6px;">
@@ -1876,6 +1902,7 @@ _MODEL_PATTERNS = [
     (r"\bCodex (?:Sol|sol) ?" + _NUM + r"\b", lambda m: "GPT-" + m.group(1) + " Sol", 2),
     (r"\bSol " + _NUM + r"\b", lambda m: "GPT-" + m.group(1) + " Sol", 2),
     (r"\b(?:Claude )?(Opus|Sonnet|Haiku|Fable)[ -]?" + _NUM + r"\b", lambda m: "Claude " + m.group(1) + " " + m.group(2), 2),
+    (r"\bGemini Decisions? 1\b", lambda m: "Gemini Decision 1", 2),
     (r"\bGemini " + _NUM + r"(?: (Argon|Neon|Carbon|Hydrogen|Pro|Flash|Ultra))?\b",
      lambda m: "Gemini " + m.group(1) + (" " + m.group(2) if m.group(2) else ""), 2),
     (r"\bGemini (Flash|Pro) " + _NUM + r"\b", lambda m: "Gemini " + m.group(2) + " " + m.group(1), 2),
