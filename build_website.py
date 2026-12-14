@@ -1982,6 +1982,14 @@ def _scan_models(text):
 MODEL_LABEL_PRIORITY = ["GPT-6.3 Astra", "Claude Fable 5.2", "Claude Opus 5.5", "Gemini 4 Neon", "Gemini 4 Carbon", "GPT-6.2 Astra", "GPT-6.2 Sol"]
 
 
+# The gallery's default order puts the cases that name this model first in every category (maintainer request, 2026-12-13)
+NEWEST_MODEL = MODEL_LABEL_PRIORITY[0]
+
+
+def names_newest_model(item):
+    return any(l[0] == NEWEST_MODEL for l in item.get("model_labels") or model_labels(item.get("model", ""), item["id"]))
+
+
 def order_labels(labels):
     rank = {n: i for i, n in enumerate(MODEL_LABEL_PRIORITY)}
     return sorted(labels, key=lambda l: rank.get(l[0], len(rank)))
@@ -2326,7 +2334,8 @@ def render_tile_html(item, stack_id=""):
     labels = item.get("model_labels") or model_labels(item.get("model", ""), item["id"])
     # for the Model filter: the card's model names and their vendors, "|"-separated
     models_attr = (f' data-models="{html_escape("|".join(dict.fromkeys(l[0] for l in labels)))}"'
-                   f' data-vendors="{"|".join(sorted({l[1] for l in labels}))}"')
+                   f' data-vendors="{"|".join(sorted({l[1] for l in labels}))}"'
+                   + (' data-newest="1"' if any(l[0] == NEWEST_MODEL for l in labels) else ""))
     return f"""
     <div class="gallery-tile {domain_class} {rank_class}{co_class}" data-domain="{item['domain']}" data-rank="{item['rank']}" data-rank-num="{item['rank_num']}" data-order="{item['order_index']}" data-id="{item['id']}" data-author="{html_escape(item['author'])}" data-desc="{html_escape(item['title'] + ' ' + item['desc'])}" data-search="{html_escape(search_blob)}"{models_attr}{stack_attr}>
       {media_wrap_html}
@@ -2821,8 +2830,10 @@ def build_case_sections_html(gallery_items):
 
         for sub_title, items in sub_dict.items():
             slug = slugify(sub_title)
+            # default order: cases that name the newest model first, then archive order (rank 1, 2, 3)
+            items = sorted(items, key=lambda it: (0 if names_newest_model(it) else 1, it["order_index"]))
             # one stack per author with STACK_MIN or more cases here, placed where the
-            # author's first case sits; the member tiles follow in archive order
+            # author's first case sits; the member tiles follow in the same order
             by_author = {}
             for it in items:
                 by_author.setdefault(author_key(it), []).append(it)
@@ -3556,6 +3567,7 @@ def build_full_html():
             <div class="gallery-sort-wrap" style="display: flex; align-items: center; gap: 0.5rem; font-family: var(--font-sans); font-size: 0.85rem;">
               <label for="gallery-sort" style="color: var(--ink-secondary); font-weight: 600;">Sort:</label>
               <select id="gallery-sort" onchange="sortGallery()" style="padding: 0.35rem 0.65rem; border-radius: 4px; border: 1px solid var(--border-subtle); background: var(--bg-surface); color: var(--ink-primary); font-family: var(--font-sans); font-size: 0.85rem; cursor: pointer;">
+                <option value="newest">Newest Model First ({NEWEST_MODEL})</option>
                 <option value="default">Archive Order</option>
                 <option value="rank">Evidence Rank (Rank 1 → 2 → 3)</option>
                 <option value="id">Case ID (A–Z)</option>
@@ -3906,7 +3918,12 @@ def build_full_html():
         var tiles = Array.from(grid.querySelectorAll('.gallery-tile'));
 
         tiles.sort(function(a, b) {{
-          if (sortBy === 'rank') {{
+          if (sortBy === 'newest') {{
+            var nA = a.getAttribute('data-newest') === '1' ? 0 : 1;
+            var nB = b.getAttribute('data-newest') === '1' ? 0 : 1;
+            if (nA !== nB) return nA - nB;
+            return parseInt(a.getAttribute('data-order') || '0', 10) - parseInt(b.getAttribute('data-order') || '0', 10);
+          }} else if (sortBy === 'rank') {{
             var rA = parseInt(a.getAttribute('data-rank-num') || '3', 10);
             var rB = parseInt(b.getAttribute('data-rank-num') || '3', 10);
             if (rA !== rB) return rA - rB;
