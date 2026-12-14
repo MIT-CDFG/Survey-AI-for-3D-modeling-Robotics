@@ -1,7 +1,7 @@
 # On the Opportunities and Risks of Frontier Models for 3D Modeling, Computational Design and Robotics
 
 - **Project page:** [https://mit-cdfg.github.io/Survey-AI-for-3D-modeling-Robotics/](https://mit-cdfg.github.io/Survey-AI-for-3D-modeling-Robotics/)
-- **Paper PDF (361 pages, 3.9 MB):** [https://mit-cdfg.github.io/Survey-AI-for-3D-modeling-Robotics/paper.pdf](https://mit-cdfg.github.io/Survey-AI-for-3D-modeling-Robotics/paper.pdf)
+- **Paper PDF (366 pages, 3.9 MB):** [https://mit-cdfg.github.io/Survey-AI-for-3D-modeling-Robotics/paper.pdf](https://mit-cdfg.github.io/Survey-AI-for-3D-modeling-Robotics/paper.pdf)
 - **Paper summary page:** [https://mit-cdfg.github.io/Survey-AI-for-3D-modeling-Robotics/paper.html](https://mit-cdfg.github.io/Survey-AI-for-3D-modeling-Robotics/paper.html)
 - **Case archive (GitHub):** [https://github.com/Frank-ZY-Dou/awesome-ai-3d-modeling-robotics](https://github.com/Frank-ZY-Dou/awesome-ai-3d-modeling-robotics)
 - **Research group:** [Computational Design and Fabrication Group (CDFG), MIT CSAIL](https://cdfg.csail.mit.edu/)
@@ -14,28 +14,28 @@ Computational Design and Fabrication Group (CDFG), MIT CSAIL
 
 ## Abstract
 
-Recent frontier multimodal models, including GPT-6 Astra, GPT-6.2 Astra and GPT-6.3 Astra, Claude Opus 5.5 and Fable 5.2, and Gemini 4 Argon and Carbon, exhibit capabilities in 3D modeling, computational design and robotics that earlier models lacked. The most current evidence of these capabilities comes from public demonstrations and vendor reports, which appear well before peer-reviewed evaluations. This survey collects and verifies 2487 public posts and their accompanying benchmark evaluations across 1066 cases to assess what these models can reliably accomplish and where human expertise remains necessary. It is maintained as a live record that is updated as new results appear. The record shows that *3D spatial perception, geometric reasoning and scene understanding have advanced substantially over previous model generations*, and it supports three findings about what this advance means in practice. First, frontier models are now effective drafting tools for 3D and CAD work: they produce editable scenes and parametric assemblies containing hundreds of verified solids and improve substantially over prior generations on standardized CAD benchmarks, although confirming conformance to tolerances and manufacturability requires further evaluation. Second, in robotics, models are most effective in offline development, where they synthesize controllers in simulation for subsequent deployment on hardware. This is because multi-second inference latency precludes fast closed-loop control and online action selection succeeds on coarse manipulation but rarely on precise, contact-rich tasks. Third, reported performance depends substantially on the software interfaces connecting a model to its tools, so benchmark results characterize complete model and harness systems rather than models in isolation. We organize this evidence by interface, development mode and feedback mechanism, identify applications where these models already alter practice, and outline the open problems in physical safety, attribution and evaluation that must be resolved before real-world adoption.
+Recent frontier multimodal models, including GPT-6 Astra, GPT-6.2 Astra and GPT-6.3 Astra, Claude Opus 5.5 and Fable 5.2, and Gemini 4 Argon and Carbon, exhibit capabilities in 3D modeling, computational design and robotics that earlier models lacked. The most current evidence of these capabilities comes from public demonstrations and vendor reports, which appear well before peer-reviewed evaluations. This survey collects and verifies 2526 public posts and their accompanying benchmark evaluations across 1093 cases to assess what these models can reliably accomplish and where human expertise remains necessary. It is maintained as a live record that is updated as new results appear. The record shows that *3D spatial perception, geometric reasoning and scene understanding have advanced substantially over previous model generations*, and it supports three findings about what this advance means in practice. First, frontier models are now effective drafting tools for 3D and CAD work: they produce editable scenes and parametric assemblies containing hundreds of verified solids and improve substantially over prior generations on standardized CAD benchmarks, although confirming conformance to tolerances and manufacturability requires further evaluation. Second, in robotics, models are most effective in offline development, where they synthesize controllers in simulation for subsequent deployment on hardware. This is because multi-second inference latency precludes fast closed-loop control and online action selection succeeds on coarse manipulation but rarely on precise, contact-rich tasks. Third, reported performance depends substantially on the software interfaces connecting a model to its tools, so benchmark results characterize complete model and harness systems rather than models in isolation. We organize this evidence by interface, development mode and feedback mechanism, identify applications where these models already alter practice, and outline the open problems in physical safety, attribution and evaluation that must be resolved before real-world adoption.
 
-## What is hosted here
+## Explore the survey
 
-This repository publishes the live survey website and full PDF on GitHub Pages:
+- [Read the paper](https://mit-cdfg.github.io/Survey-AI-for-3D-modeling-Robotics/#view-html) online, open the [summary and citation](https://mit-cdfg.github.io/Survey-AI-for-3D-modeling-Robotics/paper.html) or download the [full PDF](https://mit-cdfg.github.io/Survey-AI-for-3D-modeling-Robotics/paper.pdf). The searchable 366-page report (3.9 MB) includes the complete post index in Appendix C.
+- [Browse 1,093 cases](https://mit-cdfg.github.io/Survey-AI-for-3D-modeling-Robotics/#view-gallery) by domain, evidence, model or author. The six domains cover 3D modeling (598), design and CAD (61), robot control (152), animation (156), reverse engineering (13) and audio (113).
+- [Compare 164 evaluations](https://mit-cdfg.github.io/Survey-AI-for-3D-modeling-Robotics/#view-stats) across four areas. Search within reported scores, sources and test setups. The [GPT-6.3 filter](https://mit-cdfg.github.io/Survey-AI-for-3D-modeling-Robotics/#benchmarks?model=gpt-6.3) selects 61 entries with a reported outcome for the task. A filtered URL preserves the search and area when shared.
+- [Contribute a case, a result or a correction](https://github.com/Frank-ZY-Dou/awesome-ai-3d-modeling-robotics/blob/main/CONTRIBUTING.md) to the companion archive. Link the creator’s original work.
 
-- **Full paper PDF (`paper.pdf`):** Complete 361-page report (3.9 MB, searchable text, clickable references, and the full Appendix C post index), paired with a lightweight abstract landing page (`paper.html`) and Highwire Press citation metadata for search engines and Google Scholar.
-- **Interactive paper reader (`index.html`):** Full HTML version of the paper with section navigation, vector figures, tables, and clickable citations.
-- **Benchmark dashboard (`#view-stats`):** Quantitative comparisons across 148 benchmark suites in 3D reconstruction, parametric CAD, robotics, animation, reverse engineering, and video and audio understanding.
-- **Case archive (`#view-gallery`):** Searchable index of 1066 verified cases across six domains (583 in 3D modeling, 59 in CAD, 152 in robotics, 147 in animation, 13 in reverse engineering, and 112 in audio). In each category, cases made with the newest model (GPT-6.3 Astra) come first, then the rest by public verifiability: Rank 1 (runnable code, 253 cases), Rank 2 (interactive web link, 271 cases), and Rank 3 (demonstration media only, 542 cases). Raw demonstration media and source links are maintained in [Frank-ZY-Dou/awesome-ai-3d-modeling-robotics](https://github.com/Frank-ZY-Dou/awesome-ai-3d-modeling-robotics).
+The case archive shows the newest model first in each subsection. The evidence rank distinguishes public implementations (Rank 1, 264 cases), interactive demos (Rank 2, 287 cases) and recorded demonstrations (Rank 3, 542 cases). It measures what readers can inspect. Results may depend on the tools and test setup.
 
 ## Repository layout
 
 ```text
 .
-├── paper.pdf               # Full survey report PDF (361 pages, 3.9 MB)
+├── paper.pdf               # Full survey report PDF (366 pages, 3.9 MB)
 ├── paper.html              # Lightweight abstract and citation landing page
 ├── index.html              # Interactive survey portal (paper, benchmarks, case archive, PDF viewer)
 ├── sitemap.xml             # Search engine sitemap (portal, summary page, PDF)
 ├── robots.txt              # Crawler policy and sitemap pointer
-├── css/style.css           # Site styles
-├── js/                     # Shared reader scripts
+├── css/                    # Paper and evidence browser styles
+├── js/                     # Reader, benchmark filters and page views
 ├── fonts/                  # Local Linux Libertine, Biolinum, and Inconsolata fonts
 ├── assets/                 # Figures, gallery stills, tool thumbnails, and logos
 └── build_website.py        # Static site, paper.html, sitemap, and robots generator
@@ -51,7 +51,7 @@ python3 -m http.server 8000
 
 Open `http://localhost:8000` for the interactive portal, `http://localhost:8000/paper.html` for the paper landing page, or `http://localhost:8000/paper.pdf` for the PDF.
 
-To rebuild `index.html`, `paper.html`, `sitemap.xml`, and `robots.txt` from the LaTeX paper source:
+The static preview needs only this repository. Rebuilding also requires the LaTeX source and its compiled auxiliary files. The generator looks for a sibling `astra-paper` directory. To use a local archive, place `awesome-ai-3d-modeling-robotics` alongside it or set `SURVEY_ARCHIVE_README` to the README path. Then run the generator.
 
 ```bash
 python3 build_website.py

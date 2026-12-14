@@ -7,12 +7,12 @@
   <link rel="icon" href="assets/logos/mit_favicon.svg" type="image/svg+xml">
   <link rel="canonical" href="https://mit-cdfg.github.io/Survey-AI-for-3D-modeling-Robotics/paper.html">
   <title>On the Opportunities and Risks of Frontier Models for 3D Modeling, Computational Design and Robotics (PDF) | MIT CSAIL CDFG</title>
-  <meta name="description" content="A living survey from MIT CSAIL CDFG covering 2487 public posts across 1066 cases and 148 benchmark suites on frontier multimodal models in 3D modeling, parametric CAD, robotics, animation, reverse engineering, and audio.">
+  <meta name="description" content="A living survey from MIT CSAIL CDFG covering 2,526 public posts across 1,093 cases and 164 evaluations of frontier models in 3D modeling, parametric CAD, robotics, animation, reverse engineering, and audio.">
 
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="MIT CSAIL CDFG">
   <meta property="og:title" content="On the Opportunities and Risks of Frontier Models for 3D Modeling, Computational Design and Robotics">
-  <meta property="og:description" content="A living survey from MIT CSAIL CDFG covering 2487 public posts across 1066 cases and 148 benchmark suites on frontier multimodal models in 3D modeling, parametric CAD, robotics, animation, reverse engineering, and audio.">
+  <meta property="og:description" content="A living survey from MIT CSAIL CDFG covering 2,526 public posts across 1,093 cases and 164 evaluations of frontier models in 3D modeling, parametric CAD, robotics, animation, reverse engineering, and audio.">
   <meta property="og:url" content="https://mit-cdfg.github.io/Survey-AI-for-3D-modeling-Robotics/paper.html">
   <meta name="twitter:card" content="summary">
 
@@ -41,7 +41,7 @@
   "@type": "ScholarlyArticle",
   "headline": "On the Opportunities and Risks of Frontier Models for 3D Modeling, Computational Design and Robotics",
   "name": "On the Opportunities and Risks of Frontier Models for 3D Modeling, Computational Design and Robotics",
-  "description": "A living survey from MIT CSAIL CDFG covering 2487 public posts across 1066 cases and 148 benchmark suites on frontier multimodal models in 3D modeling, parametric CAD, robotics, animation, reverse engineering, and audio.",
+  "description": "A living survey from MIT CSAIL CDFG covering 2,526 public posts across 1,093 cases and 164 evaluations of frontier models in 3D modeling, parametric CAD, robotics, animation, reverse engineering, and audio.",
   "url": "https://mit-cdfg.github.io/Survey-AI-for-3D-modeling-Robotics/paper.html",
   "mainEntityOfPage": "https://mit-cdfg.github.io/Survey-AI-for-3D-modeling-Robotics/paper.html",
   "datePublished": "2026-09-22",
@@ -148,6 +148,7 @@
       font-weight: 600;
     }
     .topbar a:hover { text-decoration: underline; }
+    section a { color: var(--mit-red); text-underline-offset: .15em; }
     .paper-card {
       background: var(--box);
       border-left: 4px solid var(--mit-red);
@@ -228,17 +229,25 @@
       font-size: 0.88rem;
     }
     footer a { color: var(--mit-red); }
+    h1 { text-wrap: balance; line-height: 1.18; }
+    @media(max-width: 540px) {
+      .wrap { padding: 1.1rem .95rem 2rem; }
+      .topbar { margin-bottom: 1rem; padding-bottom: .8rem; gap: .45rem; }
+      .paper-card { padding: 1rem; }
+      h1 { font-size: clamp(1.35rem,5.8vw,1.64rem); }
+      .authors { font-size: .95rem; line-height: 1.46; }
+      .btn { padding: .55rem .76rem; font-size: .86rem; }
+    }
   </style>
 </head>
 <body>
   <main class="wrap">
     <nav class="topbar" aria-label="Primary links">
-      <span><strong>MIT CSAIL CDFG</strong> · Living Survey Report</span>
+      <span><strong>MIT CSAIL CDFG</strong> · Living survey</span>
       <span>
-        <a href="./">Interactive Web Portal</a> ·
-        <a href="paper.pdf">PDF (361 pages, 3.7 MB)</a> ·
-        <a href="https://github.com/MIT-CDFG/Survey-AI-for-3D-modeling-Robotics">Survey GitHub</a> ·
-        <a href="https://github.com/Frank-ZY-Dou/awesome-ai-3d-modeling-robotics">Case Archive</a>
+        <a href="index.html#view-html">Paper</a> ·
+        <a href="index.html#view-stats">Benchmarks</a> ·
+        <a href="index.html#view-gallery">Cases</a>
       </span>
     </nav>
 
@@ -246,36 +255,27 @@
       <h1>On the Opportunities and Risks of Frontier Models for 3D Modeling, Computational Design and Robotics</h1>
       <p class="authors">Zhiyang Dou, Jamison Meindl, Akihisa Watanabe, Anna Deng, Tianyu Huang, Igor Sadalski, Harrison Liang, Minghao Guo, Benjamin Tod Jones, Wojciech Matusik</p>
       <p class="affil">Computational Design and Fabrication Group (CDFG), MIT CSAIL</p>
-      <p class="meta-line">First released September 2026 · Updated December 2026 · Living survey (361 pages, 3.7 MB)</p>
+      <p class="meta-line">First published in September 2026 · Updated <time datetime="2026-12-14">2026-12-14</time></p>
 
       <div class="actions">
-        <a class="btn btn-primary" href="paper.pdf">Read Full PDF (361 pages, 3.7 MB)</a>
+        <a class="btn btn-primary" href="paper.pdf">Open PDF · 366 pages, 3.9 MB</a>
+        <a class="btn" href="index.html#abstract">Read online</a>
         <a class="btn" href="paper.pdf" download="Survey_AI_for_3D_Modeling_Robotics_MIT_CDFG.pdf">Download PDF</a>
-        <a class="btn" href="./">Open Interactive Survey</a>
-        <a class="btn" href="https://github.com/MIT-CDFG/Survey-AI-for-3D-modeling-Robotics">GitHub (Survey &amp; PDF)</a>
-        <a class="btn" href="https://github.com/Frank-ZY-Dou/awesome-ai-3d-modeling-robotics">GitHub (Case Archive)</a>
       </div>
     </article>
 
     <section aria-labelledby="abstract-heading">
       <h2 id="abstract-heading">Abstract</h2>
-      <p>Recent frontier multimodal models, including GPT-6 Astra, GPT-6.2 Astra and GPT-6.3 Astra, Claude Opus 5.5 and Fable 5.2, and Gemini 4 Argon and Carbon, exhibit capabilities in 3D modeling, computational design and robotics that earlier models lacked. The most current evidence of these capabilities comes from public demonstrations and vendor reports, which appear well before peer-reviewed evaluations. This survey collects and verifies 2487 public posts and their accompanying benchmark evaluations across 1066 cases to assess what these models can reliably accomplish and where human expertise remains necessary. It is maintained as a live record that is updated as new results appear. The record shows that <em>3D spatial perception, geometric reasoning and scene understanding have advanced substantially over previous model generations</em>, and it supports three findings about what this advance means in practice. First, frontier models are now effective drafting tools for 3D and CAD work: they produce editable scenes and parametric assemblies containing hundreds of verified solids and improve substantially over prior generations on standardized CAD benchmarks, although confirming conformance to tolerances and manufacturability requires further evaluation. Second, in robotics, models are most effective in offline development, where they synthesize controllers in simulation for subsequent deployment on hardware. This is because multi-second inference latency precludes fast closed-loop control and online action selection succeeds on coarse manipulation but rarely on precise, contact-rich tasks. Third, reported performance depends substantially on the software interfaces connecting a model to its tools, so benchmark results characterize complete model and harness systems rather than models in isolation. We organize this evidence by interface, development mode and feedback mechanism, identify applications where these models already alter practice, and outline the open problems in physical safety, attribution and evaluation that must be resolved before real-world adoption.</p>
+      <p>Recent frontier multimodal models, including GPT-6 Astra, GPT-6.2 Astra and GPT-6.3 Astra, Claude Opus 5.5 and Fable 5.2, and Gemini 4 Argon and Carbon, exhibit capabilities in 3D modeling, computational design and robotics that earlier models lacked. The most current evidence of these capabilities comes from public demonstrations and vendor reports, which appear well before peer-reviewed evaluations. This survey collects and verifies 2526 public posts and their accompanying benchmark evaluations across 1093 cases to assess what these models can reliably accomplish and where human expertise remains necessary. It is maintained as a live record that is updated as new results appear. The record shows that <em>3D spatial perception, geometric reasoning and scene understanding have advanced substantially over previous model generations</em>, and it supports three findings about what this advance means in practice. First, frontier models are now effective drafting tools for 3D and CAD work: they produce editable scenes and parametric assemblies containing hundreds of verified solids and improve substantially over prior generations on standardized CAD benchmarks, although confirming conformance to tolerances and manufacturability requires further evaluation. Second, in robotics, models are most effective in offline development, where they synthesize controllers in simulation for subsequent deployment on hardware. This is because multi-second inference latency precludes fast closed-loop control and online action selection succeeds on coarse manipulation but rarely on precise, contact-rich tasks. Third, reported performance depends substantially on the software interfaces connecting a model to its tools, so benchmark results characterize complete model and harness systems rather than models in isolation. We organize this evidence by interface, development mode and feedback mechanism, identify applications where these models already alter practice, and outline the open problems in physical safety, attribution and evaluation that must be resolved before real-world adoption.</p>
     </section>
 
     <section aria-labelledby="coverage-heading">
-      <h2 id="coverage-heading">Current Corpus and Links</h2>
-      <p>
-        This edition covers 2487 public posts grouped into 1066 cases
-        (583 in 3D modeling, 59 in industrial design and CAD, 152 in robot control,
-        147 in animation, 13 in reverse engineering, and 112 in audio) alongside 148 benchmark suites.
-        By public verifiability, 253 cases provide runnable code (Rank 1), 271 provide an interactive web link (Rank 2),
-        and 542 provide demonstration media only (Rank 3).
-      </p>
+      <h2 id="coverage-heading">Explore the evidence</h2>
+      <p>We group 2,526 public posts into <a href="index.html#view-gallery">1,093 cases</a>. The archive covers 3D modeling (598), industrial design and CAD (61), robot control (152), animation (156), reverse engineering (13) and audio (113).</p>
+      <p>Readers can inspect code for 264 cases, try 287 interactive demos and view recordings or images for the other 542. The <a href="index.html#view-stats">164 evaluations</a> include benchmarks, live leaderboards and smaller studies.</p>
       <ul class="links-list">
-        <li><strong>Full Paper PDF:</strong> <a href="https://mit-cdfg.github.io/Survey-AI-for-3D-modeling-Robotics/paper.pdf">https://mit-cdfg.github.io/Survey-AI-for-3D-modeling-Robotics/paper.pdf</a></li>
-        <li><strong>Project Homepage (Interactive Paper, Benchmarks, Case Archive):</strong> <a href="https://mit-cdfg.github.io/Survey-AI-for-3D-modeling-Robotics/">https://mit-cdfg.github.io/Survey-AI-for-3D-modeling-Robotics/</a></li>
-        <li><strong>MIT-CDFG Survey Repository:</strong> <a href="https://github.com/MIT-CDFG/Survey-AI-for-3D-modeling-Robotics">https://github.com/MIT-CDFG/Survey-AI-for-3D-modeling-Robotics</a></li>
-        <li><strong>Open Case Archive Repository:</strong> <a href="https://github.com/Frank-ZY-Dou/awesome-ai-3d-modeling-robotics">https://github.com/Frank-ZY-Dou/awesome-ai-3d-modeling-robotics</a></li>
+        <li><a href="index.html#benchmarks?model=gpt-6.3">Browse evaluations with GPT-6.3 results</a></li>
+        <li><a href="https://github.com/Frank-ZY-Dou/awesome-ai-3d-modeling-robotics/blob/main/CONTRIBUTING.md">Submit a case or correction</a> · <a href="https://github.com/MIT-CDFG/Survey-AI-for-3D-modeling-Robotics">Site repository</a></li>
       </ul>
     </section>
 

@@ -701,8 +701,16 @@ def build_appendix_c_html(bib_urls, gallery_items=None, intro_html="", caption_h
     </section>
     """
 
+def archive_readme_path():
+    """Use the explicit override, otherwise look for a sibling archive checkout."""
+    override = os.environ.get("SURVEY_ARCHIVE_README")
+    if override:
+        return os.path.abspath(os.path.expanduser(override))
+    return os.path.join(os.path.dirname(WORKSPACE), "awesome-ai-3d-modeling-robotics", "README.md")
+
+
 def fetch_awesome_readme():
-    local_awesome = os.path.expanduser("~/No-iCloud/awesome-ai-3d-modeling-robotics/README.md")
+    local_awesome = archive_readme_path()
     cached_path = os.path.join(WEBSITE_DIR, "awesome_readme.md")
     if os.path.exists(local_awesome):
         try:
@@ -745,7 +753,7 @@ def get_gallery_items(cases, readme_text=None):
     sections = re.split(r"\n##\s+", readme_text)
     items = []
     # The last three only end the field before them: M113, R40 and R50 put them on the Model line.
-    field_keys = ["Model:", "Code:", "Demo:", "Tools:", "Archived copy:", "Follow-up:", "Also shared by:", "Links:"]
+    field_keys = ["Model:", "Code:", "Demo:", "Tools:", "Archived copy:", "Original video:", "Follow-up:", "Also shared by:", "Links:"]
 
     for sec in sections:
         sec_lines = sec.strip().split("\n")
@@ -820,7 +828,7 @@ def get_gallery_items(cases, readme_text=None):
                 # 3. Description text (the commentary / notes before the field line)
                 desc = ""
                 for p in parts[2:]:
-                    if not any(k in p for k in ["Model:", "Code:", "Demo:", "Tools:", "Archived copy:", "Follow-up:", "Also shared by:", "Links:"]):
+                    if not any(k in p for k in ["Model:", "Code:", "Demo:", "Tools:", "Archived copy:", "Original video:", "Follow-up:", "Also shared by:", "Links:"]):
                         desc = p
                         break
                 if not desc:
@@ -874,14 +882,14 @@ def get_gallery_items(cases, readme_text=None):
                 # The case viewer shows these as plain text, so keep only a link's text.
                 model_name = re.sub(r"\[([^\]]+)\]\([^)\s]+\)", r"\1", fields.get("Model", ""))
                 tools_name = re.sub(r"\[([^\]]+)\]\([^)\s]+\)", r"\1", fields.get("Tools", ""))
-                archived_val = fields.get("Archived copy", "")
+                archived_val = fields.get("Archived copy") or fields.get("Original video", "")
                 
                 # Extract video url
                 video_url = ""
                 if preview_href.endswith(".mp4"):
                     video_url = preview_href
                 elif archived_val:
-                    vm = re.search(r"\((https://[^\)]+\.mp4)\)", archived_val)
+                    vm = re.search(r"\((https://[^\s)]+\.mp4(?:\?[^)\s]*)?)\)", archived_val)
                     if vm:
                         video_url = vm.group(1).strip()
                         
@@ -891,17 +899,17 @@ def get_gallery_items(cases, readme_text=None):
                     rank_num = 1
                     rank = "rank-1"
                     rank_label = "RANK 1 · CODE"
-                    rank_title = "Rank 1: Demo + Implementation Code"
+                    rank_title = "Rank 1 · Public implementation"
                 elif demo_url:
                     rank_num = 2
                     rank = "rank-2"
                     rank_label = "RANK 2 · INTERACTIVE"
-                    rank_title = "Rank 2: Demo + Interactive Web Link"
+                    rank_title = "Rank 2 · Interactive demo"
                 else:
                     rank_num = 3
                     rank = "rank-3"
                     rank_label = "RANK 3 · DEMO ONLY"
-                    rank_title = "Rank 3: Demonstration Media Only"
+                    rank_title = "Rank 3 · Recorded media"
                     
                 # Image handling
                 local_img = f"assets/gallery/{cid.lower()}.jpg"
@@ -971,169 +979,190 @@ def count_benchmark_rows(readme_text):
     return rows("### Robotics and embodied"), rows("### 3D, CAD and spatial"), rows("### Video and audio understanding"), rows("### Reverse engineering of programs")
 
 
-def parse_benchmarks_section(readme_text):
-    m = re.search(r'## Benchmarks\s*(.*?)(?=\n## |\Z)', readme_text, re.DOTALL)
-    if not m:
-        return "", "", "", "", "", ""
-    
-    bm_sec = m.group(1)
-    subsecs = re.split(r'\n###\s+', bm_sec)
-    intro_raw = subsecs[0].strip()
-    intro = re.sub(r'with additions through \d{4}-\d{2}-\d{2}\.?', 'with additions from recent evaluations.', intro_raw)
-    intro = re.sub(r'as of \d{4}-\d{2}-\d{2}', 'in recent evaluations', intro)
+BENCH_AREAS = (
+    ("robotics", "Robotics & embodied AI"),
+    ("spatial", "3D, CAD & spatial reasoning"),
+    ("media", "Video & audio"),
+    ("reverse", "Reverse engineering"),
+)
 
-    # README links to a case anchor, e.g. "([case](#case-r56))", open that case in the Case Archive;
-    # any other in-page README anchor is reduced to its label.
-    domain_of, cur = {}, None
-    for line in readme_text.split('\n'):
-        if line.startswith('## '):
-            cur = {'3D Modeling': '3d', 'Industrial Design and CAD': 'cad', 'Robot Control': 'robotics', 'Animation': 'animation',
-                   'Reverse Engineering': 'reverse', 'Audio': 'audio'}.get(line[3:].strip())
-        mm = re.search(r'name="case-([a-z0-9]+)"', line)
-        if mm and cur:
-            domain_of[mm.group(1).upper()] = cur
+# Some result cells discuss missing rows, registration, a different task or
+# contradictory figures. A model name alone is insufficient for the quick filter.
+GPT63_COVERAGE_NOTES = (
+    "Embodied First Exam (exam data", "RoboColiseum Season II", "RoboColosseum, Open track",
+    "RoboShadow, RS-Exam", "Design Arena, 3D Design board", "VoxelBench (live arena",
+    "AA-3D v1.0", "LLM 3D Worlds Arena", "BenchCAD 2.1 Core on Kaggle",
+)
 
-    def anchor_links(s):
-        def case_link(mm):
-            cid = mm.group(2).upper()
-            d = domain_of.get(cid)
-            if not d:
-                return mm.group(1)
-            return f'<a href="#" class="academic-link" onclick="openArchiveCase(\'{cid}\', \'{d}\'); return false;" title="Open case {cid}">{mm.group(1)}</a>'
-        s = re.sub(r'\[([^\]]+)\]\(#case-([a-z0-9]+)\)', case_link, s)
-        return re.sub(r'\[([^\]]+)\]\(#[^)\s]+\)', r'\1', s)
 
-    def format_table(table_text):
-        lines = [l.strip() for l in table_text.strip().split('\n') if l.strip().startswith('|')]
-        if len(lines) < 3:
-            return ""
-        
-        headers = [c.strip() for c in lines[0].split('|')[1:-1]]
-        html = ['<table class="academic-table benchmark-table">']
-        html.append('  <thead><tr>')
-        for h in headers:
-            html.append(f'    <th>{h}</th>')
-        html.append('  </tr></thead>')
-        html.append('  <tbody>')
-        
-        for row_line in lines[2:]:
-            cols = [c.strip() for c in row_line.split('|')[1:-1]]
-            if not cols:
-                continue
-            html.append('    <tr>')
-            for idx, c in enumerate(cols):
-                c_clean = re.sub(r'as of \d{4}-\d{2}-\d{2}', 'in recent evaluations', c)
-                c_html = re.sub(r'\[([^\]]+)\]\((https?://[^\)]+)\)', r'<a href="\2" target="_blank" rel="noopener noreferrer" class="academic-link">\1 ↗</a>', c_clean)
-                c_html = anchor_links(c_html)
-                if idx == 0:
-                    html.append(f'      <td><strong>{c_html}</strong></td>')
-                elif idx == 2:
-                    html.append(f'      <td class="top-val">{c_html}</td>')
-                elif idx == len(cols) - 1:
-                    html.append(f'      <td class="benchmark-source-cell">{c_html}</td>')
-                else:
-                    html.append(f'      <td>{c_html}</td>')
-            html.append('    </tr>')
-            
-        html.append('  </tbody>')
-        html.append('</table>')
-        return "\n".join(html)
+def has_gpt63_result(cells):
+    """Match a reported result for the task in this row, excluding coverage-only entries."""
+    if cells[0].startswith(GPT63_COVERAGE_NOTES):
+        return False
+    comparison = re.sub(r'https?://\S+', '', cells[3])
+    return bool(re.search(r'\bGPT[ -]?6\.3\s+Astra\b', comparison, re.I)
+                and re.search(r'\d', re.sub(r'GPT[ -]?6\.3', '', comparison, flags=re.I)))
 
-    robotics_html = ""
-    cad_html = ""
-    av_html = ""
-    re_html = ""
-    notes_html = ""
 
-    for s in subsecs[1:]:
-        lines = s.strip().split('\n')
-        sub_title = lines[0].strip()
-        body = "\n".join(lines[1:])
-        
-        if "Robotics" in sub_title or "embodied" in sub_title:
-            robotics_html = format_table(body)
-        elif "Video" in sub_title or "audio" in sub_title:
-            av_html = format_table(body)
-        elif "Reverse" in sub_title:
-            re_html = format_table(body)
-        elif "3D" in sub_title or "CAD" in sub_title or "spatial" in sub_title:
-            table_part = body
-            if "Notes on coverage:" in body:
-                parts = body.split("Notes on coverage:")
-                table_part = parts[0]
-                raw_notes = parts[1].strip()
-                note_items = [re.sub(r'^\s*-\s*', '', l.strip()) for l in raw_notes.split('\n') if l.strip().startswith('-')]
-                note_lis = []
-                for ni in note_items:
-                    ni_clean = re.sub(r'as of \d{4}-\d{2}-\d{2}', 'in recent evaluations', ni)
-                    ni_html = re.sub(r'\[([^\]]+)\]\((https?://[^\)]+)\)', r'<a href="\2" target="_blank" rel="noopener noreferrer" class="academic-link">\1 ↗</a>', ni_clean)
-                    ni_html = anchor_links(ni_html)
-                    note_lis.append(f'<li>{ni_html}</li>')
-                notes_html = "\n".join(note_lis)
-            cad_html = format_table(table_part)
+def benchmark_table_html(lines, domain_of):
+    from html import unescape
+    def cell(markdown):
+        # Only the four inline HTML elements used by the archive are needed here.
+        def link(match):
+            label, url = match.groups()
+            if url.startswith("#case-"):
+                cid = url[6:].upper()
+                domain = domain_of.get(cid)
+                if domain and re.fullmatch(r'[A-Z]\d+', cid):
+                    return (f'<a class="academic-link" href="#case-{cid.lower()}" '
+                            f'onclick="openArchiveCase(\'{cid}\', \'{domain}\'); return false;">'
+                            f'{label} {cid}</a>')
+            if url.startswith(("http://", "https://")):
+                return (f'<a class="academic-link" href="{url}" target="_blank" '
+                        f'rel="noopener noreferrer">{label}<span aria-hidden="true">&nbsp;↗</span></a>')
+            return label
+        out = html_escape(unescape(markdown), quote=True)
+        out = re.sub(r'&lt;(/?(?:br|code|details|summary))&gt;', r'<\1>', out)
+        out = re.sub(r'\[([^\]]+)\]\(((?:https?://|#)(?:[^()\s]|\([^()\s]*\))+)\)', link, out)
+        out = re.sub(r'\x60([^\x60]+)\x60', r'<code>\1</code>', out)
+        return re.sub(r'\*\*([^*]+)\*\*', r'<strong>\1</strong>', out)
 
-    return intro, robotics_html, cad_html, av_html, re_html, notes_html
+    rows = []
+    for line in lines:
+        if not line.startswith('| ') or line.startswith('| Evaluation |'):
+            continue
+        columns = [c.strip() for c in line.strip().strip('|').split('|')]
+        if len(columns) != 6:
+            raise ValueError(f"Expected six benchmark fields for {columns[0]}")
+        title, setting, original, comparison, author, source = map(cell, columns)
+        # A search result must carry its own source when the adjacent rows disappear.
+        if '<a ' not in source or author.lower() in ('same', 'as above', ''):
+            raise ValueError(f"Missing standalone benchmark attribution for {columns[0]}")
+        match = has_gpt63_result(columns)
+        label = '<span class="bench-tag">GPT-6.3</span>' if match else ''
+        result = re.sub(r'\bGPT-6\.3 Astra\b', r'<strong>\g<0></strong>', comparison)
+        baseline = (f'<div class="bench-original"><b>GPT-6 Astra</b> {original}</div>'
+                    if columns[2].lower() not in ('not tested', 'not evaluated', 'not listed', 'not reported', 'n/a', '–', '-') else '')
+        rows.append(f'''
+          <tr data-gpt63="{int(match)}">
+            <th scope="row"><div class="bench-name">{title}</div>{label}
+              <details class="bench-method"><summary>Test setup</summary><div>{setting}</div></details>
+            </th>
+            <td class="bench-comparison"><div class="bench-results">{result}</div>{baseline}</td>
+            <td class="benchmark-source-cell"><div class="bench-links">{source}</div><div class="bench-by">{author}</div></td>
+          </tr>''')
+    return "".join(rows), cell
+
 
 def build_benchmarks_section_html(readme_text):
-    intro, robotics_table, cad_table, av_table, re_table, notes_html = parse_benchmarks_section(readme_text)
-    n_robot, n_cad, n_av, n_re = count_benchmark_rows(readme_text)
-    
-    html = f'''
-        <!-- Quantitative Benchmark Section -->
+    content = readme_text.split("\n## Benchmarks\n", 1)[1].split("\n## ", 1)[0]
+    parts = re.split(r'\n###\s+', content)
+    sections = parts[1:]
+    if len(sections) != len(BENCH_AREAS):
+        raise ValueError("Review the benchmark headings before rebuilding the tables.")
+    domain_of = {}
+    current = None
+    domain_names = {'3D Modeling': '3d', 'Industrial Design and CAD': 'cad', 'Robot Control': 'robotics',
+                    'Animation': 'animation', 'Reverse Engineering': 'reverse', 'Audio': 'audio'}
+    for line in readme_text.splitlines():
+        if line.startswith('## '):
+            current = domain_names.get(line[3:].strip())
+        case = re.search(r'name="case-([a-z0-9]+)"', line)
+        if case and current:
+            domain_of[case.group(1).upper()] = current
+
+    counts = count_benchmark_rows(readme_text)
+    tabs, groups, notes = [], [], []
+    n63 = 0
+    for (slug, name), body, expected in zip(BENCH_AREAS, sections, counts):
+        table_lines, _, coverage = body.partition('Notes on coverage:')
+        rows, inline = benchmark_table_html(table_lines.splitlines(), domain_of)
+        count = rows.count('<tr data-gpt63=')
+        if count != expected:
+            raise ValueError(f"{name} has {count} rows, expected {expected}")
+        n63 += rows.count('data-gpt63="1"')
+        title = html_escape(name)
+        tabs.append(f'<button type="button" data-area="{slug}" aria-pressed="false">{title} <b>{count}</b></button>')
+        notes.extend(f'<li>{inline(s[2:])}</li>' for s in coverage.splitlines() if s.startswith('- '))
+        groups.append(f'''
+          <section class="bench-group" data-section="{slug}" aria-labelledby="bench-{slug}">
+            <h3 id="bench-{slug}">{title} <span class="bench-count">{count}</span></h3>
+            <table class="academic-table benchmark-table" aria-labelledby="bench-{slug}">
+              <thead><tr><th scope="col">Evaluation</th><th scope="col">Reported results</th>
+              <th scope="col">Source and date</th></tr></thead>
+              <tbody>{rows}</tbody>
+            </table>
+          </section>''')
+    total = sum(counts)
+    return f'''
         <div id="benchmarks-section">
           <a id="benchmarks"></a>
-          <h3 class="subsection-title" style="margin-top:2.5rem;">2. Quantitative Benchmark Leaderboards &amp; Standardized Evaluations</h3>
-          <p class="panel-section-desc" style="margin-bottom: 1.5rem;">
-            {intro}
-          </p>
-
-          <h4 style="font-family: var(--font-sans); font-size: 1.05rem; font-weight: 700; color: var(--ink-primary); margin: 1.5rem 0 0.75rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem;">
-            <span>2.1 Robotics &amp; Embodied Control Evaluations ({n_robot} Benchmark Suites)</span>
-            <span style="font-size: 0.75rem; font-weight: 600; padding: 0.2rem 0.6rem; border-radius: 4px; background: #e0f2fe; color: #0369a1;">Isaac Sim · MuJoCo · Real Hardware</span>
-          </h4>
-          <div class="table-scroll-hint" aria-hidden="true">Swipe sideways to see every column →</div>
-          <div class="table-container">
-            {robotics_table}
+          <div class="survey-section-head">
+            <h2 class="panel-section-title">Benchmarks <span>{total}</span></h2>
+            <p>Compare reported scores, sample sizes and test conditions. Each entry links to its source.</p>
           </div>
-
-          <h4 style="font-family: var(--font-sans); font-size: 1.05rem; font-weight: 700; color: var(--ink-primary); margin: 2.25rem 0 0.75rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem;">
-            <span>2.2 3D Reconstruction, CAD &amp; Spatial Intelligence ({n_cad} Benchmark Suites)</span>
-            <span style="font-size: 0.75rem; font-weight: 600; padding: 0.2rem 0.6rem; border-radius: 4px; background: #fef3c7; color: #b45309;">CadQuery · B-rep · Spatial VQA</span>
-          </h4>
-          <div class="table-scroll-hint" aria-hidden="true">Swipe sideways to see every column →</div>
-          <div class="table-container">
-            {cad_table}
+          <div class="bench-controls" aria-label="Benchmark filters">
+            <div class="bench-toolbar">
+              <input id="bench-search" type="search" aria-label="Search benchmarks" placeholder="Search by evaluation, task, model or author" autocomplete="off">
+              <button type="button" id="bench-63" aria-pressed="false">GPT-6.3 results <b>{n63}</b></button>
+            </div>
+            <div class="bench-areas" role="group" aria-label="Filter benchmarks by area">
+              <button type="button" data-area="all" aria-pressed="true">All areas <b>{total}</b></button>
+              {''.join(tabs)}
+            </div>
           </div>
-
-          <h4 style="font-family: var(--font-sans); font-size: 1.05rem; font-weight: 700; color: var(--ink-primary); margin: 2.25rem 0 0.75rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem;">
-            <span>2.3 Video &amp; Audio Understanding ({n_av} Benchmark Suites)</span>
-            <span style="font-size: 0.75rem; font-weight: 600; padding: 0.2rem 0.6rem; border-radius: 4px; background: #dcfce7; color: #166534;">Speech &amp; Sound · First-person Video · Long Video</span>
-          </h4>
-          <div class="table-scroll-hint" aria-hidden="true">Swipe sideways to see every column →</div>
-          <div class="table-container">
-            {av_table}
+          <div class="bench-status">
+            <output id="bench-status" aria-live="polite">{total} evaluations</output>
+            <button type="button" id="bench-reset" hidden>Clear filters</button>
+            <button type="button" id="bench-methods" aria-pressed="false">Show all test setups</button>
           </div>
-
-          <h4 style="font-family: var(--font-sans); font-size: 1.05rem; font-weight: 700; color: var(--ink-primary); margin: 2.25rem 0 0.75rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem;">
-            <span>2.4 Reverse Engineering ({n_re} Benchmark Suites)</span>
-            <span style="font-size: 0.75rem; font-weight: 600; padding: 0.2rem 0.6rem; border-radius: 4px; background: #ede9fe; color: #5b21b6;">Compiled Programs · Firmware · Protocols</span>
-          </h4>
-          <div class="table-scroll-hint" aria-hidden="true">Swipe sideways to see every column →</div>
-          <div class="table-container">
-            {re_table}
-          </div>
-
-          <div class="benchmark-coverage-card" style="margin-top: 1.75rem; padding: 1.25rem 1.5rem; background: var(--bg-surface); border: 1px solid var(--border-subtle); border-left: 4px solid var(--mit-red); border-radius: 6px;">
-            <h5 style="margin: 0 0 0.5rem; font-size: 0.95rem; font-weight: 700; color: var(--ink-primary); font-family: var(--font-sans);">
-              Coverage &amp; Evaluation Caveats
-            </h5>
-            <ul style="margin: 0; padding-left: 1.25rem; color: var(--ink-secondary); font-size: 0.88rem; line-height: 1.6;">
-              {notes_html}
-            </ul>
-          </div>
+          <details class="bench-guide">
+            <summary>How to read these results</summary>
+            <p>These tables include formal benchmarks, live votes and small tests by individual authors. Compare results within a row after checking the task, tools, effort and sample size. Each date refers to the source or the day the board was read.</p>
+            <p>The GPT-6.3 filter selects entries with a reported outcome for the named task. It leaves out pending runs, mentions of missing scores and unresolved discrepancies. Some results come from author reports or development branches. The original GPT-6 Astra has its own label when a result is available.</p>
+            <p>Use <strong>Test setup</strong> to inspect the conditions. For the survey’s assessment of the evidence, see <a href="#sec:evaluation">Section 5</a> and <a href="#app:eval-protocols">Appendix A</a>.</p>
+            {('<ul>' + ''.join(notes) + '</ul>') if notes else ''}
+          </details>
+          <div id="bench-empty" hidden>No evaluations match these filters. <button type="button" id="bench-show-all">Show all evaluations</button></div>
+          {''.join(groups)}
         </div>
     '''
-    return html
+
+
+def archive_coverage_html(items):
+    names = [('3d', '3D modeling'), ('cad', 'Industrial design & CAD'), ('robotics', 'Robot control'),
+             ('animation', 'Animation'), ('reverse', 'Reverse engineering'), ('audio', 'Audio')]
+    rows = []
+    for slug, label in names:
+        by_rank = collections.Counter(x['rank_num'] for x in items if x['domain'] == slug)
+        rows.append(f'''<tr><th scope="row"><button type="button" onclick="openArchiveDomain('{slug}')">{html_escape(label)}</button></th>
+            <td>{by_rank[1]}</td><td>{by_rank[2]}</td><td>{by_rank[3]}</td><td>{sum(by_rank.values())}</td></tr>''')
+    counts = collections.Counter(x['rank_num'] for x in items)
+    return f'''<details class="archive-coverage">
+        <summary>Case counts by domain and evidence rank</summary>
+        <p>Ranks describe what readers can inspect. A code release alone does not establish that the reported result can be reproduced.</p>
+        <div class="table-container"><table class="academic-table">
+          <thead><tr><th scope="col">Domain</th><th scope="col">Code</th><th scope="col">Interactive</th><th scope="col">Media only</th><th scope="col">All</th></tr></thead>
+          <tbody>{''.join(rows)}</tbody><tfoot><tr><th scope="row">Total</th><td>{counts[1]}</td><td>{counts[2]}</td><td>{counts[3]}</td><td>{len(items):,}</td></tr></tfoot>
+        </table></div>
+    </details>'''
+
+
+def featured_cases_html(items):
+    examples = (('M558', '3D modeling', 'A cloud forest'), ('I62', 'Design & CAD', 'A 3D typing test'),
+                ('R133', 'Robot control', 'Two arms, one cube'), ('A117', 'Animation', 'A paper courtyard'),
+                ('E03', 'Reverse engineering', 'From scan to CAD'), ('S114', 'Audio', 'A marble orchestra'))
+    archive = {item['id']: item for item in items}
+    links = []
+    for cid, name, caption in examples:
+        case = archive[cid]
+        label = html_escape(f"Open case {cid} by {case['author']}")
+        links.append(f'''<a href="#case-{cid.lower()}" class="feature-case" aria-label="{html_escape(caption)}. {label}"
+              onclick="openArchiveCase('{cid}', '{case['domain']}'); return false;">
+              <img src="{html_escape(case['img_url'])}" alt="" width="320" height="200" decoding="async">
+              <span>{html_escape(name)}</span><strong>{html_escape(caption)}</strong></a>''')
+    return ''.join(links)
+
 
 def remove_macro(text, name):
     target = "\\" + name + "{"
@@ -1770,9 +1799,9 @@ DOMAINS_CONFIG = [
     {
         "id": "3d",
         "badge": "Domain 01",
-        "title": "3D Modeling & Spatial Synthesis",
-        "short_title": "3D Modeling",
-        "desc": "{count} community and research cases spanning architecture and real-world reconstruction, vehicles, products and environments, characters and materials, game assets and playable worlds, 3D workflows and tooling, and interactive education and explanation.",
+        "title": "3D modeling",
+        "short_title": "3D modeling",
+        "desc": "Explore buildings, products, materials and playable worlds. Some authors start with photographs, others with a text prompt.",
         "sub_short_names": {
             "Architecture and real-world reconstruction": "Architecture & Recon",
             "Vehicles, products and environments": "Vehicles & Environments",
@@ -1785,9 +1814,9 @@ DOMAINS_CONFIG = [
     {
         "id": "cad",
         "badge": "Domain 02",
-        "title": "Industrial Design & Parametric CAD",
-        "short_title": "Industrial Design & CAD",
-        "desc": "{count} archived cases covering parametric CAD and solid modeling, product design and prototypes (including PCBs and brick builds), BIM drafting, and engineering simulation.",
+        "title": "Industrial design & CAD",
+        "short_title": "Industrial design & CAD",
+        "desc": "Inspect solid models, assemblies, circuit boards, building plans and engineering simulations.",
         "sub_short_names": {
             "Parametric CAD and solid modeling": "Parametric Solid Modeling",
             "Product design and prototypes": "Product Design & Prototypes",
@@ -1798,9 +1827,9 @@ DOMAINS_CONFIG = [
     {
         "id": "robotics",
         "badge": "Domain 03",
-        "title": "Embodied Robotics & Physical Interaction",
-        "short_title": "Embodied Robotics",
-        "desc": "{count} archived cases spanning manipulation evaluations, personal arms and unseen robots, dexterous hands, robot design and simulation, learning from demonstration and real-to-sim, drawing and painting, work cells and lab automation, simulation control and training, navigation and mobile robots, and safety evaluations.",
+        "title": "Robot control",
+        "short_title": "Robot control",
+        "desc": "Compare physical trials with simulation. Tasks range from grasping objects and playing instruments to navigating unfamiliar spaces.",
         "sub_short_names": {
             "Manipulation evaluations": "Manipulation Evaluations",
             "Personal arms and unseen robots": "Personal Arms",
@@ -1817,9 +1846,9 @@ DOMAINS_CONFIG = [
     {
         "id": "animation",
         "badge": "Domain 04",
-        "title": "Animation & Motion Dynamics",
+        "title": "Animation",
         "short_title": "Animation",
-        "desc": "{count} archived cases focusing on character rigging, procedural motion graphics, interactive shaders, and animation-to-video previsualization workflows.",
+        "desc": "See how authors rig characters, animate scenes with code and reconstruct motion from video.",
         "sub_short_names": {
             "Rigging and character animation": "Rigging & Character Motion",
             "Procedural animation and motion graphics": "Procedural Motion Graphics",
@@ -1830,9 +1859,9 @@ DOMAINS_CONFIG = [
     {
         "id": "reverse",
         "badge": "Domain 05",
-        "title": "Reverse Engineering & Interoperability",
-        "short_title": "Reverse Engineering",
-        "desc": "{count} archived cases in which models work out how existing CAD software, file formats, scanned parts, games and machines work, from their binaries, bytes, firmware or protocol traffic, and then read, rebuild or control them.",
+        "title": "Reverse engineering",
+        "short_title": "Reverse engineering",
+        "desc": "Follow projects that recover geometry from scans or reconstruct how a program, file format or machine works.",
         "sub_short_names": {
             "Tools and agent workflows": "Tools & Workflows",
             "CAD software, formats and scanned parts": "CAD, Formats & Scans",
@@ -1843,9 +1872,9 @@ DOMAINS_CONFIG = [
     {
         "id": "audio",
         "badge": "Domain 06",
-        "title": "Audio & Sound",
+        "title": "Audio",
         "short_title": "Audio",
-        "desc": "{count} archived cases in which models listen, write music or make sound: they recover events from sound and picture, transcribe recordings, compose and produce music, and build the sound of films, games and animations.",
+        "desc": "Listen to synthesized instruments and scores. Other cases test what a model can infer from recordings.",
         "sub_short_names": {
             "Audio-visual understanding": "Audio-Visual Understanding",
             "Music transcription and analysis": "Transcription & Analysis",
@@ -2164,7 +2193,7 @@ def build_model_filter_html(gallery_items):
             f'<div class="filter-pills">{"".join(pills)}</div></div>')
 
     n_models = len(counts)
-    note = "Names are as the cards show them. A case that names several models is counted under each."
+    note = "A case appears under each model credited by its author."
     if any(unverified_of.values()):
         note += " A dashed outline marks a name the author used for a model the vendor had not announced."
 
@@ -2185,7 +2214,7 @@ def build_model_filter_html(gallery_items):
         <div class="model-dock" id="model-dock" role="region" aria-label="Switch model" hidden>
           <label class="model-dock-label" for="model-dock-select">Model</label>
           <select id="model-dock-select" onchange="dockSetModel(this.value)">
-            <option value="all">All models ({len(gallery_items)})</option>
+            <option value="all">All models ({len(gallery_items):,})</option>
             {"".join(dock_groups)}
           </select>
           <span class="model-dock-count" aria-live="polite"><strong id="model-dock-count">{len(gallery_items)}</strong> <span id="model-dock-noun">cases</span></span>
@@ -2195,11 +2224,11 @@ def build_model_filter_html(gallery_items):
     row_html = f"""
           <!-- Row 3: Model Filter -->
           <div class="filter-row model-filter-row">
-            <div class="filter-label">Model:</div>
+            <div class="filter-label">Model</div>
             <div class="model-filter-body">
               <div class="filter-pills model-featured" role="group" aria-label="Filter by model">
                 <button type="button" class="filter-pill model-pill active" aria-pressed="true" data-model="all" onclick="setModelFilter('all')">
-                  All Models ({len(gallery_items)})
+                  All models ({len(gallery_items):,})
                 </button>
                 {featured_html}
                 <button type="button" class="filter-pill model-pill model-chosen" id="model-chosen-pill" aria-pressed="false" data-model="" onclick="setModelFilter(this.dataset.model)" hidden></button>
@@ -2697,8 +2726,8 @@ def build_gallery_sidebar_html(gallery_items, llm_tools=None, n_suites=None, des
     sidebar_html.append('''
     <aside class="gallery-toc-sidebar" id="gallery-toc-sidebar">
       <div class="sidebar-header">
-        <div class="sidebar-tag">Case Directory</div>
-        <div class="sidebar-title">Archive Directory</div>
+        <div class="sidebar-tag">Case archive</div>
+        <div class="sidebar-title">Browse by domain</div>
       </div>
       <a href="#view-gallery" class="sidebar-overview-link" onclick="jumpToGalleryOverview(event)" title="Jump to top filters and overview">
         <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
@@ -2771,8 +2800,8 @@ def build_gallery_sidebar_html(gallery_items, llm_tools=None, n_suites=None, des
       </nav>
       <div class="sidebar-extra-section" style="margin-top: 1.25rem; padding-top: 0.85rem; border-top: 1px solid var(--border-subtle);">
         <a href="#benchmarks" class="sidebar-domain-head" onclick="openBenchmarks(event)" style="color: var(--mit-red); display: flex; align-items: center; justify-content: space-between; text-decoration: none; font-weight: 600;">
-          <span>Quantitative Benchmarks ↗</span>
-          <span class="sidebar-domain-count">@@NSUITES@@ Suites</span>
+          <span>Benchmarks ↗</span>
+          <span class="sidebar-domain-count">@@NSUITES@@</span>
         </a>
       </div>
     </aside>
@@ -2783,9 +2812,9 @@ def build_gallery_sections_html(gallery_items, llm_tools=None, design_tools=None
     html = [build_case_sections_html(gallery_items)]
     sections = [  # LLM Tools last
         ("design2d", "2D Image, Video &amp; Design Tools", design_tools,
-         "{n} applications, agent connectors and components for 2D image, video and design work, as listed in the companion archive. They are not cases: they carry no rank and are not counted in the case totals."),
+         "{n} applications, agent connectors and components for 2D image, video and design work, as listed in the companion archive. Tools are listed separately and excluded from the case counts."),
         ("tools", "Tools for LLM Agents", llm_tools,
-         "{n} MCP servers, coding agents, plug-ins, robot harnesses, simulators, design applications and resources that models use in the archived cases, as listed in the companion archive. They are not cases: they carry no rank and are not counted in the case totals."),
+         "{n} MCP servers, coding agents, plug-ins, robot harnesses, simulators, design applications and resources that models use in the archived cases, as listed in the companion archive. Tools are listed separately and excluded from the case counts."),
     ]
     for d_id, d_title, d_tools, d_desc in sections:
         if not d_tools:
@@ -2849,7 +2878,7 @@ def build_case_sections_html(gallery_items):
               <h3 class="gallery-domain-title">{d_title}</h3>
             </div>
             <span class="domain-count-badge" id="domain-head-cnt-{d_id}">
-              <span class="domain-visible-cnt" id="cnt-domain-{d_id}">{d_total}</span> Cases
+              <span class="domain-visible-cnt" id="cnt-domain-{d_id}">{d_total}</span> cases
             </span>
           </div>
           <p class="domain-header-desc">{d_desc}</p>
@@ -2981,6 +3010,8 @@ def build_full_html():
     paper_html = add_intrinsic_image_sizes(convert_paper_html(bib_urls))
     paper_toc_html = build_paper_toc_html(paper_html)
     benchmarks_section_html = build_benchmarks_section_html(readme_text)
+    coverage_html = archive_coverage_html(gallery_items)
+    examples_html = featured_cases_html(gallery_items)
     
     total_count = len(gallery_items)
     r1_count = len([x for x in gallery_items if x["rank"] == "rank-1"])
@@ -3007,8 +3038,8 @@ def build_full_html():
     pdf_detail_str = " · ".join(pdf_detail_parts)
 
     meta_description = (
-        f"A living survey from MIT CSAIL CDFG covering {CORPUS['posts']} public posts across "
-        f"{total_count} cases and {n_suites} benchmark suites on frontier multimodal models in "
+        f"A living survey from MIT CSAIL CDFG covering {int(CORPUS['posts']):,} public posts across "
+        f"{total_count:,} cases and {n_suites} evaluations of frontier models in "
         f"3D modeling, parametric CAD, robotics, animation, reverse engineering, and audio."
     )
 
@@ -3039,7 +3070,7 @@ def build_full_html():
 
     hero_pdf_pill = f'''<a href="{PDF_FILENAME}" target="_blank" rel="noopener noreferrer" class="pill-btn" title="Open full paper PDF ({pdf_detail_str})">
             {ICON_DOWNLOAD}
-            <span>Paper PDF ({pdf_meta_label})</span>
+            <span>PDF · {pdf_meta_label}</span>
           </a>''' if ENABLE_PDF_DOWNLOAD else ''
 
     hero_read_pill_class = "pill-btn primary"
@@ -3113,9 +3144,6 @@ def build_full_html():
 {scholarly_json_ld}
   </script>
 
-  <!-- Cloudflare Web Analytics (Optional: paste beacon token from dash.cloudflare.com) -->
-  <!-- <script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{{"token": "YOUR_CLOUDFLARE_BEACON_TOKEN"}}'></script> -->
-
   <!-- Archive media fallback: an image or video that the archive's Pages site does not serve
        is loaded from the archive repository instead. Registered in the head, before any image loads. -->
   <script>
@@ -3149,6 +3177,8 @@ def build_full_html():
   <link href="https://fonts.googleapis.com/css2?family=Inconsolata:wght@400;500;600;700&family=Libertinus+Sans:ital,wght@0,400;0,700;1,400&family=Libertinus+Serif:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="css/style.css?v=20261213-model-dock">
+  <link rel="stylesheet" href="css/survey.css?v=20261214">
+  <script src="js/benchmarks.js?v=20261214" defer></script>
 </head>
 <body id="top">
 
@@ -3180,11 +3210,11 @@ def build_full_html():
         </button>
         <button class="view-tab-btn" id="tab-view-stats" aria-controls="view-stats" data-view="view-stats" role="tab" aria-selected="false">
           {ICON_STATS}
-          <span class="tab-label-text"><span class="tab-label-full">Benchmark</span><span class="tab-label-short">Benchmark</span></span>
+          <span class="tab-label-text"><span class="tab-label-full">Benchmarks</span><span class="tab-label-short">Benchmarks</span></span>
         </button>
         <button class="view-tab-btn" id="tab-view-gallery" aria-controls="view-gallery" data-view="view-gallery" role="tab" aria-selected="false">
           {ICON_GALLERY}
-          <span class="tab-label-text"><span class="tab-label-full">Case Archive</span><span class="tab-label-short">Archive</span></span> <span class="badge-count">{len(gallery_items)}</span>
+          <span class="tab-label-text"><span class="tab-label-full">Case Archive</span><span class="tab-label-short">Archive</span></span> <span class="badge-count">{len(gallery_items):,}</span>
         </button>
         {nav_pdf_tab}
       </nav>
@@ -3214,101 +3244,23 @@ def build_full_html():
 
       <!-- Paper Header Block (Scoped strictly to Full Paper View) -->
       <header class="academic-header">
-        <div class="header-pre-tag">MIT CSAIL CDFG · Research Survey Report · Living Survey</div>
-        <h1 class="main-paper-title">
-          On the Opportunities and Risks of Frontier Models for 3D Modeling, Computational Design and Robotics
-        </h1>
-
-        <div class="affiliation-row">
-          <span><strong>Computational Design and Fabrication Group (CDFG)</strong> · MIT CSAIL</span>
-          <span class="affil-divider">|</span>
-          <span class="status-badge">Living Survey · Updated {format_month_year(latest_date_iso)}</span>
-          <span class="affil-divider">|</span>
-          <span><a href="{PAPER_LANDING_FILENAME}" style="color: var(--mit-red); text-decoration: underline;">Paper Summary</a> · <a href="{SURVEY_GITHUB_URL}" target="_blank" rel="noopener noreferrer" style="color: var(--ink-secondary); text-decoration: underline;">MIT-CDFG GitHub</a></span>
-        </div>
-
+        <div class="header-pre-tag">Living survey <span aria-hidden="true">·</span> Updated <time datetime="{latest_date_iso}">{latest_date_iso}</time></div>
+        <h1 class="main-paper-title">{PAPER_TITLE}</h1>
+        <div class="affiliation-row"><strong>Computational Design and Fabrication Group</strong> · MIT CSAIL</div>
+        <p class="survey-intro">Since September 2026, we have tracked how people use frontier models to build, animate and control physical and virtual systems. Explore <strong>{int(CORPUS['posts']):,} public posts</strong> grouped by project, then check the evidence behind each result.</p>
         <div class="action-pills-row">
-          <a href="https://github.com/Frank-ZY-Dou/awesome-ai-3d-modeling-robotics" target="_blank" rel="noopener noreferrer" class="pill-btn github-btn" title="Open Repository on GitHub">
-            <svg height="15" width="15" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"></path></svg>
-            <span>GitHub Repository</span>
-          </a>
-          <button class="{hero_read_pill_class}" onclick="readFullPaper()">
-            {ICON_PAPER}
-            <span>Read Full Paper</span>
-          </button>
+          <button type="button" class="{hero_read_pill_class}" onclick="readFullPaper()">{ICON_PAPER}<span>Read the paper</span></button>
+          <button type="button" class="pill-btn" onclick="switchView('view-gallery')">{ICON_GALLERY}<span>{total_count:,} cases</span></button>
+          <button type="button" class="pill-btn" onclick="switchView('view-stats')">{ICON_STATS}<span>{n_suites} evaluations</span></button>
           {hero_pdf_pill}
-          <button class="pill-btn" onclick="switchView('view-stats')">
-            {ICON_STATS}
-            <span>Benchmark Dashboard</span>
-          </button>
-          <button class="pill-btn" onclick="switchView('view-gallery')">
-            {ICON_GALLERY}
-            <span>Case Archive ({len(gallery_items)})</span>
-          </button>
-          <button class="pill-btn" onclick="copyBibtex()">
-            {ICON_BIBTEX}
-            <span>Copy BibTeX</span>
-          </button>
+          <button type="button" class="pill-btn" onclick="copyBibtex()">{ICON_BIBTEX}<span>Copy BibTeX</span></button>
+          <button type="button" class="section-menu pill-btn" aria-controls="contents-drawer" aria-expanded="false" onclick="openContentsDrawer()">Contents</button>
         </div>
-
-        <!-- Core Methodological Framework: Three Guiding Principles -->
-        <section class="core-mission-container">
-          <div class="core-mission-header">
-            <div class="mission-title-row">
-              <div class="mission-title-left">
-                <span class="mission-badge">Scope and Method</span>
-                <h2 class="mission-title">How This Survey and Archive Work</h2>
-              </div>
-              <div class="mission-live-tag" title="Updated as new cases, benchmarks, and corrections arrive.">
-                <span class="live-dot"></span>
-                <span>Updated {format_month_year(latest_date_iso)}</span>
-              </div>
-            </div>
-            <p class="mission-header-desc">
-              This report and case index track {CORPUS["posts"]} public posts across {total_count} cases and {n_suites} benchmark suites as new results appear.
-            </p>
-          </div>
-
-          <div class="mission-pillars-grid">
-            <!-- Pillar 1 -->
-            <div class="mission-pillar-card">
-              <div class="pillar-header">
-                <span class="pillar-num">01</span>
-                <h4>Why a Living Survey</h4>
-              </div>
-              <div class="pillar-tagline">Tracking fast-moving public evidence</div>
-              <p>
-                New model releases and public engineering demos arrive much faster than peer-reviewed venues can cover them. This site keeps a single dated record of what frontier models have done in 3D modeling, parametric CAD, robotics, animation, reverse engineering, and audio, together with benchmark scores, failures, and physical safety limits.
-              </p>
-            </div>
-
-            <!-- Pillar 2 -->
-            <div class="mission-pillar-card">
-              <div class="pillar-header">
-                <span class="pillar-num">02</span>
-                <h4>Reading Demos as Field Data</h4>
-              </div>
-              <div class="pillar-tagline">A distributed record of real use</div>
-              <p>
-                Taken together, these {CORPUS["posts"]} public posts act like a large distributed user study. Watching independent practitioners connect models to CAD kernels (CGM, Open CASCADE), Blender, physics simulators (Isaac Sim, MuJoCo, Newton), and real robots exposes prompt costs, toolchain friction, and failure cases that static benchmarks often miss.
-              </p>
-            </div>
-
-            <!-- Pillar 3 -->
-            <div class="mission-pillar-card">
-              <div class="pillar-header">
-                <span class="pillar-num">03</span>
-                <h4>Ranking by Verifiability</h4>
-              </div>
-              <div class="pillar-tagline">Separating runnable code from clips</div>
-              <p>
-                Every archived case is sorted into one of three tiers based on what an outside reader can inspect directly: Rank 1 provides runnable code or harnesses, Rank 2 provides a live web viewer or cloud CAD link, and Rank 3 provides recorded video or images only.
-              </p>
-              <div class="pillar-caveat-note">
-                <strong>Scope note</strong>
-                <span>Ranks reflect public artifacts, not independent reproduction of every claim. Fine-grained engineering tolerances, manufacturability, and hardware reliability still require controlled evaluation.</span>
-              </div>
-            </div>
+        <section class="featured-work" aria-label="One case from each of the six domains">
+          <div class="example-strip">{examples_html}</div>
+          <div class="research-links">
+            <div><a href="{PAPER_LANDING_FILENAME}">Paper summary</a><a href="{SURVEY_GITHUB_URL}" target="_blank" rel="noopener noreferrer">Site repository ↗</a></div>
+            <a class="submit-case" href="{ARCHIVE_GITHUB_URL}/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener noreferrer">Submit a case or correction on GitHub ↗</a>
           </div>
         </section>
       </header>
@@ -3316,8 +3268,8 @@ def build_full_html():
         <!-- Sticky Table of Contents (same geometry and style as the Case Archive directory) -->
         <aside class="toc-pane" id="paper-toc-sidebar" aria-label="Table of contents">
           <div class="sidebar-header">
-            <div class="sidebar-tag">Paper Contents</div>
-            <div class="sidebar-title">Table of Contents</div>
+            <div class="sidebar-tag">Full paper</div>
+            <div class="sidebar-title">Contents</div>
           </div>
           {paper_toc_html}
         </aside>
@@ -3336,126 +3288,8 @@ def build_full_html():
          ==================================================================== -->
     <section id="view-stats" class="view-panel" role="tabpanel" aria-labelledby="tab-view-stats">
       <div class="stats-container">
-        <h2 class="panel-section-title">Empirical Benchmark & Corpus Statistics Dashboard</h2>
-        <p class="panel-section-desc">
-          Summary of {CORPUS["posts"]} public posts across {total_count} cases and {n_suites} benchmark suites covering 3D modeling, parametric CAD, robotics, animation, reverse engineering, and audio.
-        </p>
-
-        <!-- Metric Summary Cards -->
-        <div class="stat-summary-grid">
-          <div class="stat-card">
-            <div class="stat-val">{CORPUS["posts"]}</div>
-            <div class="stat-desc">Public Posts Audited</div>
-          </div>
-          <div class="stat-card">
-            <div class="stat-val">{total_count}</div>
-            <div class="stat-desc">Archived Cases Across 6 Domains</div>
-          </div>
-          <div class="stat-card">
-            <div class="stat-val">{n_suites}</div>
-            <div class="stat-desc">Benchmark Suites Tracked</div>
-          </div>
-          <div class="stat-card">
-            <div class="stat-val">84.8%</div>
-            <div class="stat-desc">Parametric CAD Bench v2 (100 FreeCAD Tasks)</div>
-          </div>
-          <div class="stat-card">
-            <div class="stat-val">76.4</div>
-            <div class="stat-desc">BVB Live Leaderboard Top Score (Fable 5.2)</div>
-          </div>
-          <div class="stat-card">
-            <div class="stat-val">28.97</div>
-            <div class="stat-desc">RoboDojo-Sim Score (vs 1.13 GPT-5.5)</div>
-          </div>
-        </div>
-
-        <!-- Domain Distribution Table -->
-        <h3 class="subsection-title">1. Domain Coverage &amp; Evidence Distribution</h3>
-        <div class="table-container">
-        <table class="academic-table">
-          <thead>
-            <tr>
-              <th>Research Domain</th>
-              <th>Cases</th>
-              <th>Share</th>
-              <th>Representative Targets / Workflows</th>
-              <th>Evidence Status</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td><strong>3D Scene &amp; Mesh Modeling</strong></td>
-              <td>{m_count} Cases</td>
-              <td>{(m_count / total_count * 100):.1f}%</td>
-              <td>Procedural Blender scripts, NeRF/3DGS representations, architectural scans ({case_id_ranges(gallery_items, '3d', ['M', 'X'])})</td>
-              <td><span class="badge-tier tier-1">Tier 1 &amp; 2 (Established / Partial)</span></td>
-            </tr>
-            <tr>
-              <td><strong>Industrial Design &amp; Parametric CAD</strong></td>
-              <td>{cad_count} Cases</td>
-              <td>{(cad_count / total_count * 100):.1f}%</td>
-              <td>FreeCAD / SolidWorks / Onshape feature trees, 511-solid turbofan assembly ({case_id_ranges(gallery_items, 'cad', ['I'])})</td>
-              <td><span class="badge-tier tier-2">Tier 2 (Code Verified; DFM Pending)</span></td>
-            </tr>
-            <tr>
-              <td><strong>Embodied Robot Control</strong></td>
-              <td>{robot_count} Cases</td>
-              <td>{(robot_count / total_count * 100):.1f}%</td>
-              <td>Isaac Sim / MuJoCo controllers, SO-101 desktop manipulation, bimanual piano ({case_id_ranges(gallery_items, 'robotics', ['R'])})</td>
-              <td><span class="badge-tier tier-2">Tier 1 &amp; 3 (Simulation Parity; Latency Bound)</span></td>
-            </tr>
-            <tr>
-              <td><strong>Animation &amp; Dynamic Workflows</strong></td>
-              <td>{anim_count} Cases</td>
-              <td>{(anim_count / total_count * 100):.1f}%</td>
-              <td>Character rigging, procedural motion graphics, interactive shaders, previs ({case_id_ranges(gallery_items, 'animation', ['A', 'M'])})</td>
-              <td><span class="badge-tier tier-1">Tier 1 &amp; 3 (Interactive / Video Previs)</span></td>
-            </tr>
-            <tr>
-              <td><strong>Reverse Engineering</strong></td>
-              <td>{re_count} Cases</td>
-              <td>{(re_count / total_count * 100):.1f}%</td>
-              <td>FreeCAD binaries rewired into an agent-built MCP server, device protocols and firmware, 3D game code ({case_id_ranges(gallery_items, 'reverse', ['E'])})</td>
-              <td><span class="badge-tier tier-1">Tier 1 (Code Released)</span></td>
-            </tr>
-            <tr>
-              <td><strong>Audio</strong></td>
-              <td>{audio_count} Cases</td>
-              <td>{(audio_count / total_count * 100):.1f}%</td>
-              <td>Events recovered from sound and picture, transcription, composition, sound for films and games ({case_id_ranges(gallery_items, 'audio', ['S'])})</td>
-              <td><span class="badge-tier tier-3">Tier 3 (Mostly Video)</span></td>
-            </tr>
-          </tbody>
-        </table>
-        </div>
-
-        <!-- Benchmark Comparison Section (Dynamically generated from README) -->
         {benchmarks_section_html}
-
-        <!-- Evidence Levels for Claims -->
-        <h3 class="subsection-title" style="margin-top:2.5rem;">3. Four Evidence Levels for Claims</h3>
-        <div class="tier-matrix-grid">
-          <div class="tier-card t1">
-            <div class="tier-badge">Level · Established</div>
-            <h4>Independent Reproducible Benchmarks</h4>
-            <p>Tested on independent benchmarks with published protocols, graders, and fixed baselines (e.g., BVB, Parametric CAD Bench v2, RoboDojo).</p>
-          </div>
-          <div class="tier-card t2">
-            <div class="tier-badge">Level · Partial</div>
-            <h4>Constrained Conditions or Vendor Reports</h4>
-            <p>Shown under constrained setups, vendor self-reports, or closed dashboards without full rollouts or independent reruns (e.g., BenchCAD 2.1, PhysBrain 1.5, Blueprint-Bench 2).</p>
-          </div>
-          <div class="tier-card t3">
-            <div class="tier-badge">Level · Not Established</div>
-            <h4>Unreproduced Clips or Conflicting Accounts</h4>
-            <p>Single-take recordings or incomplete accounts that omit prompts, retries, or full toolchains, leaving reliability and failure rates untested.</p>
-          </div>
-          <div class="tier-card t4">
-            <div class="tier-badge">Level · Absent</div>
-            <h4>No Published Benchmark Results</h4>
-            <p>Established benchmarks with no published results for the target model as of our review (e.g., BlenderGym, SGP-Bench, Text2CAD, EmbodiedBench, SIMPLER).</p>
-          </div>
-        </div>
+        {coverage_html}
       </div>
     </section>
 
@@ -3468,111 +3302,56 @@ def build_full_html():
         {gallery_sidebar_html}
 
         <div class="gallery-container">
-          <h2 class="panel-section-title">Visual Case Archive ({total_count} Cases)</h2>
-        <p class="panel-section-desc">
-          All {total_count} cases cataloged in the survey appendix. Source posts, demo media, and linked code repositories are maintained at <a href="https://github.com/Frank-ZY-Dou/awesome-ai-3d-modeling-robotics" target="_blank" rel="noopener noreferrer" style="color: var(--mit-red); font-weight: 600; text-decoration: underline;">Frank-ZY-Dou/awesome-ai-3d-modeling-robotics ↗</a>.
-        </p>
-
-        <!-- Evidence Ranking by Public Verifiability -->
-        <div class="ranking-protocol-section">
-          <div class="ranking-protocol-header">
-            <h3 class="subsection-title" style="margin-bottom: 0.35rem;">Evidence Ranking by Public Verifiability</h3>
-            <p class="ranking-protocol-desc">Every archived case is sorted into one of three tiers based on what an outside reader can run or inspect directly. Click any card below to filter the archive.</p>
+          <div class="survey-section-head">
+            <button type="button" class="section-menu" aria-controls="contents-drawer" aria-expanded="false" onclick="openContentsDrawer()">Directory</button>
+            <h2 class="panel-section-title">Case archive <span>{total_count:,}</span></h2>
+            <p>Find a project, then follow its links to the original post, code or demo. Rank describes the evidence available. <a href="{ARCHIVE_GITHUB_URL}/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener noreferrer">Submit a case ↗</a></p>
           </div>
-          
-          <div class="ranking-rules-grid">
-            <!-- TIER 1 -->
-            <div class="ranking-tier-card tier-1" role="button" tabindex="0" aria-pressed="false" data-rank="rank-1" onclick="selectRankCard('rank-1')" title="Click to filter by Rank 1 cases">
-              <div class="tier-card-header">
-                <span class="tier-pill-badge pill-t1">RANK 1 · HIGHEST</span>
-                <span class="tier-tag-pill">Code Provided</span>
-              </div>
-              <h4 class="tier-card-title">Demo + Implementation Code</h4>
-              <p class="tier-card-desc">Cases with both a demonstration and public source code, Python scripts, CAD kernel harnesses, or GitHub repositories available to inspect and run.</p>
-              <ul class="tier-criteria-list">
-                <li><span class="check-icon">✓</span> Public code repository or script</li>
-                <li><span class="check-icon">✓</span> Runnable CAD, 3D, or robot harness</li>
-                <li><span class="check-icon">✓</span> Code available for independent checks</li>
-              </ul>
-            </div>
-
-            <!-- TIER 2 -->
-            <div class="ranking-tier-card tier-2" role="button" tabindex="0" aria-pressed="false" data-rank="rank-2" onclick="selectRankCard('rank-2')" title="Click to filter by Rank 2 cases">
-              <div class="tier-card-header">
-                <span class="tier-pill-badge pill-t2">RANK 2 · INTERMEDIATE</span>
-                <span class="tier-tag-pill">Interactive Demo</span>
-              </div>
-              <h4 class="tier-card-title">Demo + Interactive Web Link</h4>
-              <p class="tier-card-desc">Cases with a demonstration and a live web application, 3D viewer, or public cloud CAD link (e.g., Onshape, Godot, Three.js) that readers can inspect directly.</p>
-              <ul class="tier-criteria-list">
-                <li><span class="check-icon">✓</span> Publicly reachable interactive URL or viewer</li>
-                <li><span class="check-icon">✓</span> Live inspection of geometry or behavior</li>
-                <li><span class="check-icon">✓</span> Directly testable in the browser</li>
-              </ul>
-            </div>
-
-            <!-- TIER 3 -->
-            <div class="ranking-tier-card tier-3" role="button" tabindex="0" aria-pressed="false" data-rank="rank-3" onclick="selectRankCard('rank-3')" title="Click to filter by Rank 3 cases">
-              <div class="tier-card-header">
-                <span class="tier-pill-badge pill-t3">RANK 3 · BASELINE</span>
-                <span class="tier-tag-pill">Media Only</span>
-              </div>
-              <h4 class="tier-card-title">Demonstration Media Only</h4>
-              <p class="tier-card-desc">Cases documented by recorded video, animations, or screenshots without public code or an interactive viewer. Retained to record reported capabilities.</p>
-              <ul class="tier-criteria-list">
-                <li><span class="check-icon">✓</span> Recorded demonstration video or images</li>
-                <li><span class="cross-icon">✗</span> No public code repository</li>
-                <li><span class="cross-icon">✗</span> No hosted interactive viewer</li>
-              </ul>
-            </div>
-          </div>
-        </div>
-
         <!-- Dual Filter & Instant Search Control Card -->
         <div class="gallery-controls-card">
           <!-- Row 1: Evidence Ranking Hierarchy Filter -->
           <div class="filter-row" style="margin-bottom: 0.85rem; padding-bottom: 0.85rem; border-bottom: 1px solid var(--border-subtle);">
-            <div class="filter-label">Evidence Rank:</div>
+            <div class="filter-label">Evidence</div>
             <div class="filter-pills" role="group" aria-label="Filter by evidence rank">
               <button class="filter-pill rank-pill active" aria-pressed="true" data-rank="all" onclick="setRankFilter('all')">
-                All Ranks ({total_count})
+                All ranks ({total_count:,})
               </button>
               <button class="filter-pill rank-pill pill-r1" aria-pressed="false" data-rank="rank-1" onclick="setRankFilter('rank-1')">
                 <span class="rank-dot dot-r1"></span>
-                <span>Rank 1 · Code Provided ({r1_count})</span>
+                <span>Rank 1 · Code ({r1_count})</span>
               </button>
               <button class="filter-pill rank-pill pill-r2" aria-pressed="false" data-rank="rank-2" onclick="setRankFilter('rank-2')">
                 <span class="rank-dot dot-r2"></span>
-                <span>Rank 2 · Interactive Demo ({r2_count})</span>
+                <span>Rank 2 · Interactive ({r2_count})</span>
               </button>
               <button class="filter-pill rank-pill pill-r3" aria-pressed="false" data-rank="rank-3" onclick="setRankFilter('rank-3')">
                 <span class="rank-dot dot-r3"></span>
-                <span>Rank 3 · Demonstration Only ({r3_count})</span>
+                <span>Rank 3 · Media only ({r3_count})</span>
               </button>
             </div>
           </div>
 
           <!-- Row 2: Research Domain Filter -->
           <div class="filter-row">
-            <div class="filter-label">Domain Scope:</div>
+            <div class="filter-label">Domain</div>
             <div class="filter-pills" role="group" aria-label="Filter by domain">
               <button class="filter-pill domain-pill active" aria-pressed="true" data-domain="all" onclick="setDomainFilter('all')">
-                All Domains ({total_count})
+                All domains ({total_count:,})
               </button>
               <button class="filter-pill domain-pill" aria-pressed="false" data-domain="3d" onclick="setDomainFilter('3d')">
-                3D Modeling &amp; Scenes ({m_count})
+                3D modeling ({m_count})
               </button>
               <button class="filter-pill domain-pill" aria-pressed="false" data-domain="cad" onclick="setDomainFilter('cad')">
-                Parametric CAD ({cad_count})
+                Design &amp; CAD ({cad_count})
               </button>
               <button class="filter-pill domain-pill" aria-pressed="false" data-domain="robotics" onclick="setDomainFilter('robotics')">
-                Embodied Robotics ({robot_count})
+                Robot control ({robot_count})
               </button>
               <button class="filter-pill domain-pill" aria-pressed="false" data-domain="animation" onclick="setDomainFilter('animation')">
-                Animation &amp; Motion ({anim_count})
+                Animation ({anim_count})
               </button>
               <button class="filter-pill domain-pill" aria-pressed="false" data-domain="reverse" onclick="setDomainFilter('reverse')">
-                Reverse Engineering ({re_count})
+                Reverse engineering ({re_count})
               </button>
               <button class="filter-pill domain-pill" aria-pressed="false" data-domain="audio" onclick="setDomainFilter('audio')">
                 Audio ({audio_count})
@@ -3589,14 +3368,14 @@ def build_full_html():
           <!-- Search Input, Sort Selector & Live Counter Row -->
           <div class="gallery-search-wrap">
             <div class="search-input-wrap">
-              <input type="search" id="gallery-search" aria-label="Search the case archive" placeholder="Search by ID (e.g. M28, R08, I04), author, platform, or keyword..." oninput="searchGallery()">
+              <input type="search" id="gallery-search" aria-label="Search the case archive" placeholder="Search by ID, author, platform or keyword" oninput="searchGallery()">
             </div>
             <div class="gallery-sort-wrap" style="display: flex; align-items: center; gap: 0.5rem; font-family: var(--font-sans); font-size: 0.85rem;">
               <label for="gallery-sort" style="color: var(--ink-secondary); font-weight: 600;">Sort:</label>
               <select id="gallery-sort" onchange="sortGallery()" style="padding: 0.35rem 0.65rem; border-radius: 4px; border: 1px solid var(--border-subtle); background: var(--bg-surface); color: var(--ink-primary); font-family: var(--font-sans); font-size: 0.85rem; cursor: pointer;">
-                <option value="newest">Newest Model First ({NEWEST_MODEL})</option>
-                <option value="default">Archive Order</option>
-                <option value="rank">Evidence Rank (Rank 1 → 2 → 3)</option>
+                <option value="newest">Newest model first ({NEWEST_MODEL})</option>
+                <option value="default">Archive order</option>
+                <option value="rank">Evidence rank (1 → 2 → 3)</option>
                 <option value="id">Case ID (A–Z)</option>
               </select>
             </div>
@@ -3649,9 +3428,6 @@ def build_full_html():
         {footer_pdf_link}<a href="{SURVEY_GITHUB_URL}" target="_blank" rel="noopener noreferrer">Survey GitHub</a> · 
         <a href="{ARCHIVE_GITHUB_URL}" target="_blank" rel="noopener noreferrer">Case Archive GitHub</a> · 
         <a href="#top" onclick="window.scrollTo({{top: 0, behavior: 'smooth'}}); return false;">Back to Top</a>
-      </p>
-      <p style="margin-top: 0.6rem; font-size: 0.8rem; color: var(--ink-muted);">
-        Survey portal and PDF hosted at <a href="{SURVEY_GITHUB_URL}" target="_blank" rel="noopener noreferrer" style="color: inherit; text-decoration: underline;">MIT-CDFG/Survey-AI-for-3D-modeling-Robotics</a>; dataset and demonstration media archived at <a href="{ARCHIVE_GITHUB_URL}" target="_blank" rel="noopener noreferrer" style="color: inherit; text-decoration: underline;">Frank-ZY-Dou/awesome-ai-3d-modeling-robotics</a>. © 2026 MIT CSAIL CDFG.
       </p>
       <div class="footer-stats-strip" id="footer-reads-badge" data-reads-state="loading" title="Loading shared read count">
         <span>Survey Reads: <strong id="footer-reads-count" class="reads-num">&mdash;</strong></span>
@@ -3759,7 +3535,8 @@ def build_full_html():
       var target = document.getElementById(viewId);
       if (!target || !target.classList.contains('view-panel')) return;
       var prev = currentViewId();
-      if (updateHash !== false && location.hash !== '#' + viewId) pushHistory('#' + viewId);
+      var nextHash = viewId === 'view-stats' && window.benchmarkHash ? window.benchmarkHash() : '#' + viewId;
+      if (updateHash !== false && location.hash !== nextHash) pushHistory(nextHash);
       if (prev !== viewId) viewScroll[prev] = window.pageYOffset;
       document.querySelectorAll('.view-panel').forEach(function(el) {{
         el.classList.remove('active');
@@ -3787,6 +3564,7 @@ def build_full_html():
         // never animate through the other view's content
         jumpTo(prev === viewId ? 0 : (viewScroll[viewId] || 0));
       }}
+      if (viewId === 'view-gallery') requestAnimationFrame(updateModelDock);
       closeContentsDrawer();
       setTimeout(updateScrollspy, 60);
     }}
@@ -3820,19 +3598,8 @@ def build_full_html():
     var activeRank = 'all';
     var activeModel = 'all';  // a model name from the cards, 'vendor:<id>', or 'all'
 
-    function selectRankCard(rank) {{
-      setRankFilter(activeRank === rank ? 'all' : rank);
-      var controls = document.querySelector('.gallery-controls-card');
-      if (controls) scrollToAnchor(controls, true);
-    }}
-
     function setRankFilter(rank) {{
       activeRank = rank;
-      document.querySelectorAll('.ranking-tier-card').forEach(function(c) {{
-        var on = c.getAttribute('data-rank') === rank;
-        c.classList.toggle('active', on);
-        c.setAttribute('aria-pressed', on ? 'true' : 'false');
-      }});
       document.querySelectorAll('.filter-pill.rank-pill').forEach(function(p) {{
         var on = p.getAttribute('data-rank') === rank;
         p.classList.toggle('active', on);
@@ -3915,16 +3682,42 @@ def build_full_html():
       if (target) scrollToAnchor(target, true);
     }}
 
-    // The dock appears once the filter card has scrolled up under the top bar, and hides again near it
-    (function() {{
+    // Match the observer boundary to the area covered by the fixed header.
+    // A direct jump back to the gallery can skip the intersection entirely.
+    function updateModelDock() {{
       var dock = document.getElementById('model-dock');
       var card = document.querySelector('.gallery-controls-card');
-      if (!dock || !card || !('IntersectionObserver' in window)) return;
-      new IntersectionObserver(function(entries) {{
-        entries.forEach(function(e) {{
-          dock.hidden = !(!e.isIntersecting && e.boundingClientRect.bottom < 0);
+      if (!card || !dock) return;
+      var rect = card.getBoundingClientRect();
+      var header = document.querySelector('.top-nav-bar');
+      var edge = header ? header.getBoundingClientRect().bottom : 0;
+      dock.hidden = !rect.height || rect.bottom >= edge;
+    }}
+
+    (function() {{
+      var card = document.querySelector('.gallery-controls-card');
+      if (!card) return;
+      var header = document.querySelector('.top-nav-bar');
+      var observer;
+      function watch() {{
+        if (observer) observer.disconnect();
+        var height = header ? header.getBoundingClientRect().bottom : 0;
+        observer = new IntersectionObserver(updateModelDock, {{
+          rootMargin: (-height) + 'px 0px 0px 0px'
         }});
-      }}, {{ rootMargin: '-64px 0px 0px 0px' }}).observe(card);
+        observer.observe(card);
+        updateModelDock();
+      }}
+      if (!('IntersectionObserver' in window)) {{
+        window.addEventListener('scroll', updateModelDock, {{ passive: true }});
+        return;
+      }}
+      if (header && 'ResizeObserver' in window) {{
+        new ResizeObserver(watch).observe(header);
+      }} else {{
+        window.addEventListener('resize', watch);
+      }}
+      watch();
     }})();
 
     function tileMatchesModel(t) {{
@@ -4403,10 +4196,6 @@ def build_full_html():
         p.classList.toggle('active', on);
         p.setAttribute('aria-pressed', on ? 'true' : 'false');
       }});
-      document.querySelectorAll('.ranking-tier-card').forEach(function(c) {{
-        c.classList.remove('active');
-        c.setAttribute('aria-pressed', 'false');
-      }});
       activeModel = 'all';
       syncModelPills();
       setDomainFilter(domain || 'all');
@@ -4426,7 +4215,9 @@ def build_full_html():
     }}
 
     function openArchiveCase(caseId, domain) {{
-      switchView('view-gallery', true, true);
+      var hash = '#case-' + String(caseId).toLowerCase();
+      if (location.hash.toLowerCase() !== hash) pushHistory(hash);
+      switchView('view-gallery', false, true);
       resetGalleryFilters(domain);
       var tile = null;
       document.querySelectorAll('.gallery-domain-section .gallery-tile').forEach(function(t) {{
@@ -4989,7 +4780,8 @@ def build_full_html():
       try {{ id = decodeURIComponent(id); }} catch (err) {{}}
       if (!id || id === 'top') return;
 
-      if (id === 'benchmarks' || id === 'benchmark') {{
+      if (id === 'benchmarks' || id === 'benchmark' || id.startsWith('benchmarks?')) {{
+        if (window.applyBenchmarkLocation) window.applyBenchmarkLocation(hash);
         switchView('view-stats', false, true);
         setTimeout(function() {{
           var bench = document.getElementById('benchmarks-section') || document.getElementById('view-stats');
@@ -4998,10 +4790,19 @@ def build_full_html():
         return;
       }}
 
+      if (/^case-[a-z][0-9]+$/i.test(id)) {{
+        var tile = document.querySelector('.gallery-tile[data-id="' + id.slice(5).toUpperCase() + '"]');
+        if (tile) {{
+          var group = tile.closest('.gallery-domain-section');
+          openArchiveCase(id.slice(5).toUpperCase(), group ? group.dataset.domain : 'all');
+          return;
+        }}
+      }}
       var el = document.getElementById(id);
       if (!el) return;
 
       if (el.classList.contains('view-panel')) {{
+        if (id === 'view-stats' && window.applyBenchmarkLocation) window.applyBenchmarkLocation(hash);
         switchView(id, false, true);
         if (fromLoad) {{
           // the browser's own fragment scroll runs after this; keep the view at its top
@@ -5102,6 +4903,7 @@ def build_full_html():
       }}
       closeContentsDrawer();
       if (st && st.view) {{
+        if (st.view === 'view-stats' && window.applyBenchmarkLocation) window.applyBenchmarkLocation(location.hash);
         if (st.view !== currentViewId()) switchView(st.view, false, true);
         jumpTo(st.y || 0);
         var hid = location.hash.slice(1);
@@ -5131,6 +4933,7 @@ def build_full_html():
     function openBenchmarks(e) {{
       if (e) e.preventDefault();
       pushHistory('#benchmarks');
+      if (window.applyBenchmarkLocation) window.applyBenchmarkLocation('#benchmarks');
       switchView('view-stats', false, true);
       var bench = document.getElementById('benchmarks-section');
       if (bench) settleOnAnchor(bench);
@@ -5152,13 +4955,15 @@ def build_full_html():
       var show = false;
       if (side && drawerQuery.matches) {{
         var r = side.getBoundingClientRect();
-        show = r.bottom < 0 || r.top > window.innerHeight;
+        var top = document.querySelector('.view-panel.active .section-menu');
+        show = top && top.offsetWidth ? top.getBoundingClientRect().bottom < 0 : r.bottom < 0 || r.top > window.innerHeight;
       }}
       fab.hidden = !show;
       if (show) {{
         fab.querySelector('.contents-fab-label').textContent = currentViewId() === 'view-gallery' ? 'Directory' : 'Contents';
       }}
     }}
+    var drawerOpener = null;
     function openContentsDrawer() {{
       var side = activeSidebar();
       var drawer = document.getElementById('contents-drawer');
@@ -5176,6 +4981,8 @@ def build_full_html():
       var title = side.querySelector('.sidebar-title');
       document.getElementById('contents-drawer-tag').textContent = tag ? tag.textContent : '';
       document.getElementById('contents-drawer-title').textContent = title ? title.textContent : 'Contents';
+      drawerOpener = document.activeElement;
+      if (drawerOpener && drawerOpener.matches('.section-menu')) drawerOpener.setAttribute('aria-expanded', 'true');
       drawer.hidden = false;
       document.documentElement.classList.add('modal-open');
       document.getElementById('contents-fab').setAttribute('aria-expanded', 'true');
@@ -5184,10 +4991,15 @@ def build_full_html():
       var closeBtn = drawer.querySelector('.contents-drawer-close');
       if (closeBtn) closeBtn.focus({{ preventScroll: true }});
     }}
-    function closeContentsDrawer() {{
+    function closeContentsDrawer(restoreFocus) {{
       var drawer = document.getElementById('contents-drawer');
       if (!drawer || drawer.hidden) return;
       drawer.hidden = true;
+      if (drawerOpener) {{
+        if (drawerOpener.matches('.section-menu')) drawerOpener.setAttribute('aria-expanded', 'false');
+        if (restoreFocus && drawerOpener.isConnected) drawerOpener.focus({{ preventScroll: true }});
+        drawerOpener = null;
+      }}
       if (!document.getElementById('lightbox-modal').classList.contains('active')) {{
         document.documentElement.classList.remove('modal-open');
       }}
@@ -5198,13 +5010,22 @@ def build_full_html():
       var fab = document.getElementById('contents-fab');
       var drawer = document.getElementById('contents-drawer');
       if (!fab || !drawer) return;
+      document.documentElement.classList.add('has-section-drawers');
       fab.addEventListener('click', openContentsDrawer);
       // capture phase: close before the link's own handler scrolls the page
       drawer.addEventListener('click', function(e) {{
-        if (e.target.closest('[data-close-drawer]') || e.target.closest('a')) closeContentsDrawer();
+        if (e.target.closest('[data-close-drawer]')) closeContentsDrawer(true);
+        else if (e.target.closest('a')) closeContentsDrawer();
       }}, true);
       document.addEventListener('keydown', function(e) {{
-        if (e.key === 'Escape') closeContentsDrawer();
+        if (drawer.hidden) return;
+        if (e.key === 'Escape') closeContentsDrawer(true);
+        if (e.key === 'Tab') {{
+          var links = Array.from(drawer.querySelectorAll('a[href], button')).filter(function(node) {{ return node.offsetWidth; }});
+          var first = links[0], last = links[links.length - 1];
+          if (e.shiftKey && document.activeElement === first) {{ e.preventDefault(); last.focus(); }}
+          else if (!e.shiftKey && document.activeElement === last) {{ e.preventDefault(); first.focus(); }}
+        }}
       }});
       window.addEventListener('resize', updateContentsFab);
       if (drawerQuery.addEventListener) drawerQuery.addEventListener('change', function() {{
@@ -5265,7 +5086,8 @@ def build_full_html():
 
     out_file = os.path.join(WEBSITE_DIR, "index.html")
     with open(out_file, "w", encoding="utf-8") as f:
-        f.write(html_template)
+        # Indentation on empty lines from repeated templates adds up across the archive.
+        f.write(re.sub(r"(?m)^[ \t]+$", "", html_template))
     print("index.html successfully written!")
     write_paper_landing_page(
         total_count=total_count,
@@ -5289,7 +5111,7 @@ def read_pdf_info():
     if not os.path.exists(pdf_path):
         return None, ""
     size_bytes = os.path.getsize(pdf_path)
-    size_str = f"{size_bytes / (1024 * 1024):.1f} MB"
+    size_str = f"{size_bytes / 1_000_000:.1f} MB"
     pages = None
     try:
         out = subprocess.run(["pdfinfo", pdf_path], capture_output=True, text=True, timeout=15).stdout
@@ -5304,7 +5126,7 @@ def read_pdf_info():
 def get_latest_update_date():
     """Newest YYYY-MM-DD date from the paper repo, archive repo, or paper.pdf."""
     dates = []
-    for repo in (WORKSPACE, os.path.expanduser("~/No-iCloud/awesome-ai-3d-modeling-robotics")):
+    for repo in (WORKSPACE, os.path.dirname(archive_readme_path())):
         try:
             d = subprocess.run(["git", "-C", repo, "log", "-1", "--format=%cs"],
                                capture_output=True, text=True, timeout=30).stdout.strip()
@@ -5478,6 +5300,7 @@ def write_paper_landing_page(total_count, n_suites, r1_count, r2_count, r3_count
       font-weight: 600;
     }}
     .topbar a:hover {{ text-decoration: underline; }}
+    section a {{ color: var(--mit-red); text-underline-offset: .15em; }}
     .paper-card {{
       background: var(--box);
       border-left: 4px solid var(--mit-red);
@@ -5558,17 +5381,25 @@ def write_paper_landing_page(total_count, n_suites, r1_count, r2_count, r3_count
       font-size: 0.88rem;
     }}
     footer a {{ color: var(--mit-red); }}
+    h1 {{ text-wrap: balance; line-height: 1.18; }}
+    @media(max-width: 540px) {{
+      .wrap {{ padding: 1.1rem .95rem 2rem; }}
+      .topbar {{ margin-bottom: 1rem; padding-bottom: .8rem; gap: .45rem; }}
+      .paper-card {{ padding: 1rem; }}
+      h1 {{ font-size: clamp(1.35rem,5.8vw,1.64rem); }}
+      .authors {{ font-size: .95rem; line-height: 1.46; }}
+      .btn {{ padding: .55rem .76rem; font-size: .86rem; }}
+    }}
   </style>
 </head>
 <body>
   <main class="wrap">
     <nav class="topbar" aria-label="Primary links">
-      <span><strong>MIT CSAIL CDFG</strong> · Living Survey Report</span>
+      <span><strong>MIT CSAIL CDFG</strong> · Living survey</span>
       <span>
-        <a href="./">Interactive Web Portal</a> ·
-        <a href="{PDF_FILENAME}">PDF ({html_escape(pdf_info_text)})</a> ·
-        <a href="{SURVEY_GITHUB_URL}">Survey GitHub</a> ·
-        <a href="{ARCHIVE_GITHUB_URL}">Case Archive</a>
+        <a href="index.html#view-html">Paper</a> ·
+        <a href="index.html#view-stats">Benchmarks</a> ·
+        <a href="index.html#view-gallery">Cases</a>
       </span>
     </nav>
 
@@ -5576,14 +5407,12 @@ def write_paper_landing_page(total_count, n_suites, r1_count, r2_count, r3_count
       <h1>{PAPER_TITLE}</h1>
       <p class="authors">{html_escape(authors_display)}</p>
       <p class="affil">Computational Design and Fabrication Group (CDFG), MIT CSAIL</p>
-      <p class="meta-line">First released September 2026 · Updated {html_escape(month_year)} · Living survey ({html_escape(pdf_info_text)})</p>
+      <p class="meta-line">First published in September 2026 · Updated <time datetime="{latest_date_iso}">{latest_date_iso}</time></p>
 
       <div class="actions">
-        <a class="btn btn-primary" href="{PDF_FILENAME}">Read Full PDF ({html_escape(pdf_info_text)})</a>
+        <a class="btn btn-primary" href="{PDF_FILENAME}">Open PDF · {html_escape(pdf_info_text)}</a>
+        <a class="btn" href="index.html#abstract">Read online</a>
         <a class="btn" href="{PDF_FILENAME}" download="{PDF_DOWNLOAD_NAME}">Download PDF</a>
-        <a class="btn" href="./">Open Interactive Survey</a>
-        <a class="btn" href="{SURVEY_GITHUB_URL}">GitHub (Survey &amp; PDF)</a>
-        <a class="btn" href="{ARCHIVE_GITHUB_URL}">GitHub (Case Archive)</a>
       </div>
     </article>
 
@@ -5593,19 +5422,12 @@ def write_paper_landing_page(total_count, n_suites, r1_count, r2_count, r3_count
     </section>
 
     <section aria-labelledby="coverage-heading">
-      <h2 id="coverage-heading">Current Corpus and Links</h2>
-      <p>
-        This edition covers {CORPUS["posts"]} public posts grouped into {total_count} cases
-        ({m_count} in 3D modeling, {cad_count} in industrial design and CAD, {robot_count} in robot control,
-        {anim_count} in animation, {re_count} in reverse engineering, and {audio_count} in audio) alongside {n_suites} benchmark suites.
-        By public verifiability, {r1_count} cases provide runnable code (Rank 1), {r2_count} provide an interactive web link (Rank 2),
-        and {r3_count} provide demonstration media only (Rank 3).
-      </p>
+      <h2 id="coverage-heading">Explore the evidence</h2>
+      <p>We group {int(CORPUS['posts']):,} public posts into <a href="index.html#view-gallery">{total_count:,} cases</a>. The archive covers 3D modeling ({m_count}), industrial design and CAD ({cad_count}), robot control ({robot_count}), animation ({anim_count}), reverse engineering ({re_count}) and audio ({audio_count}).</p>
+      <p>Readers can inspect code for {r1_count} cases, try {r2_count} interactive demos and view recordings or images for the other {r3_count}. The <a href="index.html#view-stats">{n_suites} evaluations</a> include benchmarks, live leaderboards and smaller studies.</p>
       <ul class="links-list">
-        <li><strong>Full Paper PDF:</strong> <a href="{PDF_URL}">{PDF_URL}</a></li>
-        <li><strong>Project Homepage (Interactive Paper, Benchmarks, Case Archive):</strong> <a href="{SITE_URL}">{SITE_URL}</a></li>
-        <li><strong>MIT-CDFG Survey Repository:</strong> <a href="{SURVEY_GITHUB_URL}">{SURVEY_GITHUB_URL}</a></li>
-        <li><strong>Open Case Archive Repository:</strong> <a href="{ARCHIVE_GITHUB_URL}">{ARCHIVE_GITHUB_URL}</a></li>
+        <li><a href="index.html#benchmarks?model=gpt-6.3">Browse evaluations with GPT-6.3 results</a></li>
+        <li><a href="{ARCHIVE_GITHUB_URL}/blob/main/CONTRIBUTING.md">Submit a case or correction</a> · <a href="{SURVEY_GITHUB_URL}">Site repository</a></li>
       </ul>
     </section>
 
