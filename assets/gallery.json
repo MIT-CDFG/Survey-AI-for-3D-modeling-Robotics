@@ -25203,7 +25203,7 @@
     "coauthors": [],
     "source_url": "https://x.com/Curr_Robotics/status/2131779023445594551",
     "platform": "X",
-    "desc": "The post says \"GPT-6.3 Astra is remarkably fast and precise on real humanoids and dexterous hands\" and compares it with GPT-6.2 Astra: on the dexterous hands \"66.7% \u2192 86.7% success\", on the humanoid \"60.0% \u2192 66.7% success\", and \"Overall, the full task success rate rose from 45.6% to 67.8% (+22.2 percentage points).\" It introduces CurrentDojo, \"a real-robot benchmark to compare frontier LLMs on both whole-body humanoid control and high-DoF dexterous manipulation\", with \"over 1,000 scored real-world trials\" across \"4 embodiments, 18 tasks covering 30 atomic skills\". The blog post, \"Tabletop Benchmarks Hide the Gap: Evaluating Frontier LLMs on Real Humanoids and Dexterous Hands\", lists the robots: a Unitree G1 (3 tasks), a Tianji M6S arm with a Wuji hand of 20 finger joints (3 tasks), a HexFellow Trigger-A3 mobile base with YAM arms (4 tasks) and fixed-base YAM arms (8 tasks). Each model \"chooses the robot's next action from camera views without robot-specific fine-tuning\"; a shared harness runs the actions within hardware safety limits, the task skills were developed in simulation first, and each trial (each goal on the mobile robot) is scored by the highest milestone reached, 100 for a finished task. Across the 18 tasks the blog's table gives full success of 67.8% for GPT-6.3 Astra, 45.6% for GPT-6.2 Astra, 34.4% for Gemini 4 Neon and 27.2% for Claude Fable 5.2; GPT-6.3 Astra's mean progress is 85.3. The gap is widest on the humanoid (mean progress 89.0 against 36.3 for Neon and 28.7 for Fable), and on pen insertion with the Wuji hand the success rates are 80% for GPT-6.3 Astra, 20% for Fable and 0% for Neon. The blog gives 8.17 s per model call for GPT-6.3 Astra against 13.08 s for GPT-6.2 Astra; the post's timing figures (\"16.88 s to 7.42 s\") differ from that table. The blog says nine models were tested overall but charts these four. The 2 min 29 s clip walks through task pages: the hand screwing in a light bulb, the G1 crossing obstacles to the refrigerator and loading a towel into a washer, an overview of \"18 Tasks Across 4 Embodiments\", the hand setting a bottle upright in a white bin and the bimanual arms revealing red, green, then blue cups. [A day later](https://x.com/Curr_Robotics/status/2132106310888177890) the team posted the dexterous-hand result on its own: 86.7% success against 66.7% for GPT-6.2 Astra, and \"Time per call fell from 42.5 s to 6.35 s, nearly 7\u00d7 faster, as it screws in a light bulb and pinches a pen into a holder on Wuji hands\"; the 35 s clip shows the light bulb, the pen and a bottle set upright next to the chart. Results are in [Benchmarks](#benchmarks).",
+    "desc": "The post says \"GPT-6.3 Astra is remarkably fast and precise on real humanoids and dexterous hands\" and compares it with GPT-6.2 Astra: on the dexterous hands \"66.7% \u2192 86.7% success\", on the humanoid \"60.0% \u2192 66.7% success\", and \"Overall, the full task success rate rose from 45.6% to 67.8% (+22.2 percentage points).\" It introduces CurrentDojo, \"a real-robot benchmark to compare frontier LLMs on both whole-body humanoid control and high-DoF dexterous manipulation\", with \"over 1,000 scored real-world trials\" across \"4 embodiments, 18 tasks covering 30 atomic skills\". The blog post, \"Tabletop Benchmarks Hide the Gap: Evaluating Frontier LLMs on Real Humanoids and Dexterous Hands\", lists the robots: a Unitree G1 (3 tasks), a Tianji M6S arm with a Wuji hand of 20 finger joints (3 tasks), a HexFellow Trigger-A3 mobile base with YAM arms (4 tasks) and fixed-base YAM arms (8 tasks). Each model \"chooses the robot's next action from camera views without robot-specific fine-tuning\"; a shared harness runs the actions within hardware safety limits, the task skills were developed in simulation first, and each trial (each goal on the mobile robot) is scored by the highest milestone reached, 100 for a finished task. Across the 18 tasks the blog's table gives full success of 67.8% for GPT-6.3 Astra, 45.6% for GPT-6.2 Astra, 34.4% for Gemini 4 Neon and 27.2% for Claude Fable 5.2; GPT-6.3 Astra's mean progress is 85.3. The gap is widest on the humanoid (mean progress 89.0 against 36.3 for Neon and 28.7 for Fable), and on pen insertion with the Wuji hand the success rates are 80% for GPT-6.3 Astra, 20% for Fable and 0% for Neon. The blog gives 8.17 s per model call for GPT-6.3 Astra against 13.08 s for GPT-6.2 Astra; the post's timing figures (\"16.88 s to 7.42 s\") differ from that table. The blog says nine models were tested overall but charts these four. The 2 min 29 s clip walks through task pages: the hand screwing in a light bulb, the G1 crossing obstacles to the refrigerator and loading a towel into a washer, an overview of \"18 Tasks Across 4 Embodiments\", the hand setting a bottle upright in a white bin and the bimanual arms revealing red, green, then blue cups. [A day later](https://x.com/Curr_Robotics/status/2132106310888177890) the team posted the dexterous-hand result on its own: 86.7% success against 66.7% for GPT-6.2 Astra, and \"Time per call fell from 42.5 s to 6.35 s, nearly 7\u00d7 faster, as it screws in a light bulb and pinches a pen into a holder on Wuji hands\"; the 35 s clip shows the light bulb, the pen and a bottle set upright next to the chart. Results are in [Benchmarks](#benchmarks). On the [G1 paper-ball task](https://huggingface.co/datasets/JeffChen2001/currentdojo-recordings/tree/main/recordings/gpt-6.3-astra/humanoid/paper-to-bin), GPT-6.3 Astra put the paper in the bin on 5/5 trials, GPT-6.2 Astra on 4/5, and Gemini 4 Neon and Claude Fable 5.2 on 0/5 each. The authors\u2019 [trial log](https://huggingface.co/datasets/JeffChen2001/currentdojo-recordings/blob/main/manifest.csv) identifies each recording and its score.",
     "img_url": "https://frank-zy-dou.github.io/awesome-ai-3d-modeling-robotics/assets/images/r124-multi-astra63-currentdojo-currrobotics.jpg",
     "remote_img": "https://frank-zy-dou.github.io/awesome-ai-3d-modeling-robotics/assets/images/r124-multi-astra63-currentdojo-currrobotics.jpg",
     "rel_img": "assets/images/r124-multi-astra63-currentdojo-currrobotics.jpg",
@@ -25241,6 +25241,480 @@
   },
   {
     "order_index": 680,
+    "id": "R152",
+    "domain": "robotics",
+    "subsection": "Manipulation evaluations",
+    "rank_num": 3,
+    "rank": "rank-3",
+    "rank_label": "RANK 3 \u00b7 DEMO ONLY",
+    "rank_title": "Rank 3 \u00b7 Recorded media",
+    "title": "Sweeping 50 cubes into a target zone in Embodied First Exam",
+    "author": "Runtime (@runtimesi)",
+    "coauthors": [],
+    "source_url": "https://x.com/runtimesi/status/2131592184004755529",
+    "platform": "X",
+    "desc": "In a simulation, GPT-6.2 Astra picked up cubes individually and moved 21 in 966 steps. GPT-6.3 Astra used a tool on the table to sweep rows of cubes into the target zone and moved all 50 in 968 steps. Runtime reports success on four of seven selected tasks. In another scene the robot sets down a tray to keep a child away from a hot plate, then resumes the delivery. Runtime also reports that USB insertion took 727 control steps instead of 1,071 and that the mean color error for a painting fell by 14.5%. The post does not give a full exam score.",
+    "img_url": "assets/gallery/r152.jpg",
+    "remote_img": "https://frank-zy-dou.github.io/awesome-ai-3d-modeling-robotics/assets/images/r152-astra63-runtime-cubes.jpg",
+    "rel_img": "assets/images/r152-astra63-runtime-cubes.jpg",
+    "video_url": "https://video.twimg.com/amplify_video/2131589582785556480/vid/avc1/1280x720/-0yOch-y7Qs6_Vuh.mp4?tag=29",
+    "code_url": "",
+    "code_label": "Code",
+    "code_url2": "",
+    "code_label2": "",
+    "demo_url": "",
+    "demo_label": "Interactive Demo",
+    "model": "GPT-6.3 Astra, GPT-6.2 Astra",
+    "model_labels": [
+      [
+        "GPT-6.3 Astra",
+        "openai",
+        false
+      ],
+      [
+        "GPT-6.2 Astra",
+        "openai",
+        false
+      ]
+    ],
+    "setting": "Manipulation \u00b7 Simulation",
+    "tools": "Embodied First Exam, simulated manipulation"
+  },
+  {
+    "order_index": 681,
+    "id": "R161",
+    "domain": "robotics",
+    "subsection": "Skydive and screen-based control",
+    "rank_num": 1,
+    "rank": "rank-1",
+    "rank_label": "RANK 1 \u00b7 CODE",
+    "rank_title": "Rank 1 \u00b7 Public implementation",
+    "title": "SkyRUA runs two RoboDojo tasks side by side in a browser",
+    "author": "HexaFuture",
+    "coauthors": [],
+    "source_url": "https://github.com/HexaFuture/SkyRUA",
+    "platform": "GitHub",
+    "desc": "Skydive types Python into two on-screen consoles. One pair of simulated arms covers blocks with cups and uncovers them in color order. Another arranges digits to make the largest number. The authors report 100 points on each run, in 388 and 506 steps respectively. The simulation pauses between commands.",
+    "img_url": "assets/gallery/r161.jpg",
+    "remote_img": "https://frank-zy-dou.github.io/awesome-ai-3d-modeling-robotics/assets/images/r161-skydive-skyrua.jpg",
+    "rel_img": "assets/images/r161-skydive-skyrua.jpg",
+    "video_url": "https://raw.githubusercontent.com/HexaFuture/SkyRUA/61b8f07ce0a454d0356edc0703e56efc9fba9c97/docs/skyrua_demo1.mp4",
+    "code_url": "https://github.com/HexaFuture/SkyRUA",
+    "code_label": "HexaFuture/SkyRUA",
+    "code_url2": "",
+    "code_label2": "",
+    "demo_url": "",
+    "demo_label": "Interactive Demo",
+    "model": "Skydive (GPT-6.1 Terra)",
+    "model_labels": [
+      [
+        "GPT-6.1 Terra",
+        "openai",
+        false
+      ]
+    ],
+    "setting": "Skydive \u00b7 Simulation",
+    "tools": "SkyRUA, RoboDojo, Python"
+  },
+  {
+    "order_index": 682,
+    "id": "R162",
+    "domain": "robotics",
+    "subsection": "Skydive and screen-based control",
+    "rank_num": 1,
+    "rank": "rank-1",
+    "rank_label": "RANK 1 \u00b7 CODE",
+    "rank_title": "Rank 1 \u00b7 Public implementation",
+    "title": "A simulated Panda moves a bowl onto a plate and fits a ring over a peg",
+    "author": "619lyz",
+    "coauthors": [],
+    "source_url": "https://github.com/619lyz/skydive-in-robotics",
+    "platform": "GitHub",
+    "desc": "The control panel shows the table and a wrist camera. Skydive operates a simulated gripper from these two views. The author plays back the [bowl transfer](https://raw.githubusercontent.com/619lyz/skydive-in-robotics/1922f532b2a61caf34e44682e7cc1214b6f3741d/docs/demos/bowl-on-plate.gif) and [ring placement](https://raw.githubusercontent.com/619lyz/skydive-in-robotics/1922f532b2a61caf34e44682e7cc1214b6f3741d/docs/demos/ring-on-peg.gif) at three times normal speed. The browser simulator lets readers choose from five tasks and move the gripper themselves. A [subsequent fork](https://github.com/gulucaptain/skydive-GUI) adds simulated fingertip contact maps.",
+    "img_url": "assets/gallery/r162.jpg",
+    "remote_img": "https://frank-zy-dou.github.io/awesome-ai-3d-modeling-robotics/assets/images/r162-skydive-panda-browser.jpg",
+    "rel_img": "assets/images/r162-skydive-panda-browser.jpg",
+    "video_url": "",
+    "animation_url": "https://raw.githubusercontent.com/619lyz/skydive-in-robotics/1922f532b2a61caf34e44682e7cc1214b6f3741d/docs/demos/bowl-on-plate.gif",
+    "code_url": "https://github.com/619lyz/skydive-in-robotics",
+    "code_label": "619lyz/skydive-in-robotics",
+    "code_url2": "",
+    "code_label2": "",
+    "demo_url": "https://619lyz.github.io/skydive-in-robotics/#sim",
+    "demo_label": "Open the simulator",
+    "model": "Skydive (GPT-6.1 Terra)",
+    "model_labels": [
+      [
+        "GPT-6.1 Terra",
+        "openai",
+        false
+      ]
+    ],
+    "setting": "Skydive \u00b7 Simulation",
+    "tools": "MuJoCo, WebAssembly, Franka Panda"
+  },
+  {
+    "order_index": 683,
+    "id": "R163",
+    "domain": "robotics",
+    "subsection": "Skydive and screen-based control",
+    "rank_num": 1,
+    "rank": "rank-1",
+    "rank_label": "RANK 1 \u00b7 CODE",
+    "rank_title": "Rank 1 \u00b7 Public implementation",
+    "title": "An unsuccessful grasp with two simulated ARX X5 arms",
+    "author": "Hooraydaydayup",
+    "coauthors": [],
+    "source_url": "https://github.com/Hooraydaydayup/skydive2robot",
+    "platform": "GitHub",
+    "desc": "Skydive can tap a button to move one increment or hold it for a continuous motion. At 0:30, the right arm descends as the operator panel shows the vertical control held down. The [head and wrist recordings](https://github.com/Hooraydaydayup/skydive2robot/tree/1cf31d38a41c3aefdbe59c01a988fdbcec0d67f9/demo) document the same trial. The author reports that the grasp failed.",
+    "img_url": "assets/gallery/r163.jpg",
+    "remote_img": "https://frank-zy-dou.github.io/awesome-ai-3d-modeling-robotics/assets/images/r163-skydive-arx-grasp.jpg",
+    "rel_img": "assets/images/r163-skydive-arx-grasp.jpg",
+    "video_url": "https://raw.githubusercontent.com/Hooraydaydayup/skydive2robot/1cf31d38a41c3aefdbe59c01a988fdbcec0d67f9/demo/fde08fd15042002084321fff6d429459.mp4",
+    "code_url": "https://github.com/Hooraydaydayup/skydive2robot",
+    "code_label": "Hooraydaydayup/skydive2robot",
+    "code_url2": "",
+    "code_label2": "",
+    "demo_url": "",
+    "demo_label": "Interactive Demo",
+    "model": "Skydive (GPT-6.1 Terra)",
+    "model_labels": [
+      [
+        "GPT-6.1 Terra",
+        "openai",
+        false
+      ]
+    ],
+    "setting": "Skydive \u00b7 Simulation",
+    "tools": "RoboDojo, general_pickup, three camera views"
+  },
+  {
+    "order_index": 684,
+    "id": "R164",
+    "domain": "robotics",
+    "subsection": "Skydive and screen-based control",
+    "rank_num": 1,
+    "rank": "rank-1",
+    "rank_label": "RANK 1 \u00b7 CODE",
+    "rank_title": "Rank 1 \u00b7 Public implementation",
+    "title": "A simulated humanoid carries a can from a table to an open drawer",
+    "author": "ShengqianChen",
+    "coauthors": [],
+    "source_url": "https://github.com/ShengqianChen/Skydive-Humanoid",
+    "platform": "GitHub",
+    "desc": "The [screen recording](https://shengqianchen.github.io/Skydive-Humanoid/#console) shows the head camera\u2019s color and depth images updating after each click. The [full-speed replay](https://shengqianchen.github.io/Skydive-Humanoid/) shows a Unitree G1 lift, carry and release the can. A separate controller tracks body targets at 50 Hz. The authors also supply a plate task.",
+    "img_url": "assets/gallery/r164.jpg",
+    "remote_img": "https://frank-zy-dou.github.io/awesome-ai-3d-modeling-robotics/assets/images/r164-skydive-g1-drawer.jpg",
+    "rel_img": "assets/images/r164-skydive-g1-drawer.jpg",
+    "video_url": "https://raw.githubusercontent.com/ShengqianChen/Skydive-Humanoid/30ade5df6dd0de5f8b7dd8d16f3b591eddd54a09/docs/media/g1-drawer.mp4",
+    "code_url": "https://github.com/ShengqianChen/Skydive-Humanoid",
+    "code_label": "ShengqianChen/Skydive-Humanoid",
+    "code_url2": "",
+    "code_label2": "",
+    "demo_url": "",
+    "demo_label": "Interactive Demo",
+    "model": "Skydive (GPT-6.1 Terra)",
+    "model_labels": [
+      [
+        "GPT-6.1 Terra",
+        "openai",
+        false
+      ]
+    ],
+    "setting": "Skydive \u00b7 Simulation",
+    "tools": "Unitree G1 simulation, MuJoCo, Anchor 1"
+  },
+  {
+    "order_index": 685,
+    "id": "R153",
+    "domain": "robotics",
+    "subsection": "Skydive and screen-based control",
+    "rank_num": 3,
+    "rank": "rank-3",
+    "rank_label": "RANK 3 \u00b7 DEMO ONLY",
+    "rank_title": "Rank 3 \u00b7 Recorded media",
+    "title": "A physical robot puts an orange block in a box using on-screen controls",
+    "author": "Josh Gruenstein (@joshgruenstein)",
+    "coauthors": [],
+    "source_url": "https://x.com/joshgruenstein/status/2132690652102037679",
+    "platform": "X",
+    "desc": "At Tutor Intelligence, four camera views share a screen with motion buttons. Skydive uses the buttons to position a gripper, pick up an orange block and release it over a box. Gruenstein says the uncut clip shows the first attempt after a spoken request. He proposes a control rate of 5 Hz but reports no timing measurement.",
+    "img_url": "assets/gallery/r153.jpg",
+    "remote_img": "https://frank-zy-dou.github.io/awesome-ai-3d-modeling-robotics/assets/images/r153-skydive-sonny-block.jpg",
+    "rel_img": "assets/images/r153-skydive-sonny-block.jpg",
+    "video_url": "https://video.twimg.com/amplify_video/2132676558582116352/vid/avc1/2940x1912/PBGNn5muh3w3ebEC.mp4?tag=29",
+    "code_url": "",
+    "code_label": "Code",
+    "code_url2": "",
+    "code_label2": "",
+    "demo_url": "",
+    "demo_label": "Interactive Demo",
+    "model": "Skydive (GPT-6.1 Terra)",
+    "model_labels": [
+      [
+        "GPT-6.1 Terra",
+        "openai",
+        false
+      ]
+    ],
+    "setting": "Skydive \u00b7 Real robot",
+    "tools": "Tutor Intelligence, Sonny, browser controls"
+  },
+  {
+    "order_index": 686,
+    "id": "R154",
+    "domain": "robotics",
+    "subsection": "Skydive and screen-based control",
+    "rank_num": 3,
+    "rank": "rank-3",
+    "rank_label": "RANK 3 \u00b7 DEMO ONLY",
+    "rank_title": "Rank 3 \u00b7 Recorded media",
+    "title": "Two robot arms pack a holiday gift box and fit the lid",
+    "author": "Nikhil Abraham (@nikhilabm)",
+    "coauthors": [],
+    "source_url": "https://x.com/nikhilabm/status/2132725993974743377",
+    "platform": "X",
+    "desc": "Skydive clicks controls beside the live camera views, adjusts the contents of a gift box and fits its lid. Abraham describes this as the first encounter with the physical robot and its interface. The recording shows corrections during the task. It gives no success rate over repeated trials.",
+    "img_url": "assets/gallery/r154.jpg",
+    "remote_img": "https://frank-zy-dou.github.io/awesome-ai-3d-modeling-robotics/assets/images/r154-skydive-gift-box.jpg",
+    "rel_img": "assets/images/r154-skydive-gift-box.jpg",
+    "video_url": "https://video.twimg.com/amplify_video/2132725800466280448/vid/avc1/3024x1964/DKZAjpcuRFLLUCIz.mp4?tag=29",
+    "code_url": "",
+    "code_label": "Code",
+    "code_url2": "",
+    "code_label2": "",
+    "demo_url": "",
+    "demo_label": "Interactive Demo",
+    "model": "Skydive (GPT-6.1 Terra)",
+    "model_labels": [
+      [
+        "GPT-6.1 Terra",
+        "openai",
+        false
+      ]
+    ],
+    "setting": "Skydive \u00b7 Real robot",
+    "tools": "Dual-arm robot, camera views, on-screen controls"
+  },
+  {
+    "order_index": 687,
+    "id": "R155",
+    "domain": "robotics",
+    "subsection": "Skydive and screen-based control",
+    "rank_num": 3,
+    "rank": "rank-3",
+    "rank_label": "RANK 3 \u00b7 DEMO ONLY",
+    "rank_title": "Rank 3 \u00b7 Recorded media",
+    "title": "A physical robot arm draws an elephant\u2019s trunk with spoken feedback",
+    "author": "Runtime (@runtimesi)",
+    "coauthors": [],
+    "source_url": "https://x.com/runtimesi/status/2132733325467082883",
+    "platform": "X",
+    "desc": "A person gives Skydive feedback about the height of the marker and the line on the paper. Runtime records 106 seconds for Skydive on the second outline. Its chart labels the other times as estimates, including 43\u201386 seconds for a human operator. The published clip is edited.",
+    "img_url": "assets/gallery/r155.jpg",
+    "remote_img": "https://frank-zy-dou.github.io/awesome-ai-3d-modeling-robotics/assets/images/r155-skydive-runtime-elephant.jpg",
+    "rel_img": "assets/images/r155-skydive-runtime-elephant.jpg",
+    "video_url": "https://video.twimg.com/amplify_video/2132731319142735872/vid/avc1/1920x1080/uo5WF7m7VDrEyszm.mp4?tag=29",
+    "code_url": "",
+    "code_label": "Code",
+    "code_url2": "",
+    "code_label2": "",
+    "demo_url": "",
+    "demo_label": "Interactive Demo",
+    "model": "Skydive (GPT-6.1 Terra)",
+    "model_labels": [
+      [
+        "GPT-6.1 Terra",
+        "openai",
+        false
+      ]
+    ],
+    "setting": "Skydive \u00b7 Real robot",
+    "tools": "Physical robot arm, marker, voice feedback"
+  },
+  {
+    "order_index": 688,
+    "id": "R156",
+    "domain": "robotics",
+    "subsection": "Skydive and screen-based control",
+    "rank_num": 3,
+    "rank": "rank-3",
+    "rank_label": "RANK 3 \u00b7 DEMO ONLY",
+    "rank_title": "Rank 3 \u00b7 Recorded media",
+    "title": "A spoken correction changes which block a simulated arm picks up",
+    "author": "Aravind Rajeswaran (@aravindr93)",
+    "coauthors": [],
+    "source_url": "https://x.com/aravindr93/status/2132662449820336511",
+    "platform": "X",
+    "desc": "The operator changes the target color mid-task. The simulated gripper puts down the unwanted block and goes back for another. Rajeswaran [clarifies the timing](https://x.com/aravindr93/status/2132674345583739225). The spoken exchanges play at normal speed and the rest at twice that speed.",
+    "img_url": "assets/gallery/r156.jpg",
+    "remote_img": "https://frank-zy-dou.github.io/awesome-ai-3d-modeling-robotics/assets/images/r156-skydive-switch-block.jpg",
+    "rel_img": "assets/images/r156-skydive-switch-block.jpg",
+    "video_url": "https://video.twimg.com/amplify_video/2132662273659539456/vid/avc1/1920x964/pV4e2IZAfAAmyaUx.mp4?tag=29",
+    "code_url": "",
+    "code_label": "Code",
+    "code_url2": "",
+    "code_label2": "",
+    "demo_url": "",
+    "demo_label": "Interactive Demo",
+    "model": "Skydive (GPT-6.1 Terra)",
+    "model_labels": [
+      [
+        "GPT-6.1 Terra",
+        "openai",
+        false
+      ]
+    ],
+    "setting": "Skydive \u00b7 Simulation",
+    "tools": "Simulated arm, browser controls, speech"
+  },
+  {
+    "order_index": 689,
+    "id": "R157",
+    "domain": "robotics",
+    "subsection": "Skydive and screen-based control",
+    "rank_num": 3,
+    "rank": "rank-3",
+    "rank_label": "RANK 3 \u00b7 DEMO ONLY",
+    "rank_title": "Rank 3 \u00b7 Recorded media",
+    "title": "Installing a server in simulation by choosing predefined skills",
+    "author": "YusenTheBot (@YusenTheBot)",
+    "coauthors": [],
+    "source_url": "https://x.com/YusenTheBot/status/2132692381476753865",
+    "platform": "X",
+    "desc": "The left pane shows a simulated server assembly. On the right, Skydive selects operations from a task list and checks the result, including a retry at startup. The simulator implements each operation. The agent decides which one to invoke next.",
+    "img_url": "assets/gallery/r157.jpg",
+    "remote_img": "https://frank-zy-dou.github.io/awesome-ai-3d-modeling-robotics/assets/images/r157-skydive-server.jpg",
+    "rel_img": "assets/images/r157-skydive-server.jpg",
+    "video_url": "https://video.twimg.com/amplify_video/2132691009842941952/vid/avc1/3024x1964/qaBxjYAsYstme0Lh.mp4?tag=29",
+    "code_url": "",
+    "code_label": "Code",
+    "code_url2": "",
+    "code_label2": "",
+    "demo_url": "",
+    "demo_label": "Interactive Demo",
+    "model": "Skydive (GPT-6.1 Terra)",
+    "model_labels": [
+      [
+        "GPT-6.1 Terra",
+        "openai",
+        false
+      ]
+    ],
+    "setting": "Skydive \u00b7 Simulation",
+    "tools": "Simulated assembly, skill selection"
+  },
+  {
+    "order_index": 690,
+    "id": "R158",
+    "domain": "robotics",
+    "subsection": "Skydive and screen-based control",
+    "rank_num": 3,
+    "rank": "rank-3",
+    "rank_label": "RANK 3 \u00b7 DEMO ONLY",
+    "rank_title": "Rank 3 \u00b7 Recorded media",
+    "title": "A simulated Unitree G1 carries a bottle to a green target using keyboard commands",
+    "author": "Weiji Xie (@Shi_Soul)",
+    "coauthors": [],
+    "source_url": "https://x.com/Shi_Soul/status/2132712395860762666",
+    "platform": "X",
+    "desc": "Skydive sends keystrokes for walking and reaching. A learned policy controls locomotion and inverse kinematics controls the arms. Xie [describes several failed attempts](https://x.com/Shi_Soul/status/2132712541721854301) before the successful run and [specifies what Skydive could see](https://x.com/Shi_Soul/status/2132712581601325210). The [second recording](https://video.twimg.com/amplify_video/2132712363149418496/vid/avc1/1108x720/xw6iO1yp-kXP2XsL.mp4?tag=29) shows another view of the task.",
+    "img_url": "assets/gallery/r158.jpg",
+    "remote_img": "https://frank-zy-dou.github.io/awesome-ai-3d-modeling-robotics/assets/images/r158-skydive-g1-bottle.jpg",
+    "rel_img": "assets/images/r158-skydive-g1-bottle.jpg",
+    "video_url": "https://video.twimg.com/amplify_video/2132711630672928768/vid/avc1/1108x720/Ko9zqrN8Suo6ERmh.mp4?tag=29",
+    "code_url": "",
+    "code_label": "Code",
+    "code_url2": "",
+    "code_label2": "",
+    "demo_url": "",
+    "demo_label": "Interactive Demo",
+    "model": "Skydive (GPT-6.1 Terra)",
+    "model_labels": [
+      [
+        "GPT-6.1 Terra",
+        "openai",
+        false
+      ]
+    ],
+    "setting": "Skydive \u00b7 Simulation",
+    "tools": "Unitree G1 simulation, keyboard, locomotion policy, inverse kinematics"
+  },
+  {
+    "order_index": 691,
+    "id": "R159",
+    "domain": "robotics",
+    "subsection": "Skydive and screen-based control",
+    "rank_num": 3,
+    "rank": "rank-3",
+    "rank_label": "RANK 3 \u00b7 DEMO ONLY",
+    "rank_title": "Rank 3 \u00b7 Recorded media",
+    "title": "Moving a block and a ball with a simulated two-arm control panel",
+    "author": "Jiafei Duan (@DJiafei)",
+    "coauthors": [],
+    "source_url": "https://x.com/DJiafei/status/2132760093397492181",
+    "platform": "X",
+    "desc": "Multiple camera views show two virtual arms working over a table. Sliders below them show the joint settings as the arms manipulate a block and a ball. Duan describes the motion as resembling human teleoperation. The clip presents no blinded comparison with people.",
+    "img_url": "assets/gallery/r159.jpg",
+    "remote_img": "https://frank-zy-dou.github.io/awesome-ai-3d-modeling-robotics/assets/images/r159-skydive-duan-dual.jpg",
+    "rel_img": "assets/images/r159-skydive-duan-dual.jpg",
+    "video_url": "https://video.twimg.com/amplify_video/2132759539787198464/vid/avc1/1310x1080/GfX7-07Gy9F9myc9.mp4?tag=29",
+    "code_url": "",
+    "code_label": "Code",
+    "code_url2": "",
+    "code_label2": "",
+    "demo_url": "",
+    "demo_label": "Interactive Demo",
+    "model": "Skydive (GPT-6.1 Terra)",
+    "model_labels": [
+      [
+        "GPT-6.1 Terra",
+        "openai",
+        false
+      ]
+    ],
+    "setting": "Skydive \u00b7 Simulation",
+    "tools": "Simulated dual arms, joint controls"
+  },
+  {
+    "order_index": 692,
+    "id": "R160",
+    "domain": "robotics",
+    "subsection": "Skydive and screen-based control",
+    "rank_num": 3,
+    "rank": "rank-3",
+    "rank_label": "RANK 3 \u00b7 DEMO ONLY",
+    "rank_title": "Rank 3 \u00b7 Recorded media",
+    "title": "Three RoboTwin trials with keyboard control, including an unfinished drawer task",
+    "author": "Jiawei Wang (@PLUS_W8VE)",
+    "coauthors": [],
+    "source_url": "https://x.com/PLUS_W8VE/status/2132810554477867477",
+    "platform": "X",
+    "desc": "Skydive operates two simulated arms from the keyboard. The clips show block stacking, [moving a cup to a coaster](https://video.twimg.com/amplify_video/2132807337442414593/vid/avc1/1280x720/8GW43-Iqx_BaiCrL.mp4?tag=14) and [opening a drawer](https://video.twimg.com/amplify_video/2132807337459302400/vid/avc1/1280x720/MNkEMb7qRdz5cLe0.mp4?tag=14). The last clip ends with the cube still outside. Wang reports other failures without a trial total.",
+    "img_url": "assets/gallery/r160.jpg",
+    "remote_img": "https://frank-zy-dou.github.io/awesome-ai-3d-modeling-robotics/assets/images/r160-skydive-robotwin.jpg",
+    "rel_img": "assets/images/r160-skydive-robotwin.jpg",
+    "video_url": "https://video.twimg.com/amplify_video/2132807337429868544/vid/avc1/1280x720/iQjxy2bbPHkCy-wp.mp4?tag=14",
+    "code_url": "",
+    "code_label": "Code",
+    "code_url2": "",
+    "code_label2": "",
+    "demo_url": "",
+    "demo_label": "Interactive Demo",
+    "model": "Skydive (GPT-6.1 Terra)",
+    "model_labels": [
+      [
+        "GPT-6.1 Terra",
+        "openai",
+        false
+      ]
+    ],
+    "setting": "Skydive \u00b7 Simulation",
+    "tools": "RoboTwin, keyboard, simulated dual arms"
+  },
+  {
+    "order_index": 693,
     "id": "R39",
     "domain": "robotics",
     "subsection": "Personal arms and unseen robots",
@@ -25275,7 +25749,7 @@
     "tools": "Codex; SO-101; Insta360 camera; MuJoCo"
   },
   {
-    "order_index": 681,
+    "order_index": 694,
     "id": "R76",
     "domain": "robotics",
     "subsection": "Personal arms and unseen robots",
@@ -25315,7 +25789,7 @@
     "tools": "LeRobot SO-101 (real); USB webcam"
   },
   {
-    "order_index": 682,
+    "order_index": 695,
     "id": "R130",
     "domain": "robotics",
     "subsection": "Personal arms and unseen robots",
@@ -25360,7 +25834,7 @@
     "tools": "SO-101 arm (real); RUA"
   },
   {
-    "order_index": 683,
+    "order_index": 696,
     "id": "R131",
     "domain": "robotics",
     "subsection": "Personal arms and unseen robots",
@@ -25395,7 +25869,7 @@
     "tools": "two MakerMods arms; makermods-llm-harness (per the author)"
   },
   {
-    "order_index": 684,
+    "order_index": 697,
     "id": "R08",
     "domain": "robotics",
     "subsection": "Personal arms and unseen robots",
@@ -25430,7 +25904,7 @@
     "tools": "SO-101 arm"
   },
   {
-    "order_index": 685,
+    "order_index": 698,
     "id": "R09",
     "domain": "robotics",
     "subsection": "Personal arms and unseen robots",
@@ -25465,7 +25939,7 @@
     "tools": "LeRobot SO-101, third-person RGB camera"
   },
   {
-    "order_index": 686,
+    "order_index": 699,
     "id": "R25",
     "domain": "robotics",
     "subsection": "Personal arms and unseen robots",
@@ -25500,7 +25974,7 @@
     "tools": "robot arm and keyboard (setting not stated in the post)"
   },
   {
-    "order_index": 687,
+    "order_index": 700,
     "id": "R19",
     "domain": "robotics",
     "subsection": "Personal arms and unseen robots",
@@ -25535,7 +26009,7 @@
     "tools": "Vitrus robotics OS (physical robot)"
   },
   {
-    "order_index": 688,
+    "order_index": 701,
     "id": "R31",
     "domain": "robotics",
     "subsection": "Personal arms and unseen robots",
@@ -25570,7 +26044,7 @@
     "tools": "two RGB-D cameras; dual-arm setup (robot not named in the post)"
   },
   {
-    "order_index": 689,
+    "order_index": 702,
     "id": "R44",
     "domain": "robotics",
     "subsection": "Personal arms and unseen robots",
@@ -25605,7 +26079,7 @@
     "tools": "robot arm and 3D printer"
   },
   {
-    "order_index": 690,
+    "order_index": 703,
     "id": "R51",
     "domain": "robotics",
     "subsection": "Personal arms and unseen robots",
@@ -25640,7 +26114,7 @@
     "tools": "the robot's SDK and a camera (per the author)"
   },
   {
-    "order_index": 691,
+    "order_index": 704,
     "id": "R59",
     "domain": "robotics",
     "subsection": "Personal arms and unseen robots",
@@ -25675,7 +26149,7 @@
     "tools": "Loop-ROS (the developers' toolchain, not public); reBot Arm (as named in the peeling post's tag and by Seeed Studio)"
   },
   {
-    "order_index": 692,
+    "order_index": 705,
     "id": "R60",
     "domain": "robotics",
     "subsection": "Personal arms and unseen robots",
@@ -25710,7 +26184,7 @@
     "tools": "Loop-ROS (the developers' toolchain, not public); robot arm (model not named in the post)"
   },
   {
-    "order_index": 693,
+    "order_index": 706,
     "id": "R61",
     "domain": "robotics",
     "subsection": "Personal arms and unseen robots",
@@ -25745,7 +26219,7 @@
     "tools": "Franka robot arm (real)"
   },
   {
-    "order_index": 694,
+    "order_index": 707,
     "id": "R81",
     "domain": "robotics",
     "subsection": "Personal arms and unseen robots",
@@ -25795,7 +26269,7 @@
     "tools": "LoBot (LoopROS with the Box2Robot wireless LeRobot arm; not public)"
   },
   {
-    "order_index": 695,
+    "order_index": 708,
     "id": "R107",
     "domain": "robotics",
     "subsection": "Personal arms and unseen robots",
@@ -25830,7 +26304,7 @@
     "tools": "the robot's low-level SDK; a head-mounted camera"
   },
   {
-    "order_index": 696,
+    "order_index": 709,
     "id": "R132",
     "domain": "robotics",
     "subsection": "Personal arms and unseen robots",
@@ -25865,7 +26339,7 @@
     "tools": "AtlasCode (microAGI); Galbot humanoid"
   },
   {
-    "order_index": 697,
+    "order_index": 710,
     "id": "R133",
     "domain": "robotics",
     "subsection": "Personal arms and unseen robots",
@@ -25900,7 +26374,7 @@
     "tools": "two SO-ARM101 arms, three cameras, the author's harness"
   },
   {
-    "order_index": 698,
+    "order_index": 711,
     "id": "R18",
     "domain": "robotics",
     "subsection": "Dexterous hands",
@@ -25935,7 +26409,7 @@
     "tools": "44-DOF dexterous hand (simulation)"
   },
   {
-    "order_index": 699,
+    "order_index": 712,
     "id": "R65",
     "domain": "robotics",
     "subsection": "Dexterous hands",
@@ -25970,7 +26444,7 @@
     "tools": "Isaac Lab and Isaac Sim; MuJoCo; rsl_rl PPO; Sharpa Wave and Wuji hand models (simulation)"
   },
   {
-    "order_index": 700,
+    "order_index": 713,
     "id": "R66",
     "domain": "robotics",
     "subsection": "Dexterous hands",
@@ -26005,7 +26479,7 @@
     "tools": "MuJoCo (simulation); Kinova Gen3 arm and Shadow Hand (MuJoCo Menagerie models)"
   },
   {
-    "order_index": 701,
+    "order_index": 714,
     "id": "R67",
     "domain": "robotics",
     "subsection": "Dexterous hands",
@@ -26040,7 +26514,7 @@
     "tools": "MuJoCo with Adroit; DexArt on SAPIEN; robosuite/robomimic; PyBullet (simulation)"
   },
   {
-    "order_index": 702,
+    "order_index": 715,
     "id": "R68",
     "domain": "robotics",
     "subsection": "Dexterous hands",
@@ -26075,7 +26549,7 @@
     "tools": "DexJoCo; MuJoCo (simulation)"
   },
   {
-    "order_index": 703,
+    "order_index": 716,
     "id": "R80",
     "domain": "robotics",
     "subsection": "Dexterous hands",
@@ -26110,7 +26584,7 @@
     "tools": "Isaac Lab; PhysX; Sharpa hand (simulation)"
   },
   {
-    "order_index": 704,
+    "order_index": 717,
     "id": "R20",
     "domain": "robotics",
     "subsection": "Dexterous hands",
@@ -26145,7 +26619,7 @@
     "tools": "robot hands (setting per the linked page)"
   },
   {
-    "order_index": 705,
+    "order_index": 718,
     "id": "R10",
     "domain": "robotics",
     "subsection": "Dexterous hands",
@@ -26180,7 +26654,7 @@
     "tools": "Wuji2 hand, third-person camera"
   },
   {
-    "order_index": 706,
+    "order_index": 719,
     "id": "R17",
     "domain": "robotics",
     "subsection": "Dexterous hands",
@@ -26215,7 +26689,7 @@
     "tools": "Wuji hand models in physics simulation"
   },
   {
-    "order_index": 707,
+    "order_index": 720,
     "id": "R12",
     "domain": "robotics",
     "subsection": "Dexterous hands",
@@ -26250,7 +26724,7 @@
     "tools": "Isaac Lab, Sharpa hand (simulation)"
   },
   {
-    "order_index": 708,
+    "order_index": 721,
     "id": "R69",
     "domain": "robotics",
     "subsection": "Dexterous hands",
@@ -26285,7 +26759,7 @@
     "tools": "Aero Hand Open (real), USB camera, serial firmware"
   },
   {
-    "order_index": 709,
+    "order_index": 722,
     "id": "R102",
     "domain": "robotics",
     "subsection": "Dexterous hands",
@@ -26320,7 +26794,7 @@
     "tools": "not stated in the post"
   },
   {
-    "order_index": 710,
+    "order_index": 723,
     "id": "R127",
     "domain": "robotics",
     "subsection": "Dexterous hands",
@@ -26355,7 +26829,7 @@
     "tools": "MuJoCo with Shadow Hand models (per the thread)"
   },
   {
-    "order_index": 711,
+    "order_index": 724,
     "id": "R134",
     "domain": "robotics",
     "subsection": "Dexterous hands",
@@ -26395,7 +26869,7 @@
     "tools": "DexBench (simulation), execute_goal"
   },
   {
-    "order_index": 712,
+    "order_index": 725,
     "id": "R135",
     "domain": "robotics",
     "subsection": "Dexterous hands",
@@ -26430,7 +26904,7 @@
     "tools": "MuJoCo (per the post)"
   },
   {
-    "order_index": 713,
+    "order_index": 726,
     "id": "R136",
     "domain": "robotics",
     "subsection": "Dexterous hands",
@@ -26465,7 +26939,7 @@
     "tools": "a simulated piano with constraints like RoboPianist's (per the reply)"
   },
   {
-    "order_index": 714,
+    "order_index": 727,
     "id": "R70",
     "domain": "robotics",
     "subsection": "Robot design and simulation",
@@ -26505,7 +26979,7 @@
     "tools": "Isaac Sim 5.1; MuJoCo; ROS 2 Humble; GR00T N1.5 (optional)"
   },
   {
-    "order_index": 715,
+    "order_index": 728,
     "id": "R72",
     "domain": "robotics",
     "subsection": "Robot design and simulation",
@@ -26540,7 +27014,7 @@
     "tools": "Rust; wgpu (simulation)"
   },
   {
-    "order_index": 716,
+    "order_index": 729,
     "id": "R73",
     "domain": "robotics",
     "subsection": "Robot design and simulation",
@@ -26580,7 +27054,7 @@
     "tools": "Isaac Lab; RSL-RL PPO; Raspberry Pi 5; RobStride motors (real)"
   },
   {
-    "order_index": 717,
+    "order_index": 730,
     "id": "R74",
     "domain": "robotics",
     "subsection": "Robot design and simulation",
@@ -26615,7 +27089,7 @@
     "tools": "Codex; text-to-cad; URDF; STEP"
   },
   {
-    "order_index": 718,
+    "order_index": 731,
     "id": "R57",
     "domain": "robotics",
     "subsection": "Robot design and simulation",
@@ -26650,7 +27124,7 @@
     "tools": "MuJoCo (simulation); Kinova Gen3 arms and Robotiq 2F-85 grippers (MuJoCo Menagerie models)"
   },
   {
-    "order_index": 719,
+    "order_index": 732,
     "id": "R75",
     "domain": "robotics",
     "subsection": "Robot design and simulation",
@@ -26685,7 +27159,7 @@
     "tools": "Isaac Sim 6.1; OpenUSD; SimReady Foundation validators"
   },
   {
-    "order_index": 720,
+    "order_index": 733,
     "id": "R84",
     "domain": "robotics",
     "subsection": "Robot design and simulation",
@@ -26720,7 +27194,7 @@
     "tools": "Claude Code; MuJoCo; build123d"
   },
   {
-    "order_index": 721,
+    "order_index": 734,
     "id": "R110",
     "domain": "robotics",
     "subsection": "Robot design and simulation",
@@ -26761,7 +27235,7 @@
     "game_category": "Action and adventure"
   },
   {
-    "order_index": 722,
+    "order_index": 735,
     "id": "R118",
     "domain": "robotics",
     "subsection": "Robot design and simulation",
@@ -26796,7 +27270,7 @@
     "tools": "text-to-cad (its cad and render skills, per the commit message); build123d; MuJoCo; Blender with Cycles; Claude Code (per the commit message)"
   },
   {
-    "order_index": 723,
+    "order_index": 736,
     "id": "R71",
     "domain": "robotics",
     "subsection": "Robot design and simulation",
@@ -26831,7 +27305,7 @@
     "tools": "MechFaber; MuJoCo; Renode; ARM toolchain"
   },
   {
-    "order_index": 724,
+    "order_index": 737,
     "id": "R83",
     "domain": "robotics",
     "subsection": "Robot design and simulation",
@@ -26866,7 +27340,7 @@
     "tools": "MechFaber"
   },
   {
-    "order_index": 725,
+    "order_index": 738,
     "id": "R23",
     "domain": "robotics",
     "subsection": "Robot design and simulation",
@@ -26901,7 +27375,7 @@
     "tools": "Fusion 360, reinforcement learning (simulation)"
   },
   {
-    "order_index": 726,
+    "order_index": 739,
     "id": "R82",
     "domain": "robotics",
     "subsection": "Robot design and simulation",
@@ -26936,7 +27410,7 @@
     "tools": "not stated"
   },
   {
-    "order_index": 727,
+    "order_index": 740,
     "id": "R97",
     "domain": "robotics",
     "subsection": "Robot design and simulation",
@@ -26971,7 +27445,7 @@
     "tools": "SimReady (simready-foundation); ovphysx; ovstage; ovrtx; ovui"
   },
   {
-    "order_index": 728,
+    "order_index": 741,
     "id": "R100",
     "domain": "robotics",
     "subsection": "Robot design and simulation",
@@ -27011,7 +27485,7 @@
     "tools": "build123d; MuJoCo; a custom CAD viewer (for the arm version)"
   },
   {
-    "order_index": 729,
+    "order_index": 742,
     "id": "R101",
     "domain": "robotics",
     "subsection": "Robot design and simulation",
@@ -27046,7 +27520,7 @@
     "tools": "not stated in the post"
   },
   {
-    "order_index": 730,
+    "order_index": 743,
     "id": "R103",
     "domain": "robotics",
     "subsection": "Robot design and simulation",
@@ -27081,7 +27555,7 @@
     "tools": "build123d (OpenCascade)"
   },
   {
-    "order_index": 731,
+    "order_index": 744,
     "id": "R104",
     "domain": "robotics",
     "subsection": "Robot design and simulation",
@@ -27116,7 +27590,7 @@
     "tools": "not stated in the post"
   },
   {
-    "order_index": 732,
+    "order_index": 745,
     "id": "R105",
     "domain": "robotics",
     "subsection": "Robot design and simulation",
@@ -27151,7 +27625,7 @@
     "tools": "not stated in the post"
   },
   {
-    "order_index": 733,
+    "order_index": 746,
     "id": "R114",
     "domain": "robotics",
     "subsection": "Robot design and simulation",
@@ -27186,7 +27660,7 @@
     "tools": "Codex desktop app; text-to-cad; SendCutSend"
   },
   {
-    "order_index": 734,
+    "order_index": 747,
     "id": "R116",
     "domain": "robotics",
     "subsection": "Robot design and simulation",
@@ -27221,7 +27695,7 @@
     "tools": "build123d and bd_warehouse for the parts, a YAML spec, Fusion 360 for review (per the posts); mjlab and SkyPilot for RL training (per the 2026-10-15 post) \u00b7 Archived copies: video, 9 s (2026-09-29) \u00b7 video, 26 s (before and after CAD, 2026-10-15)"
   },
   {
-    "order_index": 735,
+    "order_index": 748,
     "id": "R137",
     "domain": "robotics",
     "subsection": "Robot design and simulation",
@@ -27261,7 +27735,7 @@
     "tools": "MuJoCo"
   },
   {
-    "order_index": 736,
+    "order_index": 749,
     "id": "R03",
     "domain": "robotics",
     "subsection": "Learning from demonstration and real-to-sim",
@@ -27301,7 +27775,7 @@
     "tools": "ENPIRE, bimanual arms"
   },
   {
-    "order_index": 737,
+    "order_index": 750,
     "id": "R33",
     "domain": "robotics",
     "subsection": "Learning from demonstration and real-to-sim",
@@ -27356,7 +27830,7 @@
     "tools": "NVIDIA Isaac Sim; iPhone"
   },
   {
-    "order_index": 738,
+    "order_index": 751,
     "id": "R46",
     "domain": "robotics",
     "subsection": "Learning from demonstration and real-to-sim",
@@ -27391,7 +27865,7 @@
     "tools": "ARX X5 or I2RT/YAM arms; RealSense cameras"
   },
   {
-    "order_index": 739,
+    "order_index": 752,
     "id": "R22",
     "domain": "robotics",
     "subsection": "Learning from demonstration and real-to-sim",
@@ -27426,7 +27900,7 @@
     "tools": "mobile manipulator (not named in the post)"
   },
   {
-    "order_index": 740,
+    "order_index": 753,
     "id": "R138",
     "domain": "robotics",
     "subsection": "Learning from demonstration and real-to-sim",
@@ -27476,7 +27950,7 @@
     "tools": ""
   },
   {
-    "order_index": 741,
+    "order_index": 754,
     "id": "R11",
     "domain": "robotics",
     "subsection": "Learning from demonstration and real-to-sim",
@@ -27511,7 +27985,7 @@
     "tools": "MuJoCo"
   },
   {
-    "order_index": 742,
+    "order_index": 755,
     "id": "R15",
     "domain": "robotics",
     "subsection": "Learning from demonstration and real-to-sim",
@@ -27546,7 +28020,7 @@
     "tools": "MuJoCo, Blender"
   },
   {
-    "order_index": 743,
+    "order_index": 756,
     "id": "R24",
     "domain": "robotics",
     "subsection": "Learning from demonstration and real-to-sim",
@@ -27581,7 +28055,7 @@
     "tools": "Blender, Newton, Unitree G1 (simulation)"
   },
   {
-    "order_index": 744,
+    "order_index": 757,
     "id": "R35",
     "domain": "robotics",
     "subsection": "Learning from demonstration and real-to-sim",
@@ -27616,7 +28090,7 @@
     "tools": "MuJoCo; Blender"
   },
   {
-    "order_index": 745,
+    "order_index": 758,
     "id": "R58",
     "domain": "robotics",
     "subsection": "Learning from demonstration and real-to-sim",
@@ -27651,7 +28125,7 @@
     "tools": "two YAM robot arms (as named in the post) with wrist and overhead cameras"
   },
   {
-    "order_index": 746,
+    "order_index": 759,
     "id": "R106",
     "domain": "robotics",
     "subsection": "Learning from demonstration and real-to-sim",
@@ -27686,7 +28160,7 @@
     "tools": "MuJoCo; Blender"
   },
   {
-    "order_index": 747,
+    "order_index": 760,
     "id": "R112",
     "domain": "robotics",
     "subsection": "Learning from demonstration and real-to-sim",
@@ -27726,7 +28200,7 @@
     "tools": "Isaac Sim; OpenUSD; Diffusion Policy; a real robot arm"
   },
   {
-    "order_index": 748,
+    "order_index": 761,
     "id": "R139",
     "domain": "robotics",
     "subsection": "Learning from demonstration and real-to-sim",
@@ -27761,7 +28235,7 @@
     "tools": "MuJoCo; simulated Unitree H2 and Shadow hand"
   },
   {
-    "order_index": 749,
+    "order_index": 762,
     "id": "R140",
     "domain": "robotics",
     "subsection": "Learning from demonstration and real-to-sim",
@@ -27796,7 +28270,7 @@
     "tools": "Codex, MuJoCo and Isaac Sim"
   },
   {
-    "order_index": 750,
+    "order_index": 763,
     "id": "R141",
     "domain": "robotics",
     "subsection": "Learning from demonstration and real-to-sim",
@@ -27831,7 +28305,7 @@
     "tools": "Blender and MuJoCo (per the post)"
   },
   {
-    "order_index": 751,
+    "order_index": 764,
     "id": "R16",
     "domain": "robotics",
     "subsection": "Drawing and painting",
@@ -27866,7 +28340,7 @@
     "tools": "MuJoCo (simulation)"
   },
   {
-    "order_index": 752,
+    "order_index": 765,
     "id": "R119",
     "domain": "robotics",
     "subsection": "Drawing and painting",
@@ -27901,7 +28375,7 @@
     "tools": "Claude Code; Seeed Studio SO-ARM101 Pro follower arm with LeRobot; MuJoCo 3.3.7; four Crayola broad-line markers and painter's tape (per the README)"
   },
   {
-    "order_index": 753,
+    "order_index": 766,
     "id": "R02",
     "domain": "robotics",
     "subsection": "Drawing and painting",
@@ -27936,7 +28410,7 @@
     "tools": "SO-ARM101 (as identified in the AIToolHub.co share)"
   },
   {
-    "order_index": 754,
+    "order_index": 767,
     "id": "R32",
     "domain": "robotics",
     "subsection": "Drawing and painting",
@@ -27976,7 +28450,7 @@
     "tools": "MuJoCo (simulation); humanoid robot and whiteboard (simulation)"
   },
   {
-    "order_index": 755,
+    "order_index": 768,
     "id": "R41",
     "domain": "robotics",
     "subsection": "Drawing and painting",
@@ -28016,7 +28490,7 @@
     "tools": "Claude Code; robot arm and whiteboard; MuJoCo (simulation); humanoid robot and whiteboard (simulation)"
   },
   {
-    "order_index": 756,
+    "order_index": 769,
     "id": "R62",
     "domain": "robotics",
     "subsection": "Drawing and painting",
@@ -28051,7 +28525,7 @@
     "tools": "SO-101 arm and two webcams (real); MuJoCo (simulation)"
   },
   {
-    "order_index": 757,
+    "order_index": 770,
     "id": "R42",
     "domain": "robotics",
     "subsection": "Work cells, assembly and lab automation",
@@ -28086,7 +28560,7 @@
     "tools": "botrail"
   },
   {
-    "order_index": 758,
+    "order_index": 771,
     "id": "R43",
     "domain": "robotics",
     "subsection": "Work cells, assembly and lab automation",
@@ -28126,7 +28600,7 @@
     "tools": "botrail"
   },
   {
-    "order_index": 759,
+    "order_index": 772,
     "id": "R86",
     "domain": "robotics",
     "subsection": "Work cells, assembly and lab automation",
@@ -28161,7 +28635,7 @@
     "tools": "botrail"
   },
   {
-    "order_index": 760,
+    "order_index": 773,
     "id": "R91",
     "domain": "robotics",
     "subsection": "Work cells, assembly and lab automation",
@@ -28196,7 +28670,7 @@
     "tools": "botrail"
   },
   {
-    "order_index": 761,
+    "order_index": 774,
     "id": "R92",
     "domain": "robotics",
     "subsection": "Work cells, assembly and lab automation",
@@ -28231,7 +28705,7 @@
     "tools": "botrail"
   },
   {
-    "order_index": 762,
+    "order_index": 775,
     "id": "R122",
     "domain": "robotics",
     "subsection": "Work cells, assembly and lab automation",
@@ -28267,7 +28741,7 @@
     "game_category": "Strategy and simulation"
   },
   {
-    "order_index": 763,
+    "order_index": 776,
     "id": "R142",
     "domain": "robotics",
     "subsection": "Work cells, assembly and lab automation",
@@ -28307,7 +28781,7 @@
     "tools": "MuJoCo; I2RT YAM arms (simulation)"
   },
   {
-    "order_index": 764,
+    "order_index": 777,
     "id": "R36",
     "domain": "robotics",
     "subsection": "Work cells, assembly and lab automation",
@@ -28342,7 +28816,7 @@
     "tools": "simulator not named; two robot arms (simulation)"
   },
   {
-    "order_index": 765,
+    "order_index": 778,
     "id": "R38",
     "domain": "robotics",
     "subsection": "Work cells, assembly and lab automation",
@@ -28377,7 +28851,7 @@
     "tools": "C5R facility harness; Opentrons Flex; LC-MS"
   },
   {
-    "order_index": 766,
+    "order_index": 779,
     "id": "R53",
     "domain": "robotics",
     "subsection": "Work cells, assembly and lab automation",
@@ -28412,7 +28886,7 @@
     "tools": "not stated in the post"
   },
   {
-    "order_index": 767,
+    "order_index": 780,
     "id": "R54",
     "domain": "robotics",
     "subsection": "Work cells, assembly and lab automation",
@@ -28447,7 +28921,7 @@
     "tools": "Google Speech Recognition; Meshy.ai; UR10 arm; 10 cm cuboctahedral modules with embedded magnets"
   },
   {
-    "order_index": 768,
+    "order_index": 781,
     "id": "R55",
     "domain": "robotics",
     "subsection": "Work cells, assembly and lab automation",
@@ -28482,7 +28956,7 @@
     "tools": "Autodesk Project Bernini; robotic assembly cell (the paper names a UR20 with Robotiq grippers)"
   },
   {
-    "order_index": 769,
+    "order_index": 782,
     "id": "R85",
     "domain": "robotics",
     "subsection": "Work cells, assembly and lab automation",
@@ -28517,7 +28991,7 @@
     "tools": "PTC Onshape; NVIDIA Isaac Sim; OpenUSD"
   },
   {
-    "order_index": 770,
+    "order_index": 783,
     "id": "R95",
     "domain": "robotics",
     "subsection": "Work cells, assembly and lab automation",
@@ -28552,7 +29026,7 @@
     "tools": "VS Code; Codex; NVIDIA Skills plugin; ovphysx; ovstage; ovrtx; OpenUSD"
   },
   {
-    "order_index": 771,
+    "order_index": 784,
     "id": "R109",
     "domain": "robotics",
     "subsection": "Work cells, assembly and lab automation",
@@ -28592,7 +29066,7 @@
     "tools": "two robot arms on an optical table; MicroFactory cell"
   },
   {
-    "order_index": 772,
+    "order_index": 785,
     "id": "R14",
     "domain": "robotics",
     "subsection": "Simulation control and training",
@@ -28627,7 +29101,7 @@
     "tools": "MolmoAct2 sim_eval (simulation)"
   },
   {
-    "order_index": 773,
+    "order_index": 786,
     "id": "R63",
     "domain": "robotics",
     "subsection": "Simulation control and training",
@@ -28682,7 +29156,7 @@
     "tools": "LIBERO and robosuite (simulation); MCP; Hello Robot Stretch 4 (v2)"
   },
   {
-    "order_index": 774,
+    "order_index": 787,
     "id": "R79",
     "domain": "robotics",
     "subsection": "Simulation control and training",
@@ -28717,7 +29191,7 @@
     "tools": "MuJoCo; ALOHA 2 (simulation)"
   },
   {
-    "order_index": 775,
+    "order_index": 788,
     "id": "R120",
     "domain": "robotics",
     "subsection": "Simulation control and training",
@@ -28752,7 +29226,7 @@
     "tools": "FlashSAC; mjlab on MuJoCo Warp (training, per the blog); MuJoCo 4.0.1 compiled to WebAssembly and three.js (the browser simulator); ONNX on the robot (per the blog)"
   },
   {
-    "order_index": 776,
+    "order_index": 789,
     "id": "R125",
     "domain": "robotics",
     "subsection": "Simulation control and training",
@@ -28787,7 +29261,7 @@
     "tools": "ScaleBFM (medium checkpoint); MuJoCo with Warp; World Labs Atlas; Unitree G1 with Dex3 hands (simulation)"
   },
   {
-    "order_index": 777,
+    "order_index": 790,
     "id": "R126",
     "domain": "robotics",
     "subsection": "Simulation control and training",
@@ -28822,7 +29296,7 @@
     "tools": "MuJoCo; the Omni humanoid model with Revo2 hands (simulation)"
   },
   {
-    "order_index": 778,
+    "order_index": 791,
     "id": "R143",
     "domain": "robotics",
     "subsection": "Simulation control and training",
@@ -28878,7 +29352,7 @@
     "game_category": "Strategy and simulation"
   },
   {
-    "order_index": 779,
+    "order_index": 792,
     "id": "R144",
     "domain": "robotics",
     "subsection": "Simulation control and training",
@@ -28918,7 +29392,7 @@
     "tools": "MuJoCo; the Rainbow Robotics RB-Y1 (simulation); Codex CLI"
   },
   {
-    "order_index": 780,
+    "order_index": 793,
     "id": "R151",
     "domain": "robotics",
     "subsection": "Simulation control and training",
@@ -28953,7 +29427,7 @@
     "tools": "SAPIEN, Franka Research 3, fixed and wrist RGB-D cameras"
   },
   {
-    "order_index": 781,
+    "order_index": 794,
     "id": "R27",
     "domain": "robotics",
     "subsection": "Simulation control and training",
@@ -28988,7 +29462,7 @@
     "tools": "Dual-ALOHA (setting per the linked demo page)"
   },
   {
-    "order_index": 782,
+    "order_index": 795,
     "id": "R145",
     "domain": "robotics",
     "subsection": "Simulation control and training",
@@ -29053,7 +29527,7 @@
     "tools": "MuJoCo"
   },
   {
-    "order_index": 783,
+    "order_index": 796,
     "id": "R26",
     "domain": "robotics",
     "subsection": "Simulation control and training",
@@ -29088,7 +29562,7 @@
     "tools": "Isaac Sim, Unitree G1"
   },
   {
-    "order_index": 784,
+    "order_index": 797,
     "id": "R28",
     "domain": "robotics",
     "subsection": "Simulation control and training",
@@ -29123,7 +29597,7 @@
     "tools": "Kitchen simulation; revised harness and hardware setup (software not named)"
   },
   {
-    "order_index": 785,
+    "order_index": 798,
     "id": "R48",
     "domain": "robotics",
     "subsection": "Simulation control and training",
@@ -29158,7 +29632,7 @@
     "tools": "MuJoCo"
   },
   {
-    "order_index": 786,
+    "order_index": 799,
     "id": "R52",
     "domain": "robotics",
     "subsection": "Simulation control and training",
@@ -29193,7 +29667,7 @@
     "tools": "Codex CLI; a robot MCP server; the simulator is not named"
   },
   {
-    "order_index": 787,
+    "order_index": 800,
     "id": "R78",
     "domain": "robotics",
     "subsection": "Simulation control and training",
@@ -29228,7 +29702,7 @@
     "tools": "RoboDojo (simulation)"
   },
   {
-    "order_index": 788,
+    "order_index": 801,
     "id": "R87",
     "domain": "robotics",
     "subsection": "Simulation control and training",
@@ -29263,7 +29737,7 @@
     "tools": "Unitree Go1 (simulation); simulator not named"
   },
   {
-    "order_index": 789,
+    "order_index": 802,
     "id": "R88",
     "domain": "robotics",
     "subsection": "Simulation control and training",
@@ -29298,7 +29772,7 @@
     "tools": "MuJoCo; Unitree G1 (simulation)"
   },
   {
-    "order_index": 790,
+    "order_index": 803,
     "id": "R89",
     "domain": "robotics",
     "subsection": "Simulation control and training",
@@ -29333,7 +29807,7 @@
     "tools": "MuJoCo; Unitree G1 (simulation)"
   },
   {
-    "order_index": 791,
+    "order_index": 804,
     "id": "R90",
     "domain": "robotics",
     "subsection": "Simulation control and training",
@@ -29368,7 +29842,7 @@
     "tools": "MuJoCo; Unitree G1 (simulation)"
   },
   {
-    "order_index": 792,
+    "order_index": 805,
     "id": "R93",
     "domain": "robotics",
     "subsection": "Simulation control and training",
@@ -29413,7 +29887,7 @@
     "tools": "MuJoCo"
   },
   {
-    "order_index": 793,
+    "order_index": 806,
     "id": "R94",
     "domain": "robotics",
     "subsection": "Simulation control and training",
@@ -29448,7 +29922,7 @@
     "tools": "Codex; Kimodo; SOMA Retargeter; SONIC; Newton; NVIDIA Warp; OpenUSD; ovrtx"
   },
   {
-    "order_index": 794,
+    "order_index": 807,
     "id": "R96",
     "domain": "robotics",
     "subsection": "Simulation control and training",
@@ -29493,7 +29967,7 @@
     "tools": "simulator not named"
   },
   {
-    "order_index": 795,
+    "order_index": 808,
     "id": "R99",
     "domain": "robotics",
     "subsection": "Simulation control and training",
@@ -29528,7 +30002,7 @@
     "tools": "Codex; MuJoCo"
   },
   {
-    "order_index": 796,
+    "order_index": 809,
     "id": "X59",
     "domain": "robotics",
     "subsection": "Simulation control and training",
@@ -29578,7 +30052,7 @@
     "tools": "Codex CLI and a python-fcl geometry fixture for the Astra run (per the RemakeBench result page); not stated for the Argon run"
   },
   {
-    "order_index": 797,
+    "order_index": 810,
     "id": "R146",
     "domain": "robotics",
     "subsection": "Simulation control and training",
@@ -29613,7 +30087,7 @@
     "tools": "RoboCasa365; Franka PandaOmron (simulation); Codex"
   },
   {
-    "order_index": 798,
+    "order_index": 811,
     "id": "R147",
     "domain": "robotics",
     "subsection": "Simulation control and training",
@@ -29653,7 +30127,7 @@
     "tools": "SurRoL"
   },
   {
-    "order_index": 799,
+    "order_index": 812,
     "id": "R148",
     "domain": "robotics",
     "subsection": "Simulation control and training",
@@ -29688,7 +30162,7 @@
     "tools": "MuJoCo; XLeRobot (model of the ordered robot)"
   },
   {
-    "order_index": 800,
+    "order_index": 813,
     "id": "R149",
     "domain": "robotics",
     "subsection": "Simulation control and training",
@@ -29724,7 +30198,7 @@
     "game_category": "Racing and sports"
   },
   {
-    "order_index": 801,
+    "order_index": 814,
     "id": "R150",
     "domain": "robotics",
     "subsection": "Simulation control and training",
@@ -29759,7 +30233,7 @@
     "tools": "Codex; a simulated bench with two arms"
   },
   {
-    "order_index": 802,
+    "order_index": 815,
     "id": "R50",
     "domain": "robotics",
     "subsection": "Navigation and mobile robots",
@@ -29814,7 +30288,7 @@
     "tools": "Habitat-Sim with HSSD homes; Pi coding-agent harness"
   },
   {
-    "order_index": 803,
+    "order_index": 816,
     "id": "R121",
     "domain": "robotics",
     "subsection": "Navigation and mobile robots",
@@ -29849,7 +30323,7 @@
     "tools": ""
   },
   {
-    "order_index": 804,
+    "order_index": 817,
     "id": "R40",
     "domain": "robotics",
     "subsection": "Navigation and mobile robots",
@@ -29884,7 +30358,7 @@
     "tools": "Unitree G1; Isaac Sim; AMO; RTX 4090 laptop"
   },
   {
-    "order_index": 805,
+    "order_index": 818,
     "id": "R113",
     "domain": "robotics",
     "subsection": "Navigation and mobile robots",
@@ -29919,7 +30393,7 @@
     "tools": "Three.js"
   },
   {
-    "order_index": 806,
+    "order_index": 819,
     "id": "R21",
     "domain": "robotics",
     "subsection": "Navigation and mobile robots",
@@ -29954,7 +30428,7 @@
     "tools": "Unitree G1 (simulation)"
   },
   {
-    "order_index": 807,
+    "order_index": 820,
     "id": "R06",
     "domain": "robotics",
     "subsection": "Navigation and mobile robots",
@@ -29989,7 +30463,7 @@
     "tools": "Drone-Bench"
   },
   {
-    "order_index": 808,
+    "order_index": 821,
     "id": "R98",
     "domain": "robotics",
     "subsection": "Navigation and mobile robots",
@@ -30024,7 +30498,7 @@
     "tools": "Blender MCP (per the clip); Omniverse RTX sensor simulation; Alpamayo; Cosmos3-Nano"
   },
   {
-    "order_index": 809,
+    "order_index": 822,
     "id": "R13",
     "domain": "robotics",
     "subsection": "Safety evaluations and claims",
@@ -30089,7 +30563,7 @@
     "tools": "I2RT YAM bimanual arms, Inspect Robots"
   },
   {
-    "order_index": 810,
+    "order_index": 823,
     "id": "R30",
     "domain": "robotics",
     "subsection": "Safety evaluations and claims",
@@ -30139,7 +30613,7 @@
     "tools": "Discrete-action simulation; native APIs and a separate Claude Code follow-up"
   },
   {
-    "order_index": 811,
+    "order_index": 824,
     "id": "X08",
     "domain": "robotics",
     "subsection": "Safety evaluations and claims",
@@ -30174,7 +30648,7 @@
     "tools": "none"
   },
   {
-    "order_index": 812,
+    "order_index": 825,
     "id": "A18",
     "domain": "animation",
     "subsection": "Rigging and character animation",
@@ -30220,7 +30694,7 @@
     "game_category": "Game assets and animation"
   },
   {
-    "order_index": 813,
+    "order_index": 826,
     "id": "A85",
     "domain": "animation",
     "subsection": "Rigging and character animation",
@@ -30260,7 +30734,7 @@
     "tools": "Claude Code; Blender 5; fal for MiniMax H3 Max, FLUX 3 and Tripo; an NVIDIA GPU to train each joint reader (per the README)"
   },
   {
-    "order_index": 814,
+    "order_index": 827,
     "id": "A96",
     "domain": "animation",
     "subsection": "Rigging and character animation",
@@ -30300,7 +30774,7 @@
     "tools": "C++20 and Metal; Python for sound and tools; FFmpeg (per the README)"
   },
   {
-    "order_index": 815,
+    "order_index": 828,
     "id": "A102",
     "domain": "animation",
     "subsection": "Rigging and character animation",
@@ -30335,7 +30809,7 @@
     "tools": "MediaPipe pose models, three.js, and Blender for custom characters (per the README)"
   },
   {
-    "order_index": 816,
+    "order_index": 829,
     "id": "A21",
     "domain": "animation",
     "subsection": "Rigging and character animation",
@@ -30370,7 +30844,7 @@
     "tools": "Three.js"
   },
   {
-    "order_index": 817,
+    "order_index": 830,
     "id": "A114",
     "domain": "animation",
     "subsection": "Rigging and character animation",
@@ -30405,7 +30879,7 @@
     "tools": "Codex"
   },
   {
-    "order_index": 818,
+    "order_index": 831,
     "id": "M21",
     "domain": "animation",
     "subsection": "Rigging and character animation",
@@ -30440,7 +30914,7 @@
     "tools": "Tripo, Blender"
   },
   {
-    "order_index": 819,
+    "order_index": 832,
     "id": "M22",
     "domain": "animation",
     "subsection": "Rigging and character animation",
@@ -30475,7 +30949,7 @@
     "tools": "not stated"
   },
   {
-    "order_index": 820,
+    "order_index": 833,
     "id": "M46",
     "domain": "animation",
     "subsection": "Rigging and character animation",
@@ -30510,7 +30984,7 @@
     "tools": "Higgsfield; Blender"
   },
   {
-    "order_index": 821,
+    "order_index": 834,
     "id": "M47",
     "domain": "animation",
     "subsection": "Rigging and character animation",
@@ -30545,7 +31019,7 @@
     "tools": "No tool named"
   },
   {
-    "order_index": 822,
+    "order_index": 835,
     "id": "M89",
     "domain": "animation",
     "subsection": "Rigging and character animation",
@@ -30580,7 +31054,7 @@
     "tools": "Blender; claude.ai"
   },
   {
-    "order_index": 823,
+    "order_index": 836,
     "id": "A09",
     "domain": "animation",
     "subsection": "Rigging and character animation",
@@ -30615,7 +31089,7 @@
     "tools": "Blender; Higgsfield"
   },
   {
-    "order_index": 824,
+    "order_index": 837,
     "id": "A11",
     "domain": "animation",
     "subsection": "Rigging and character animation",
@@ -30655,7 +31129,7 @@
     "tools": "not stated in the post"
   },
   {
-    "order_index": 825,
+    "order_index": 838,
     "id": "A12",
     "domain": "animation",
     "subsection": "Rigging and character animation",
@@ -30690,7 +31164,7 @@
     "tools": "Blender"
   },
   {
-    "order_index": 826,
+    "order_index": 839,
     "id": "A25",
     "domain": "animation",
     "subsection": "Rigging and character animation",
@@ -30725,7 +31199,7 @@
     "tools": "ImageGen (as named by the author)"
   },
   {
-    "order_index": 827,
+    "order_index": 840,
     "id": "A27",
     "domain": "animation",
     "subsection": "Rigging and character animation",
@@ -30760,7 +31234,7 @@
     "tools": "Krea2; Tripo; Blender; Rigify"
   },
   {
-    "order_index": 828,
+    "order_index": 841,
     "id": "A28",
     "domain": "animation",
     "subsection": "Rigging and character animation",
@@ -30795,7 +31269,7 @@
     "tools": "Tripo P2; Blender; JEV; Seedance (left panel)"
   },
   {
-    "order_index": 829,
+    "order_index": 842,
     "id": "A29",
     "domain": "animation",
     "subsection": "Rigging and character animation",
@@ -30830,7 +31304,7 @@
     "tools": "Blender MCP; Tripo P2.0; Blender"
   },
   {
-    "order_index": 830,
+    "order_index": 843,
     "id": "A30",
     "domain": "animation",
     "subsection": "Rigging and character animation",
@@ -30865,7 +31339,7 @@
     "tools": "Tripo; Blender MCP; Rigify"
   },
   {
-    "order_index": 831,
+    "order_index": 844,
     "id": "A31",
     "domain": "animation",
     "subsection": "Rigging and character animation",
@@ -30900,7 +31374,7 @@
     "tools": "Blender"
   },
   {
-    "order_index": 832,
+    "order_index": 845,
     "id": "A32",
     "domain": "animation",
     "subsection": "Rigging and character animation",
@@ -30936,7 +31410,7 @@
     "game_category": "Game assets and animation"
   },
   {
-    "order_index": 833,
+    "order_index": 846,
     "id": "A33",
     "domain": "animation",
     "subsection": "Rigging and character animation",
@@ -30971,7 +31445,7 @@
     "tools": "Codex; Blender MCP; HY-Motion"
   },
   {
-    "order_index": 834,
+    "order_index": 847,
     "id": "A34",
     "domain": "animation",
     "subsection": "Rigging and character animation",
@@ -31006,7 +31480,7 @@
     "tools": "Blender MCP; ARDY"
   },
   {
-    "order_index": 835,
+    "order_index": 848,
     "id": "A35",
     "domain": "animation",
     "subsection": "Rigging and character animation",
@@ -31041,7 +31515,7 @@
     "tools": "Blender MCP; Tripo P2; Blender"
   },
   {
-    "order_index": 836,
+    "order_index": 849,
     "id": "X29",
     "domain": "animation",
     "subsection": "Rigging and character animation",
@@ -31086,7 +31560,7 @@
     "tools": "Meshy; Blender MCP; Blender"
   },
   {
-    "order_index": 837,
+    "order_index": 850,
     "id": "X30",
     "domain": "animation",
     "subsection": "Rigging and character animation",
@@ -31127,7 +31601,7 @@
     "game_category": "Game assets and animation"
   },
   {
-    "order_index": 838,
+    "order_index": 851,
     "id": "A46",
     "domain": "animation",
     "subsection": "Rigging and character animation",
@@ -31162,7 +31636,7 @@
     "tools": "Blender; Higgsfield; ChatGPT (its prompt box is shown in the clip); Seedance (comparison panels); SOUL 2.0 (named in the YouTube description)"
   },
   {
-    "order_index": 839,
+    "order_index": 852,
     "id": "A49",
     "domain": "animation",
     "subsection": "Rigging and character animation",
@@ -31197,7 +31671,7 @@
     "tools": "not stated in the post"
   },
   {
-    "order_index": 840,
+    "order_index": 853,
     "id": "A51",
     "domain": "animation",
     "subsection": "Rigging and character animation",
@@ -31233,7 +31707,7 @@
     "game_category": "Game assets and animation"
   },
   {
-    "order_index": 841,
+    "order_index": 854,
     "id": "X42",
     "domain": "animation",
     "subsection": "Rigging and character animation",
@@ -31273,7 +31747,7 @@
     "tools": "Blender (shown in the clip)"
   },
   {
-    "order_index": 842,
+    "order_index": 855,
     "id": "A103",
     "domain": "animation",
     "subsection": "Rigging and character animation",
@@ -31313,7 +31787,7 @@
     "tools": "Blender (per the post)"
   },
   {
-    "order_index": 843,
+    "order_index": 856,
     "id": "A15",
     "domain": "animation",
     "subsection": "Procedural animation and motion graphics",
@@ -31348,7 +31822,7 @@
     "tools": "Canvas 2D; Web Audio; Claude Code"
   },
   {
-    "order_index": 844,
+    "order_index": 857,
     "id": "A26",
     "domain": "animation",
     "subsection": "Procedural animation and motion graphics",
@@ -31383,7 +31857,7 @@
     "tools": "Claude Code; p5.js; p5.brush; headless Chrome; ffmpeg"
   },
   {
-    "order_index": 845,
+    "order_index": 858,
     "id": "A53",
     "domain": "animation",
     "subsection": "Procedural animation and motion graphics",
@@ -31418,7 +31892,7 @@
     "tools": "Claude Code; p5.js; p5.brush; headless Chrome; ffmpeg; Suno v6"
   },
   {
-    "order_index": 846,
+    "order_index": 859,
     "id": "A57",
     "domain": "animation",
     "subsection": "Procedural animation and motion graphics",
@@ -31453,7 +31927,7 @@
     "tools": "Three.js"
   },
   {
-    "order_index": 847,
+    "order_index": 860,
     "id": "A68",
     "domain": "animation",
     "subsection": "Procedural animation and motion graphics",
@@ -31488,7 +31962,7 @@
     "tools": "Antigravity (per a reply); Three.js (per the repository)"
   },
   {
-    "order_index": 848,
+    "order_index": 861,
     "id": "A81",
     "domain": "animation",
     "subsection": "Procedural animation and motion graphics",
@@ -31533,7 +32007,7 @@
     "tools": "Claude Code; canvas and WebGL pages, free sample libraries and text-to-speech (per the README)"
   },
   {
-    "order_index": 849,
+    "order_index": 862,
     "id": "A82",
     "domain": "animation",
     "subsection": "Procedural animation and motion graphics",
@@ -31568,7 +32042,7 @@
     "tools": "Claude Code; Python; GLSL and GPU compute shaders (per the README)"
   },
   {
-    "order_index": 850,
+    "order_index": 863,
     "id": "A83",
     "domain": "animation",
     "subsection": "Procedural animation and motion graphics",
@@ -31603,7 +32077,7 @@
     "tools": "WebGL2; Canvas2D; Node, headless Chrome and ffmpeg (per the README)"
   },
   {
-    "order_index": 851,
+    "order_index": 864,
     "id": "A87",
     "domain": "animation",
     "subsection": "Procedural animation and motion graphics",
@@ -31638,7 +32112,7 @@
     "tools": "Claude Code; three.js with @remotion/three; Remotion; ffmpeg; Python 3 (per the README)"
   },
   {
-    "order_index": 852,
+    "order_index": 865,
     "id": "A88",
     "domain": "animation",
     "subsection": "Procedural animation and motion graphics",
@@ -31678,7 +32152,7 @@
     "tools": "Codex; Blender 5.2 with Cycles; FFmpeg and Pillow; Claude Code for the reviews (per the README)"
   },
   {
-    "order_index": 853,
+    "order_index": 866,
     "id": "A89",
     "domain": "animation",
     "subsection": "Procedural animation and motion graphics",
@@ -31718,7 +32192,7 @@
     "tools": "C++ and Metal on Apple Silicon; Open Image Denoise; FFmpeg; Python with NumPy for the audio (per the README)"
   },
   {
-    "order_index": 854,
+    "order_index": 867,
     "id": "A90",
     "domain": "animation",
     "subsection": "Procedural animation and motion graphics",
@@ -31753,7 +32227,7 @@
     "tools": "Claude Code; an Objective-C++ host and a Metal compute kernel; numpy for the sound; edge-tts for the narration; ffmpeg for encoding (per the README)"
   },
   {
-    "order_index": 855,
+    "order_index": 868,
     "id": "X65",
     "domain": "animation",
     "subsection": "Procedural animation and motion graphics",
@@ -31808,7 +32282,7 @@
     "tools": "claude.ai (the shared transcript); three.js r128 from cdnjs; OpenStreetMap coastlines and boundaries embedded in the page (per the page source)"
   },
   {
-    "order_index": 856,
+    "order_index": 869,
     "id": "A91",
     "domain": "animation",
     "subsection": "Procedural animation and motion graphics",
@@ -31843,7 +32317,7 @@
     "tools": "C++20 and FFmpeg; Python for the style lookup; Metal ray tracing on Apple Silicon for the short film (per the repository)"
   },
   {
-    "order_index": 857,
+    "order_index": 870,
     "id": "A92",
     "domain": "animation",
     "subsection": "Procedural animation and motion graphics",
@@ -31883,7 +32357,7 @@
     "tools": "Codex CLI 0.177.1 through T3 Code; JavaScript, Three.js and WebGL2; one RTX 3090 (per the post and generation.json)"
   },
   {
-    "order_index": 858,
+    "order_index": 871,
     "id": "X71",
     "domain": "animation",
     "subsection": "Procedural animation and motion graphics",
@@ -31923,7 +32397,7 @@
     "tools": "Codex; Claude Code for the Sonnet version; three.js; FFmpeg; Modal cloud GPUs (per the READMEs)"
   },
   {
-    "order_index": 859,
+    "order_index": 872,
     "id": "A97",
     "domain": "animation",
     "subsection": "Procedural animation and motion graphics",
@@ -31963,7 +32437,7 @@
     "tools": ""
   },
   {
-    "order_index": 860,
+    "order_index": 873,
     "id": "A98",
     "domain": "animation",
     "subsection": "Procedural animation and motion graphics",
@@ -32003,7 +32477,7 @@
     "tools": ""
   },
   {
-    "order_index": 861,
+    "order_index": 874,
     "id": "X72",
     "domain": "animation",
     "subsection": "Procedural animation and motion graphics",
@@ -32043,7 +32517,7 @@
     "tools": "Devin (per the README)"
   },
   {
-    "order_index": 862,
+    "order_index": 875,
     "id": "A101",
     "domain": "animation",
     "subsection": "Procedural animation and motion graphics",
@@ -32078,7 +32552,7 @@
     "tools": "Blender 5.2.3 LTS with Cycles on Metal, Python with NumPy, FFmpeg (per the README)"
   },
   {
-    "order_index": 863,
+    "order_index": 876,
     "id": "A115",
     "domain": "animation",
     "subsection": "Procedural animation and motion graphics",
@@ -32113,7 +32587,7 @@
     "tools": "DemoBench DB32 assembly"
   },
   {
-    "order_index": 864,
+    "order_index": 877,
     "id": "A116",
     "domain": "animation",
     "subsection": "Procedural animation and motion graphics",
@@ -32148,7 +32622,7 @@
     "tools": "WebGL 2"
   },
   {
-    "order_index": 865,
+    "order_index": 878,
     "id": "X57",
     "domain": "animation",
     "subsection": "Procedural animation and motion graphics",
@@ -32208,7 +32682,7 @@
     "tools": "WebGL and Three.js (in the post's hashtags); the Argon build bundles Three.js r170 and makes its sound with Web Audio (per its script)"
   },
   {
-    "order_index": 866,
+    "order_index": 879,
     "id": "A70",
     "domain": "animation",
     "subsection": "Procedural animation and motion graphics",
@@ -32244,7 +32718,7 @@
     "game_category": "Game assets and animation"
   },
   {
-    "order_index": 867,
+    "order_index": 880,
     "id": "A73",
     "domain": "animation",
     "subsection": "Procedural animation and motion graphics",
@@ -32279,7 +32753,7 @@
     "tools": "the Gemini app's canvas (shown in the clip)"
   },
   {
-    "order_index": 868,
+    "order_index": 881,
     "id": "A76",
     "domain": "animation",
     "subsection": "Procedural animation and motion graphics",
@@ -32314,7 +32788,7 @@
     "tools": "the Gemini app's canvas (named in the post, \u300c\u30c1\u30e3\u30c3\u30c8\u30d9\u30fc\u30b9\u306ecanvas\u300d)"
   },
   {
-    "order_index": 869,
+    "order_index": 882,
     "id": "A117",
     "domain": "animation",
     "subsection": "Procedural animation and motion graphics",
@@ -32349,7 +32823,7 @@
     "tools": ""
   },
   {
-    "order_index": 870,
+    "order_index": 883,
     "id": "X11",
     "domain": "animation",
     "subsection": "Procedural animation and motion graphics",
@@ -32389,7 +32863,7 @@
     "tools": "Blender"
   },
   {
-    "order_index": 871,
+    "order_index": 884,
     "id": "M90",
     "domain": "animation",
     "subsection": "Procedural animation and motion graphics",
@@ -32424,7 +32898,7 @@
     "tools": "Blender; Higgsfield"
   },
   {
-    "order_index": 872,
+    "order_index": 885,
     "id": "M20",
     "domain": "animation",
     "subsection": "Procedural animation and motion graphics",
@@ -32459,7 +32933,7 @@
     "tools": "TouchDesigner"
   },
   {
-    "order_index": 873,
+    "order_index": 886,
     "id": "M52",
     "domain": "animation",
     "subsection": "Procedural animation and motion graphics",
@@ -32494,7 +32968,7 @@
     "tools": "Houdini"
   },
   {
-    "order_index": 874,
+    "order_index": 887,
     "id": "M03",
     "domain": "animation",
     "subsection": "Procedural animation and motion graphics",
@@ -32529,7 +33003,7 @@
     "tools": "Miomoto"
   },
   {
-    "order_index": 875,
+    "order_index": 888,
     "id": "A02",
     "domain": "animation",
     "subsection": "Procedural animation and motion graphics",
@@ -32564,7 +33038,7 @@
     "tools": "Blender; Scenario for Blender; M5 Max MacBook Pro"
   },
   {
-    "order_index": 876,
+    "order_index": 889,
     "id": "A08",
     "domain": "animation",
     "subsection": "Procedural animation and motion graphics",
@@ -32604,7 +33078,7 @@
     "tools": "not stated in the post"
   },
   {
-    "order_index": 877,
+    "order_index": 890,
     "id": "A14",
     "domain": "animation",
     "subsection": "Procedural animation and motion graphics",
@@ -32639,7 +33113,7 @@
     "tools": "Blender; Scenario for Blender"
   },
   {
-    "order_index": 878,
+    "order_index": 891,
     "id": "A16",
     "domain": "animation",
     "subsection": "Procedural animation and motion graphics",
@@ -32674,7 +33148,7 @@
     "tools": "Blender; Higgsfield"
   },
   {
-    "order_index": 879,
+    "order_index": 892,
     "id": "A20",
     "domain": "animation",
     "subsection": "Procedural animation and motion graphics",
@@ -32709,7 +33183,7 @@
     "tools": "Three.js"
   },
   {
-    "order_index": 880,
+    "order_index": 893,
     "id": "A22",
     "domain": "animation",
     "subsection": "Procedural animation and motion graphics",
@@ -32750,7 +33224,7 @@
     "game_category": "Game assets and animation"
   },
   {
-    "order_index": 881,
+    "order_index": 894,
     "id": "X31",
     "domain": "animation",
     "subsection": "Procedural animation and motion graphics",
@@ -32795,7 +33269,7 @@
     "tools": "not stated in the posts"
   },
   {
-    "order_index": 882,
+    "order_index": 895,
     "id": "A43",
     "domain": "animation",
     "subsection": "Procedural animation and motion graphics",
@@ -32830,7 +33304,7 @@
     "tools": "Codex; hairline (an MIT library of isometric line figures, named in the author's later reply)"
   },
   {
-    "order_index": 883,
+    "order_index": 896,
     "id": "A44",
     "domain": "animation",
     "subsection": "Procedural animation and motion graphics",
@@ -32865,7 +33339,7 @@
     "tools": "not stated"
   },
   {
-    "order_index": 884,
+    "order_index": 897,
     "id": "X40",
     "domain": "animation",
     "subsection": "Procedural animation and motion graphics",
@@ -32905,7 +33379,7 @@
     "tools": "Blender (visible in the clip)"
   },
   {
-    "order_index": 885,
+    "order_index": 898,
     "id": "A48",
     "domain": "animation",
     "subsection": "Procedural animation and motion graphics",
@@ -32940,7 +33414,7 @@
     "tools": "Three.js (named for the later versions; the first post names no tool)"
   },
   {
-    "order_index": 886,
+    "order_index": 899,
     "id": "A50",
     "domain": "animation",
     "subsection": "Procedural animation and motion graphics",
@@ -32975,7 +33449,7 @@
     "tools": "not stated in the post"
   },
   {
-    "order_index": 887,
+    "order_index": 900,
     "id": "A56",
     "domain": "animation",
     "subsection": "Procedural animation and motion graphics",
@@ -33010,7 +33484,7 @@
     "tools": "Three.js (named in a reply)"
   },
   {
-    "order_index": 888,
+    "order_index": 901,
     "id": "A58",
     "domain": "animation",
     "subsection": "Procedural animation and motion graphics",
@@ -33045,7 +33519,7 @@
     "tools": "Suno for the audio; free assets (not named)"
   },
   {
-    "order_index": 889,
+    "order_index": 902,
     "id": "A59",
     "domain": "animation",
     "subsection": "Procedural animation and motion graphics",
@@ -33080,7 +33554,7 @@
     "tools": "Three.js; Rapier"
   },
   {
-    "order_index": 890,
+    "order_index": 903,
     "id": "A60",
     "domain": "animation",
     "subsection": "Procedural animation and motion graphics",
@@ -33115,7 +33589,7 @@
     "tools": "Three.js"
   },
   {
-    "order_index": 891,
+    "order_index": 904,
     "id": "A61",
     "domain": "animation",
     "subsection": "Procedural animation and motion graphics",
@@ -33150,7 +33624,7 @@
     "tools": "Suno for the audio; a few free assets from the internet (not named)"
   },
   {
-    "order_index": 892,
+    "order_index": 905,
     "id": "A63",
     "domain": "animation",
     "subsection": "Procedural animation and motion graphics",
@@ -33185,7 +33659,7 @@
     "tools": "JavaScript (per a reply)"
   },
   {
-    "order_index": 893,
+    "order_index": 906,
     "id": "A64",
     "domain": "animation",
     "subsection": "Procedural animation and motion graphics",
@@ -33220,7 +33694,7 @@
     "tools": "Suno for the audio; free media assets (not named)"
   },
   {
-    "order_index": 894,
+    "order_index": 907,
     "id": "A104",
     "domain": "animation",
     "subsection": "Procedural animation and motion graphics",
@@ -33255,7 +33729,7 @@
     "tools": "Codex, Blender (per the replies)"
   },
   {
-    "order_index": 895,
+    "order_index": 908,
     "id": "A105",
     "domain": "animation",
     "subsection": "Procedural animation and motion graphics",
@@ -33290,7 +33764,7 @@
     "tools": "Blender (per the post)"
   },
   {
-    "order_index": 896,
+    "order_index": 909,
     "id": "A106",
     "domain": "animation",
     "subsection": "Procedural animation and motion graphics",
@@ -33325,7 +33799,7 @@
     "tools": "Blender without its interface (per the first prompt and a reply)"
   },
   {
-    "order_index": 897,
+    "order_index": 910,
     "id": "A107",
     "domain": "animation",
     "subsection": "Procedural animation and motion graphics",
@@ -33360,7 +33834,7 @@
     "tools": "Blender Cycles (per the clip)"
   },
   {
-    "order_index": 898,
+    "order_index": 911,
     "id": "A108",
     "domain": "animation",
     "subsection": "Procedural animation and motion graphics",
@@ -33395,7 +33869,7 @@
     "tools": "Blender and Python, persistent mode (per the post)"
   },
   {
-    "order_index": 899,
+    "order_index": 912,
     "id": "A109",
     "domain": "animation",
     "subsection": "Procedural animation and motion graphics",
@@ -33430,7 +33904,7 @@
     "tools": "Blender and Codex, 18 GoPro cameras (per the posts)"
   },
   {
-    "order_index": 900,
+    "order_index": 913,
     "id": "A110",
     "domain": "animation",
     "subsection": "Procedural animation and motion graphics",
@@ -33465,7 +33939,7 @@
     "tools": "Blender with Cycles, Python (per the post)"
   },
   {
-    "order_index": 901,
+    "order_index": 914,
     "id": "A111",
     "domain": "animation",
     "subsection": "Procedural animation and motion graphics",
@@ -33500,7 +33974,7 @@
     "tools": "Blender"
   },
   {
-    "order_index": 902,
+    "order_index": 915,
     "id": "A112",
     "domain": "animation",
     "subsection": "Procedural animation and motion graphics",
@@ -33535,7 +34009,7 @@
     "tools": "Blender (per the post and the clip)"
   },
   {
-    "order_index": 903,
+    "order_index": 916,
     "id": "M28",
     "domain": "animation",
     "subsection": "Interactive and shader animation",
@@ -33570,7 +34044,7 @@
     "tools": "three.js, WebGL"
   },
   {
-    "order_index": 904,
+    "order_index": 917,
     "id": "M29",
     "domain": "animation",
     "subsection": "Interactive and shader animation",
@@ -33610,7 +34084,7 @@
     "tools": "twigl.app (WebGL)"
   },
   {
-    "order_index": 905,
+    "order_index": 918,
     "id": "A01",
     "domain": "animation",
     "subsection": "Interactive and shader animation",
@@ -33645,7 +34119,7 @@
     "tools": "Three.js; WebGL"
   },
   {
-    "order_index": 906,
+    "order_index": 919,
     "id": "A17",
     "domain": "animation",
     "subsection": "Interactive and shader animation",
@@ -33681,7 +34155,7 @@
     "game_category": "Puzzles and arcade"
   },
   {
-    "order_index": 907,
+    "order_index": 920,
     "id": "A19",
     "domain": "animation",
     "subsection": "Interactive and shader animation",
@@ -33716,7 +34190,7 @@
     "tools": "Three.js"
   },
   {
-    "order_index": 908,
+    "order_index": 921,
     "id": "A24",
     "domain": "animation",
     "subsection": "Interactive and shader animation",
@@ -33751,7 +34225,7 @@
     "tools": "Three.js"
   },
   {
-    "order_index": 909,
+    "order_index": 922,
     "id": "A47",
     "domain": "animation",
     "subsection": "Interactive and shader animation",
@@ -33786,7 +34260,7 @@
     "tools": "WebGPU (per the repository); Blender (for the creature, shown in the 2026-10-11 image)"
   },
   {
-    "order_index": 910,
+    "order_index": 923,
     "id": "A52",
     "domain": "animation",
     "subsection": "Interactive and shader animation",
@@ -33822,7 +34296,7 @@
     "game_category": "Game assets and animation"
   },
   {
-    "order_index": 911,
+    "order_index": 924,
     "id": "A62",
     "domain": "animation",
     "subsection": "Interactive and shader animation",
@@ -33857,7 +34331,7 @@
     "tools": "Three.js; GLSL; Rough.js; Simplex Noise; Tone.js; Web Audio; Salamander piano samples"
   },
   {
-    "order_index": 912,
+    "order_index": 925,
     "id": "A67",
     "domain": "animation",
     "subsection": "Interactive and shader animation",
@@ -33893,7 +34367,7 @@
     "game_category": "Game assets and animation"
   },
   {
-    "order_index": 913,
+    "order_index": 926,
     "id": "A69",
     "domain": "animation",
     "subsection": "Interactive and shader animation",
@@ -33928,7 +34402,7 @@
     "tools": "Cursor with computer use (named in the posts); WebGL 2 (per the README)"
   },
   {
-    "order_index": 914,
+    "order_index": 927,
     "id": "A71",
     "domain": "animation",
     "subsection": "Interactive and shader animation",
@@ -33963,7 +34437,7 @@
     "tools": "Cursor (named in the post); Three.js (loaded by the page)"
   },
   {
-    "order_index": 915,
+    "order_index": 928,
     "id": "A72",
     "domain": "animation",
     "subsection": "Interactive and shader animation",
@@ -33998,7 +34472,7 @@
     "tools": "Cursor (shown in the clip); Three.js (named in the post)"
   },
   {
-    "order_index": 916,
+    "order_index": 929,
     "id": "A74",
     "domain": "animation",
     "subsection": "Interactive and shader animation",
@@ -34038,7 +34512,7 @@
     "tools": "Three.js r128 (loaded by the page); the Gemini app (in the earlier reply's screenshot)"
   },
   {
-    "order_index": 917,
+    "order_index": 930,
     "id": "A84",
     "domain": "animation",
     "subsection": "Interactive and shader animation",
@@ -34073,7 +34547,7 @@
     "tools": "Claude Code; JavaScript canvas effects; sprite-sheet export (per the README)"
   },
   {
-    "order_index": 918,
+    "order_index": 931,
     "id": "A86",
     "domain": "animation",
     "subsection": "Interactive and shader animation",
@@ -34113,7 +34587,7 @@
     "tools": "Claude Code; Three.js; esbuild; a WebGL 2 browser (per the README)"
   },
   {
-    "order_index": 919,
+    "order_index": 932,
     "id": "A93",
     "domain": "animation",
     "subsection": "Interactive and shader animation",
@@ -34148,7 +34622,7 @@
     "tools": "Swift, AppKit, MetalKit and Metal shaders; C++ for the score; FFmpeg for video export (per the README); an Apple M5 Max (per the post)"
   },
   {
-    "order_index": 920,
+    "order_index": 933,
     "id": "A99",
     "domain": "animation",
     "subsection": "Interactive and shader animation",
@@ -34183,7 +34657,7 @@
     "tools": ""
   },
   {
-    "order_index": 921,
+    "order_index": 934,
     "id": "A118",
     "domain": "animation",
     "subsection": "Interactive and shader animation",
@@ -34218,7 +34692,7 @@
     "tools": "Three.js, Codex"
   },
   {
-    "order_index": 922,
+    "order_index": 935,
     "id": "A119",
     "domain": "animation",
     "subsection": "Interactive and shader animation",
@@ -34253,7 +34727,7 @@
     "tools": "Blender, WebGL 2"
   },
   {
-    "order_index": 923,
+    "order_index": 936,
     "id": "A120",
     "domain": "animation",
     "subsection": "Interactive and shader animation",
@@ -34288,7 +34762,7 @@
     "tools": "WebGL 2"
   },
   {
-    "order_index": 924,
+    "order_index": 937,
     "id": "A03",
     "domain": "animation",
     "subsection": "Interactive and shader animation",
@@ -34323,7 +34797,7 @@
     "tools": "Three.js"
   },
   {
-    "order_index": 925,
+    "order_index": 938,
     "id": "A07",
     "domain": "animation",
     "subsection": "Interactive and shader animation",
@@ -34358,7 +34832,7 @@
     "tools": "Three.js; Airsup"
   },
   {
-    "order_index": 926,
+    "order_index": 939,
     "id": "A04",
     "domain": "animation",
     "subsection": "Interactive and shader animation",
@@ -34398,7 +34872,7 @@
     "tools": "not stated in the post"
   },
   {
-    "order_index": 927,
+    "order_index": 940,
     "id": "A13",
     "domain": "animation",
     "subsection": "Interactive and shader animation",
@@ -34443,7 +34917,7 @@
     "tools": "not stated in the post"
   },
   {
-    "order_index": 928,
+    "order_index": 941,
     "id": "A23",
     "domain": "animation",
     "subsection": "Interactive and shader animation",
@@ -34498,7 +34972,7 @@
     "tools": "Three.js and WebGL for the Opus slice and WebGPU for the Astra slice (named in the 2026-09-24 post)"
   },
   {
-    "order_index": 929,
+    "order_index": 942,
     "id": "A54",
     "domain": "animation",
     "subsection": "Interactive and shader animation",
@@ -34548,7 +35022,7 @@
     "tools": "WebGPU (named in the posts); Three.js for the tropical cove (named in its prompt)"
   },
   {
-    "order_index": 930,
+    "order_index": 943,
     "id": "A55",
     "domain": "animation",
     "subsection": "Interactive and shader animation",
@@ -34598,7 +35072,7 @@
     "tools": "WebGPU (named in the posts)"
   },
   {
-    "order_index": 931,
+    "order_index": 944,
     "id": "A65",
     "domain": "animation",
     "subsection": "Interactive and shader animation",
@@ -34633,7 +35107,7 @@
     "tools": "Three.js; TSL; Web Audio API (named in the post)"
   },
   {
-    "order_index": 932,
+    "order_index": 945,
     "id": "A66",
     "domain": "animation",
     "subsection": "Interactive and shader animation",
@@ -34668,7 +35142,7 @@
     "tools": "Three.js; WebGPU with a WebGL2 fallback; TSL (named in the post)"
   },
   {
-    "order_index": 933,
+    "order_index": 946,
     "id": "X44",
     "domain": "animation",
     "subsection": "Interactive and shader animation",
@@ -34713,7 +35187,7 @@
     "tools": "Three.js; WebGL (named in the post and the prompt); Web Audio (named in the prompt)"
   },
   {
-    "order_index": 934,
+    "order_index": 947,
     "id": "X53",
     "domain": "animation",
     "subsection": "Interactive and shader animation",
@@ -34859,7 +35333,7 @@
     "game_category": "Puzzles and arcade"
   },
   {
-    "order_index": 935,
+    "order_index": 948,
     "id": "X54",
     "domain": "animation",
     "subsection": "Interactive and shader animation",
@@ -34909,7 +35383,7 @@
     "tools": "Canvas 2D (named in the brief); the Claude Code, Codex, Gemini and Muse agents (named on the page)"
   },
   {
-    "order_index": 936,
+    "order_index": 949,
     "id": "X55",
     "domain": "animation",
     "subsection": "Interactive and shader animation",
@@ -34949,7 +35423,7 @@
     "tools": "WebGL in a single HTML file (named in the prompt)"
   },
   {
-    "order_index": 937,
+    "order_index": 950,
     "id": "X56",
     "domain": "animation",
     "subsection": "Interactive and shader animation",
@@ -34989,7 +35463,7 @@
     "tools": "Three.js r170 with WebGPU (named in the prompt on the page)"
   },
   {
-    "order_index": 938,
+    "order_index": 951,
     "id": "X58",
     "domain": "animation",
     "subsection": "Interactive and shader animation",
@@ -35029,7 +35503,7 @@
     "tools": "Three.js in one standalone HTML file (named in the prompt)"
   },
   {
-    "order_index": 939,
+    "order_index": 952,
     "id": "A75",
     "domain": "animation",
     "subsection": "Interactive and shader animation",
@@ -35064,7 +35538,7 @@
     "tools": "Antigravity and Google AI Studio; Three.js (WebGL2), MediaPipe Tasks Vision and the Web Audio API (all named in the post)"
   },
   {
-    "order_index": 940,
+    "order_index": 953,
     "id": "A77",
     "domain": "animation",
     "subsection": "Interactive and shader animation",
@@ -35099,7 +35573,7 @@
     "tools": "the Gemini app (the work is a Gemini share link)"
   },
   {
-    "order_index": 941,
+    "order_index": 954,
     "id": "A78",
     "domain": "animation",
     "subsection": "Interactive and shader animation",
@@ -35139,7 +35613,7 @@
     "tools": "Three.js (named in the prompt; the page loads r128); ChatGPT Sites for hosting (named in the post)"
   },
   {
-    "order_index": 942,
+    "order_index": 955,
     "id": "A79",
     "domain": "animation",
     "subsection": "Interactive and shader animation",
@@ -35174,7 +35648,7 @@
     "tools": "the Gemini app's canvas (shown in the post image); Three.js r128 (per the page)"
   },
   {
-    "order_index": 943,
+    "order_index": 956,
     "id": "A80",
     "domain": "animation",
     "subsection": "Interactive and shader animation",
@@ -35209,7 +35683,7 @@
     "tools": "the Gemini app's canvas (shown in the post image); Three.js r128 (per the page)"
   },
   {
-    "order_index": 944,
+    "order_index": 957,
     "id": "A94",
     "domain": "animation",
     "subsection": "Interactive and shader animation",
@@ -35244,7 +35718,7 @@
     "tools": "Rust, WebAssembly and WebGPU, with Rapier for the rigid bodies (per the post)"
   },
   {
-    "order_index": 945,
+    "order_index": 958,
     "id": "A95",
     "domain": "animation",
     "subsection": "Interactive and shader animation",
@@ -35279,7 +35753,7 @@
     "tools": "WebAssembly written by hand, without Rust (per the post)"
   },
   {
-    "order_index": 946,
+    "order_index": 959,
     "id": "A121",
     "domain": "animation",
     "subsection": "Interactive and shader animation",
@@ -35314,7 +35788,7 @@
     "tools": "Three.js"
   },
   {
-    "order_index": 947,
+    "order_index": 960,
     "id": "A122",
     "domain": "animation",
     "subsection": "Interactive and shader animation",
@@ -35349,7 +35823,7 @@
     "tools": "Rust"
   },
   {
-    "order_index": 948,
+    "order_index": 961,
     "id": "A05",
     "domain": "animation",
     "subsection": "Interactive and shader animation",
@@ -35384,7 +35858,7 @@
     "tools": "Cowork"
   },
   {
-    "order_index": 949,
+    "order_index": 962,
     "id": "A06",
     "domain": "animation",
     "subsection": "Interactive and shader animation",
@@ -35424,7 +35898,7 @@
     "tools": "not stated in the post"
   },
   {
-    "order_index": 950,
+    "order_index": 963,
     "id": "A10",
     "domain": "animation",
     "subsection": "Interactive and shader animation",
@@ -35459,7 +35933,7 @@
     "tools": "Three.js; TSL"
   },
   {
-    "order_index": 951,
+    "order_index": 964,
     "id": "M244",
     "domain": "animation",
     "subsection": "Interactive and shader animation",
@@ -35494,7 +35968,7 @@
     "tools": "the Anatomy skill"
   },
   {
-    "order_index": 952,
+    "order_index": 965,
     "id": "A45",
     "domain": "animation",
     "subsection": "Interactive and shader animation",
@@ -35529,7 +36003,7 @@
     "tools": "not stated in the post"
   },
   {
-    "order_index": 953,
+    "order_index": 966,
     "id": "M30",
     "domain": "animation",
     "subsection": "Previsualization and animation-to-video workflows",
@@ -35564,7 +36038,7 @@
     "tools": "Higgsfield, Seedance 2.5"
   },
   {
-    "order_index": 954,
+    "order_index": 967,
     "id": "M40",
     "domain": "animation",
     "subsection": "Previsualization and animation-to-video workflows",
@@ -35599,7 +36073,7 @@
     "tools": "Higgsfield; Blender; After Effects"
   },
   {
-    "order_index": 955,
+    "order_index": 968,
     "id": "M45",
     "domain": "animation",
     "subsection": "Previsualization and animation-to-video workflows",
@@ -35634,7 +36108,7 @@
     "tools": "Blender; FLORA"
   },
   {
-    "order_index": 956,
+    "order_index": 969,
     "id": "M70",
     "domain": "animation",
     "subsection": "Previsualization and animation-to-video workflows",
@@ -35669,7 +36143,7 @@
     "tools": "Blender; MCP; Magnific; MiniMax H3 named as an example"
   },
   {
-    "order_index": 957,
+    "order_index": 970,
     "id": "M76",
     "domain": "animation",
     "subsection": "Previsualization and animation-to-video workflows",
@@ -35704,7 +36178,7 @@
     "tools": "Codex; Blender"
   },
   {
-    "order_index": 958,
+    "order_index": 971,
     "id": "M83",
     "domain": "animation",
     "subsection": "Previsualization and animation-to-video workflows",
@@ -35739,7 +36213,7 @@
     "tools": "Blender, PixVerse, Seedance 2.5"
   },
   {
-    "order_index": 959,
+    "order_index": 972,
     "id": "A36",
     "domain": "animation",
     "subsection": "Previsualization and animation-to-video workflows",
@@ -35774,7 +36248,7 @@
     "tools": "Blender MCP; Seedance 2.5; DaVinci Resolve Studio (Fusion)"
   },
   {
-    "order_index": 960,
+    "order_index": 973,
     "id": "A37",
     "domain": "animation",
     "subsection": "Previsualization and animation-to-video workflows",
@@ -35809,7 +36283,7 @@
     "tools": "Codex; Blender MCP; Seedance 2.5; FLORA; Nano Banana Pro"
   },
   {
-    "order_index": 961,
+    "order_index": 974,
     "id": "A38",
     "domain": "animation",
     "subsection": "Previsualization and animation-to-video workflows",
@@ -35844,7 +36318,7 @@
     "tools": "Seedance 2.5 (through Atlas Cloud)"
   },
   {
-    "order_index": 962,
+    "order_index": 975,
     "id": "A39",
     "domain": "animation",
     "subsection": "Previsualization and animation-to-video workflows",
@@ -35879,7 +36353,7 @@
     "tools": "Blender MCP; Seedance 2.0"
   },
   {
-    "order_index": 963,
+    "order_index": 976,
     "id": "A40",
     "domain": "animation",
     "subsection": "Previsualization and animation-to-video workflows",
@@ -35914,7 +36388,7 @@
     "tools": "Blender MCP; Seedance 2; Midjourney; ChatGPT"
   },
   {
-    "order_index": 964,
+    "order_index": 977,
     "id": "A41",
     "domain": "animation",
     "subsection": "Previsualization and animation-to-video workflows",
@@ -35949,7 +36423,7 @@
     "tools": "Seedream 5 Pro; Blender; Seedance 2.0"
   },
   {
-    "order_index": 965,
+    "order_index": 978,
     "id": "A42",
     "domain": "animation",
     "subsection": "Previsualization and animation-to-video workflows",
@@ -35984,7 +36458,7 @@
     "tools": "Blender MCP; Three.js; ChatGPT; Seedance"
   },
   {
-    "order_index": 966,
+    "order_index": 979,
     "id": "A100",
     "domain": "animation",
     "subsection": "Previsualization and animation-to-video workflows",
@@ -36019,7 +36493,7 @@
     "tools": "Codex; Denkocut, the author's video editor (Denkocut/denkocut, AGPL-3.0; a general tool, not this clip's code)"
   },
   {
-    "order_index": 967,
+    "order_index": 980,
     "id": "A113",
     "domain": "animation",
     "subsection": "Previsualization and animation-to-video workflows",
@@ -36059,7 +36533,7 @@
     "tools": "Blender; the source film is labelled Kling 3.0 in the second clip"
   },
   {
-    "order_index": 968,
+    "order_index": 981,
     "id": "E01",
     "domain": "reverse",
     "subsection": "Tools and agent workflows",
@@ -36095,7 +36569,7 @@
     "game_category": "Reverse engineering"
   },
   {
-    "order_index": 969,
+    "order_index": 982,
     "id": "E11",
     "domain": "reverse",
     "subsection": "Tools and agent workflows",
@@ -36131,7 +36605,7 @@
     "game_category": "Reverse engineering"
   },
   {
-    "order_index": 970,
+    "order_index": 983,
     "id": "E02",
     "domain": "reverse",
     "subsection": "CAD software, formats and scanned parts",
@@ -36171,7 +36645,7 @@
     "tools": "REA; Frida and gdb; FreeCAD 0.20.2"
   },
   {
-    "order_index": 971,
+    "order_index": 984,
     "id": "E03",
     "domain": "reverse",
     "subsection": "CAD software, formats and scanned parts",
@@ -36211,7 +36685,7 @@
     "tools": "ScanRuler; OCCT 8.0.1 through occt-wasm"
   },
   {
-    "order_index": 972,
+    "order_index": 985,
     "id": "E04",
     "domain": "reverse",
     "subsection": "CAD software, formats and scanned parts",
@@ -36251,7 +36725,7 @@
     "tools": "Claude Code; Rust"
   },
   {
-    "order_index": 973,
+    "order_index": 986,
     "id": "E05",
     "domain": "reverse",
     "subsection": "Robots, vehicles and devices",
@@ -36291,7 +36765,7 @@
     "tools": "Arduino Nano; ChryslerScanner's parameter tables"
   },
   {
-    "order_index": 974,
+    "order_index": 987,
     "id": "E06",
     "domain": "reverse",
     "subsection": "Robots, vehicles and devices",
@@ -36326,7 +36800,7 @@
     "tools": "Claude Code; AK Base Kit with an nRF24L01+; ESP32-S3"
   },
   {
-    "order_index": 975,
+    "order_index": 988,
     "id": "E07",
     "domain": "reverse",
     "subsection": "Robots, vehicles and devices",
@@ -36361,7 +36835,7 @@
     "tools": "Claude Code; dexdump; Kotlin"
   },
   {
-    "order_index": 976,
+    "order_index": 989,
     "id": "E14",
     "domain": "reverse",
     "subsection": "Robots, vehicles and devices",
@@ -36396,7 +36870,7 @@
     "tools": "Swift, C, Objective-C and Metal on macOS (per the repository)"
   },
   {
-    "order_index": 977,
+    "order_index": 990,
     "id": "E08",
     "domain": "reverse",
     "subsection": "3D games and engines",
@@ -36447,7 +36921,7 @@
     "game_category": "Reverse engineering"
   },
   {
-    "order_index": 978,
+    "order_index": 991,
     "id": "E09",
     "domain": "reverse",
     "subsection": "3D games and engines",
@@ -36483,7 +36957,7 @@
     "game_category": "Reverse engineering"
   },
   {
-    "order_index": 979,
+    "order_index": 992,
     "id": "E10",
     "domain": "reverse",
     "subsection": "3D games and engines",
@@ -36519,7 +36993,7 @@
     "game_category": "Reverse engineering"
   },
   {
-    "order_index": 980,
+    "order_index": 993,
     "id": "E13",
     "domain": "reverse",
     "subsection": "3D games and engines",
@@ -36565,10 +37039,10 @@
     "game_category": "Reverse engineering"
   },
   {
-    "order_index": 981,
+    "order_index": 994,
     "id": "S59",
     "domain": "audio",
-    "subsection": "Audio-visual understanding",
+    "subsection": "Audio and video understanding",
     "rank_num": 1,
     "rank": "rank-1",
     "rank_label": "RANK 1 \u00b7 CODE",
@@ -36600,10 +37074,10 @@
     "tools": "OpenAI Responses and Files APIs (per the article)"
   },
   {
-    "order_index": 982,
+    "order_index": 995,
     "id": "S01",
     "domain": "audio",
-    "subsection": "Audio-visual understanding",
+    "subsection": "Audio and video understanding",
     "rank_num": 2,
     "rank": "rank-2",
     "rank_label": "RANK 2 \u00b7 INTERACTIVE",
@@ -36635,10 +37109,10 @@
     "tools": ""
   },
   {
-    "order_index": 983,
+    "order_index": 996,
     "id": "S02",
     "domain": "audio",
-    "subsection": "Audio-visual understanding",
+    "subsection": "Audio and video understanding",
     "rank_num": 2,
     "rank": "rank-2",
     "rank_label": "RANK 2 \u00b7 INTERACTIVE",
@@ -36670,10 +37144,46 @@
     "tools": ""
   },
   {
-    "order_index": 984,
+    "order_index": 997,
+    "id": "S116",
+    "domain": "audio",
+    "subsection": "Audio and video understanding",
+    "rank_num": 2,
+    "rank": "rank-2",
+    "rank_label": "RANK 2 \u00b7 INTERACTIVE",
+    "rank_title": "Rank 2 \u00b7 Interactive demo",
+    "title": "From eleven seconds of car noise to an interactive model of a CV joint",
+    "author": "@atareh",
+    "coauthors": [],
+    "source_url": "https://x.com/atareh/status/2132229301802295714",
+    "platform": "X",
+    "desc": "The creator gave Astra an audio excerpt from [Justin Miller\u2019s minivan recording](https://www.youtube.com/watch?v=2c1nxR7aq1o). It suggested a worn outer constant-velocity joint and illustrated the clicks with a rotating model. In [six separate chats](https://www.makenomistakes.com/guides/astra-car-mechanic-test#results), the first suggestion matched the source diagnosis five times. The guide includes the miss and links to the recordings. This is a small retrospective test.",
+    "img_url": "assets/gallery/s116.jpg",
+    "remote_img": "https://frank-zy-dou.github.io/awesome-ai-3d-modeling-robotics/assets/images/s116-astra63-car-joint.jpg",
+    "rel_img": "assets/images/s116-astra63-car-joint.jpg",
+    "video_url": "https://video.twimg.com/amplify_video/2132228375754543104/vid/avc1/1080x1080/A8NKbpRbSBIPnMrk.mp4?tag=29",
+    "code_url": "",
+    "code_label": "Code",
+    "code_url2": "",
+    "code_label2": "",
+    "demo_url": "https://www.makenomistakes.com/demos/astra-car-test/cv-joint.html",
+    "demo_label": "Rotate the joint model",
+    "model": "GPT-6.3 Astra",
+    "model_labels": [
+      [
+        "GPT-6.3 Astra",
+        "openai",
+        false
+      ]
+    ],
+    "input": "Audio only",
+    "tools": "Audio analysis, interactive 3D visualization"
+  },
+  {
+    "order_index": 998,
     "id": "S03",
     "domain": "audio",
-    "subsection": "Audio-visual understanding",
+    "subsection": "Audio and video understanding",
     "rank_num": 3,
     "rank": "rank-3",
     "rank_label": "RANK 3 \u00b7 DEMO ONLY",
@@ -36705,10 +37215,10 @@
     "tools": ""
   },
   {
-    "order_index": 985,
+    "order_index": 999,
     "id": "S04",
     "domain": "audio",
-    "subsection": "Audio-visual understanding",
+    "subsection": "Audio and video understanding",
     "rank_num": 3,
     "rank": "rank-3",
     "rank_label": "RANK 3 \u00b7 DEMO ONLY",
@@ -36740,10 +37250,10 @@
     "tools": ""
   },
   {
-    "order_index": 986,
+    "order_index": 1000,
     "id": "S05",
     "domain": "audio",
-    "subsection": "Audio-visual understanding",
+    "subsection": "Audio and video understanding",
     "rank_num": 3,
     "rank": "rank-3",
     "rank_label": "RANK 3 \u00b7 DEMO ONLY",
@@ -36775,10 +37285,10 @@
     "tools": "Gemini 3.8 TTS and Antigravity for the redone narration of the Santa Fe test (per a reply)"
   },
   {
-    "order_index": 987,
+    "order_index": 1001,
     "id": "S06",
     "domain": "audio",
-    "subsection": "Audio-visual understanding",
+    "subsection": "Audio and video understanding",
     "rank_num": 3,
     "rank": "rank-3",
     "rank_label": "RANK 3 \u00b7 DEMO ONLY",
@@ -36810,10 +37320,10 @@
     "tools": ""
   },
   {
-    "order_index": 988,
+    "order_index": 1002,
     "id": "S07",
     "domain": "audio",
-    "subsection": "Audio-visual understanding",
+    "subsection": "Audio and video understanding",
     "rank_num": 3,
     "rank": "rank-3",
     "rank_label": "RANK 3 \u00b7 DEMO ONLY",
@@ -36823,7 +37333,7 @@
     "coauthors": [],
     "source_url": "https://x.com/techguyver/status/2131599554143510807",
     "platform": "X",
-    "desc": "The author writes \"gpt 6.3 astra can figure out HIDDEN HANDWRITTEN MESSAGES simply using video + audio footage\". The post's image is a Codex window. After \"Worked for 5m 52s\" the model writes \"My new best guess is \u201cI\u2019M BETTER THAN CLAUDE.\u201d Still low confidence, but the last word looks surprisingly close to CLAUDE.\", \"I tested 720 combinations against English word patterns using the original footage.\" and \"The automated rankings disagree, so this is my contextual deduction.\" It links an \"Interactive replay\" and \"Full candidate rankings\", above a grid of estimated pen paths. The replay, open at a localhost address, is titled \"Pen motion replay\" and says \"The tip is hidden. Each row estimates one burst of movement from the visible barrel.\"; its legend separates \"Louder audio\" from \"Quiet motion\". A frame of the 25 s clip shows this page beside the source video of the author writing. [Seven minutes later](https://x.com/techguyver/status/2131601418729771224) the author posted a photo of the notebook page, which reads \"I'M BETTER THAN CLAUDE\" in capitals, and the 54 s source video: \"this was the writing and full video as the ONLY INPUT\". A frame of that clip shows the finished replay (\"TRACE COMPLETE\"): the four words drawn under \"Scenario\", with the letters \"TER\" dashed (\"Dashed = audio only\"), a scribbled \"Motion estimate\" for each row, and the line \"Assumed lettering follows scratch timing. The hidden tip was never measured.\" Asked whether the model guessed from the sound of the pen or from the hand, the author [replied](https://x.com/techguyver/status/2131718691998048349) \"mainly from video/hand movement\". To a reader who doubted that it found the phrase unaided, the author [wrote](https://x.com/techguyver/status/2131723632166461583) \"i didn't tell it that\", \"i simply told it (in the video as well i asked it to just look at the video and what im saying)\" and \"it can reproduce what i hand wrote at really high accuracy (the L was the only thing that was off)\". Asked to try Opus and Neon, the author [answered](https://x.com/techguyver/status/2131718294105477317) \"tried neon did not work\". [On 2026-12-12](https://x.com/_wangbooth/status/2131750398017012027) WangBooth (@_wangbooth) reproduced the test in the ChatGPT app: \u300c\u5f55\u4e00\u6bb5\u89c6\u9891\uff0c\u5199\u51e0\u4e2a\u5b57\uff0c\u4e0d\u8981\u628a\u5199\u7684\u5185\u5bb9\u5f55\u5236\u8fdb\u53bb\uff0c\u628a\u89c6\u9891\u53d1\u7ed9 GPT-6.3-Astra \u8ba9\u5b83\u6839\u636e\u58f0\u97f3\u548c\u7b14\u6746\u8fd0\u52a8\u8f68\u8ff9\u53bb\u63a8\u7406\uff0c\u5b83\u771f\u7684\u884c\uff01\uff01\uff01\u300d (\"record a video, write a few words without filming them, send the video to GPT-6.3-Astra and have it reason from the sound and the pen's movement; it really works!\"). Its clips show the model first answering that it cannot tell what was written because the pen tip is outside the frame, the author asking it to use the sound and pen motion and saying the text is English, and a chart, \u300c\u4ece\u7b14\u6746\u8fd0\u52a8\u4f30\u7b97\u82f1\u6587\u7b14\u8ff9\u300d (\"estimating English handwriting from the pen barrel's motion\"), that lines up the pen end's speed with high-frequency sound. The photo shows the sheet, which reads \"I LOVE CHINA\". Others then ran the same test. [Saad (@saad_im5)](https://x.com/saad_im5/status/2131861614479769869) gave the model a video of their writing \"without ever showing it the paper, the tip of the pen, or a single letter I wrote\" and writes that it \"managed to reconstruct exactly what I wrote just by analyzing my hand movements and the sound of the pen scratching against the paper\", capitalization included. [Kai (@hqmank)](https://x.com/hqmank/status/2131982229488492833), quoting Saad's post, repeated the test with a camera that \"only shows my hand and the top half of the pen\" and got \"Hello World\" back with a capital H and W. [momoai (@momoai_daily)](https://x.com/momoai_daily/status/2132025236170408013) recorded twice: without the sound of the writing the model made out only \"X\" and \u300c\u725b\u903c\u300d (\"awesome\"), and in a quiet place it \u300c\u76f4\u63a5\u628a\u6211\u7684\u7b14\u8ff9\u8fd8\u539f\u4e86 80%\u300d (\"restored 80% of my handwriting outright\"). [huangserva (@servasyy_ai)](https://x.com/servasyy_ai/status/2132018693962125428) used a clip from Bert Creates ASMR (CC BY) and a new Codex session told only \u300c\u5199\u7684\u662f\u82f1\u6587\uff0c\u53ef\u4ee5\u9760\u58f0\u97f3\u548c\u7b14\u6746\u7684\u8fd0\u52a8\u6765\u63a8\u300d (\"it is English; you can infer it from the sound and the movement of the pen barrel\"), and reports \u300c5 \u4e2a\u8bcd\u300119 \u4e2a\u5b57\u6bcd\uff0c\u4e00\u4e2a\u6ca1\u9519\u300d (\"5 words, 19 letters, not one wrong\"), adding \u300c\u6700\u540e\u4e00\u4e2a\u8bcd\u5b83\u501f\u4e86\u4e0a\u6587\u300d (\"for the last word it borrowed from the context\"). [\u4e09\u53ea\u5bc2\u5bde (@sanzhijimo)](https://x.com/sanzhijimo/status/2132023876599394671) filmed their own writing, the pen tip never in view and a television audible in the background, and got \u300c4 \u4e2a\u5b57\uff0c\u5168\u5bf9\u300d (\"4 characters, all right\"), the closing punctuation included. [0xMeg (@DuoMeg)](https://x.com/DuoMeg/status/2132095759625724079), filming only a hand and half the pen, got \u300c\u9707\u60ca\u762b\u5750\uff01\u300d (\"slumped down in shock!\") and a stroke-by-stroke replay. [\u6728\u767d1209 (@trader_mubai)](https://x.com/trader_mubai/status/2132138688410972277) held the phone while writing, let the pen leave the frame for two seconds and recorded with their daughter crying through much of the clip, and writes \u300c\u8fd8\u662f\u88abGPT-6.3 Astra \u7ed9\u731c\u5230\u4e86\u300d (\"GPT-6.3 Astra still guessed it\"). [Super Niu (@Super_Nius)](https://x.com/Super_Nius/status/2132048240250163266) showed an \"Apple Pay\" example and saw that the model \u300c\u7b2c\u4e00\u65f6\u95f4\u8fd8\u662f\u622a\u5c4f\u5206\u6790\u6bcf\u4e00\u5e27\uff0c\u7136\u540e\u53bb\u5206\u6790\u624b\u7684\u8fd0\u52a8\u8f68\u8ff9\uff0c\u7136\u540e\u4e00\u4e2a\u70b9\u4e00\u4e2a\u70b9\u8fde\u7ebf\u53bb\u7ed8\u5236\u300d (\"first still took screenshots to analyse each frame, then the hand's path, then drew it point by point\"), getting closer from the third to the fifth image, and asks why, if it reads video directly, its reasoning still extracts frames. [SkalskiP (@skalskip92)](https://x.com/skalskip92/status/2132156440534270400), who leads open source at Roboflow, held the pen so that the hand hides its tip and writes that the model \"figured out what I was writing and drawing from the way I moved my hand and pen\"; [the clip](https://huggingface.co/datasets/frankzydou/awesome-ai-3d-modeling-robotics-media/resolve/main/videos/s07-astra63-hidden-handwriting-techguyver-2.mp4) draws the recovered strokes, TOP SECRET, next to the video and then shows the page. [Ice Universe (@UniverseIce)](https://x.com/UniverseIce/status/2132086979034767730) drew a figure instead of writing, with only \"my hand and the upper half of the pencil\" in view. The model recovered the round head, the L-shaped nose, the smile, the triangular body and the two ears, and even a small gap that the author had left by accident between one arm and the body. \"It missed the eyebrows and turned the spiky hair into bangs\", and the author scores the test 90 out of 100. [Eian (@EianLu)](https://x.com/EianLu/status/2132068262695571967) ran the same experiment with Claude Fable 5.2: \u300c\u4f17\u6240\u5468\u77e5Fable \u662f\u6ca1\u6709\u539f\u751f\u97f3\u89c6\u9891\u7406\u89e3\u80fd\u529b\u7684\u300d (\"as everyone knows, Fable has no native audio or video understanding\"). It still read the hidden phrase: \u300c\u5b83\u901a\u8fc7\u9010\u5e27\u8ffd\u8e2a\u7b14\u6746\u5c3e\u7aef\u548c\u7b14\u8eab\u7684\u8fd0\u52a8\uff0c\u53cd\u63a8\u88ab\u6321\u4f4f\u7684\u7b14\u5c16\u5728\u54ea\u3002\u300d (\"it tracked the end and the barrel of the pen frame by frame and worked back to where the hidden tip was\") and \u300cFable\u6ca1\u6709\u539f\u751f\u542c\u89c9\uff0c\u4f46\u662f\u5b83\u9760\u5199\u4ee3\u7801\u5206\u6790\u58f0\u97f3\u7684\u9891\u8c31\uff0c\u9760\u7b14\u5212\u7eb8\u7684\u6c99\u6c99\u58f0\u533a\u5206\u51fa\u4e86\u843d\u7b14\u548c\u62ac\u7b14\u3002\u300d (\"Fable has no native hearing, but it wrote code to analyse the spectrum of the sound and told pen-down from pen-up by the scratching on the paper\"). The answer, \"I am Eian\", was right and came back in 30 minutes. The 30 s clip, which Fable made, lays its reconstruction over the real writing and gives a median error of about 0.4 mm.",
+    "desc": "The author writes \"gpt 6.3 astra can figure out HIDDEN HANDWRITTEN MESSAGES simply using video + audio footage\". The post's image is a Codex window. After \"Worked for 5m 52s\" the model writes \"My new best guess is \u201cI\u2019M BETTER THAN CLAUDE.\u201d Still low confidence, but the last word looks surprisingly close to CLAUDE.\", \"I tested 720 combinations against English word patterns using the original footage.\" and \"The automated rankings disagree, so this is my contextual deduction.\" It links an \"Interactive replay\" and \"Full candidate rankings\", above a grid of estimated pen paths. The replay, open at a localhost address, is titled \"Pen motion replay\" and says \"The tip is hidden. Each row estimates one burst of movement from the visible barrel.\"; its legend separates \"Louder audio\" from \"Quiet motion\". A frame of the 25 s clip shows this page beside the source video of the author writing. [Seven minutes later](https://x.com/techguyver/status/2131601418729771224) the author posted a photo of the notebook page, which reads \"I'M BETTER THAN CLAUDE\" in capitals, and the 54 s source video: \"this was the writing and full video as the ONLY INPUT\". A frame of that clip shows the finished replay (\"TRACE COMPLETE\"): the four words drawn under \"Scenario\", with the letters \"TER\" dashed (\"Dashed = audio only\"), a scribbled \"Motion estimate\" for each row, and the line \"Assumed lettering follows scratch timing. The hidden tip was never measured.\" Asked whether the model guessed from the sound of the pen or from the hand, the author [replied](https://x.com/techguyver/status/2131718691998048349) \"mainly from video/hand movement\". To a reader who doubted that it found the phrase unaided, the author [wrote](https://x.com/techguyver/status/2131723632166461583) \"i didn't tell it that\", \"i simply told it (in the video as well i asked it to just look at the video and what im saying)\" and \"it can reproduce what i hand wrote at really high accuracy (the L was the only thing that was off)\". Asked to try Opus and Neon, the author [answered](https://x.com/techguyver/status/2131718294105477317) \"tried neon did not work\". [On 2026-12-12](https://x.com/_wangbooth/status/2131750398017012027) WangBooth (@_wangbooth) reproduced the test in the ChatGPT app: \u300c\u5f55\u4e00\u6bb5\u89c6\u9891\uff0c\u5199\u51e0\u4e2a\u5b57\uff0c\u4e0d\u8981\u628a\u5199\u7684\u5185\u5bb9\u5f55\u5236\u8fdb\u53bb\uff0c\u628a\u89c6\u9891\u53d1\u7ed9 GPT-6.3-Astra \u8ba9\u5b83\u6839\u636e\u58f0\u97f3\u548c\u7b14\u6746\u8fd0\u52a8\u8f68\u8ff9\u53bb\u63a8\u7406\uff0c\u5b83\u771f\u7684\u884c\uff01\uff01\uff01\u300d (\"record a video, write a few words without filming them, send the video to GPT-6.3-Astra and have it reason from the sound and the pen's movement; it really works!\"). Its clips show the model first answering that it cannot tell what was written because the pen tip is outside the frame, the author asking it to use the sound and pen motion and saying the text is English, and a chart, \u300c\u4ece\u7b14\u6746\u8fd0\u52a8\u4f30\u7b97\u82f1\u6587\u7b14\u8ff9\u300d (\"estimating English handwriting from the pen barrel's motion\"), that lines up the pen end's speed with high-frequency sound. The photo shows the sheet, which reads \"I LOVE CHINA\". Others then ran the same test. [Saad (@saad_im5)](https://x.com/saad_im5/status/2131861614479769869) gave the model a video of their writing \"without ever showing it the paper, the tip of the pen, or a single letter I wrote\" and writes that it \"managed to reconstruct exactly what I wrote just by analyzing my hand movements and the sound of the pen scratching against the paper\", capitalization included. [Kai (@hqmank)](https://x.com/hqmank/status/2131982229488492833), quoting Saad's post, repeated the test with a camera that \"only shows my hand and the top half of the pen\" and got \"Hello World\" back with a capital H and W. [momoai (@momoai_daily)](https://x.com/momoai_daily/status/2132025236170408013) recorded twice: without the sound of the writing the model made out only \"X\" and \u300c\u725b\u903c\u300d (\"awesome\"), and in a quiet place it \u300c\u76f4\u63a5\u628a\u6211\u7684\u7b14\u8ff9\u8fd8\u539f\u4e86 80%\u300d (\"restored 80% of my handwriting outright\"). [huangserva (@servasyy_ai)](https://x.com/servasyy_ai/status/2132018693962125428) used a clip from Bert Creates ASMR (CC BY) and a new Codex session told only \u300c\u5199\u7684\u662f\u82f1\u6587\uff0c\u53ef\u4ee5\u9760\u58f0\u97f3\u548c\u7b14\u6746\u7684\u8fd0\u52a8\u6765\u63a8\u300d (\"it is English; you can infer it from the sound and the movement of the pen barrel\"), and reports \u300c5 \u4e2a\u8bcd\u300119 \u4e2a\u5b57\u6bcd\uff0c\u4e00\u4e2a\u6ca1\u9519\u300d (\"5 words, 19 letters, not one wrong\"), adding \u300c\u6700\u540e\u4e00\u4e2a\u8bcd\u5b83\u501f\u4e86\u4e0a\u6587\u300d (\"for the last word it borrowed from the context\"). [\u4e09\u53ea\u5bc2\u5bde (@sanzhijimo)](https://x.com/sanzhijimo/status/2132023876599394671) filmed their own writing, the pen tip never in view and a television audible in the background, and got \u300c4 \u4e2a\u5b57\uff0c\u5168\u5bf9\u300d (\"4 characters, all right\"), the closing punctuation included. [0xMeg (@DuoMeg)](https://x.com/DuoMeg/status/2132095759625724079), filming only a hand and half the pen, got \u300c\u9707\u60ca\u762b\u5750\uff01\u300d (\"slumped down in shock!\") and a stroke-by-stroke replay. [\u6728\u767d1209 (@trader_mubai)](https://x.com/trader_mubai/status/2132138688410972277) held the phone while writing, let the pen leave the frame for two seconds and recorded with their daughter crying through much of the clip, and writes \u300c\u8fd8\u662f\u88abGPT-6.3 Astra \u7ed9\u731c\u5230\u4e86\u300d (\"GPT-6.3 Astra still guessed it\"). [Super Niu (@Super_Nius)](https://x.com/Super_Nius/status/2132048240250163266) showed an \"Apple Pay\" example and saw that the model \u300c\u7b2c\u4e00\u65f6\u95f4\u8fd8\u662f\u622a\u5c4f\u5206\u6790\u6bcf\u4e00\u5e27\uff0c\u7136\u540e\u53bb\u5206\u6790\u624b\u7684\u8fd0\u52a8\u8f68\u8ff9\uff0c\u7136\u540e\u4e00\u4e2a\u70b9\u4e00\u4e2a\u70b9\u8fde\u7ebf\u53bb\u7ed8\u5236\u300d (\"first still took screenshots to analyse each frame, then the hand's path, then drew it point by point\"), getting closer from the third to the fifth image, and asks why, if it reads video directly, its reasoning still extracts frames. [SkalskiP (@skalskip92)](https://x.com/skalskip92/status/2132156440534270400), who leads open source at Roboflow, held the pen so that the hand hides its tip and writes that the model \"figured out what I was writing and drawing from the way I moved my hand and pen\"; [the clip](https://huggingface.co/datasets/frankzydou/awesome-ai-3d-modeling-robotics-media/resolve/main/videos/s07-astra63-hidden-handwriting-techguyver-2.mp4) draws the recovered strokes, TOP SECRET, next to the video and then shows the page. [Ice Universe (@UniverseIce)](https://x.com/UniverseIce/status/2132086979034767730) drew a figure instead of writing, with only \"my hand and the upper half of the pencil\" in view. The model recovered the round head, the L-shaped nose, the smile, the triangular body and the two ears, and even a small gap that the author had left by accident between one arm and the body. \"It missed the eyebrows and turned the spiky hair into bangs\", and the author scores the test 90 out of 100. [Eian (@EianLu)](https://x.com/EianLu/status/2132068262695571967) ran the same experiment with Claude Fable 5.2: \u300c\u4f17\u6240\u5468\u77e5Fable \u662f\u6ca1\u6709\u539f\u751f\u97f3\u89c6\u9891\u7406\u89e3\u80fd\u529b\u7684\u300d (\"as everyone knows, Fable has no native audio or video understanding\"). It still read the hidden phrase: \u300c\u5b83\u901a\u8fc7\u9010\u5e27\u8ffd\u8e2a\u7b14\u6746\u5c3e\u7aef\u548c\u7b14\u8eab\u7684\u8fd0\u52a8\uff0c\u53cd\u63a8\u88ab\u6321\u4f4f\u7684\u7b14\u5c16\u5728\u54ea\u3002\u300d (\"it tracked the end and the barrel of the pen frame by frame and worked back to where the hidden tip was\") and \u300cFable\u6ca1\u6709\u539f\u751f\u542c\u89c9\uff0c\u4f46\u662f\u5b83\u9760\u5199\u4ee3\u7801\u5206\u6790\u58f0\u97f3\u7684\u9891\u8c31\uff0c\u9760\u7b14\u5212\u7eb8\u7684\u6c99\u6c99\u58f0\u533a\u5206\u51fa\u4e86\u843d\u7b14\u548c\u62ac\u7b14\u3002\u300d (\"Fable has no native hearing, but it wrote code to analyse the spectrum of the sound and told pen-down from pen-up by the scratching on the paper\"). The answer, \"I am Eian\", was right and came back in 30 minutes. The 30 s clip, which Fable made, lays its reconstruction over the real writing and gives a median error of about 0.4 mm. [SkalskiP also tried archival footage from 2019](https://x.com/skalskip92/status/2132499277264105716) of Meghan Markle signing a condolence book. The two English sentences in the [replay](https://video.twimg.com/amplify_video/2132499213917315072/vid/avc1/1080x960/_icOzB2bw9h_R27e.mp4?tag=29) match [wording published in 2019](https://www.townandcountrymag.com/society/tradition/g26869679/prince-harry-meghan-markle-visit-new-zealand-high-commission-photos/). The experiment does not isolate pen motion, sound or prior knowledge of the message.",
     "img_url": "https://frank-zy-dou.github.io/awesome-ai-3d-modeling-robotics/assets/images/s07-astra63-hidden-handwriting-techguyver.jpg",
     "remote_img": "https://frank-zy-dou.github.io/awesome-ai-3d-modeling-robotics/assets/images/s07-astra63-hidden-handwriting-techguyver.jpg",
     "rel_img": "assets/images/s07-astra63-hidden-handwriting-techguyver.jpg",
@@ -36845,10 +37355,10 @@
     "tools": "Codex (seen in the post's image)"
   },
   {
-    "order_index": 989,
+    "order_index": 1003,
     "id": "S08",
     "domain": "audio",
-    "subsection": "Audio-visual understanding",
+    "subsection": "Audio and video understanding",
     "rank_num": 3,
     "rank": "rank-3",
     "rank_label": "RANK 3 \u00b7 DEMO ONLY",
@@ -36880,10 +37390,10 @@
     "tools": ""
   },
   {
-    "order_index": 990,
+    "order_index": 1004,
     "id": "S09",
     "domain": "audio",
-    "subsection": "Audio-visual understanding",
+    "subsection": "Audio and video understanding",
     "rank_num": 3,
     "rank": "rank-3",
     "rank_label": "RANK 3 \u00b7 DEMO ONLY",
@@ -36915,10 +37425,10 @@
     "tools": ""
   },
   {
-    "order_index": 991,
+    "order_index": 1005,
     "id": "S10",
     "domain": "audio",
-    "subsection": "Audio-visual understanding",
+    "subsection": "Audio and video understanding",
     "rank_num": 3,
     "rank": "rank-3",
     "rank_label": "RANK 3 \u00b7 DEMO ONLY",
@@ -36950,10 +37460,10 @@
     "tools": ""
   },
   {
-    "order_index": 992,
+    "order_index": 1006,
     "id": "S11",
     "domain": "audio",
-    "subsection": "Audio-visual understanding",
+    "subsection": "Audio and video understanding",
     "rank_num": 3,
     "rank": "rank-3",
     "rank_label": "RANK 3 \u00b7 DEMO ONLY",
@@ -36985,10 +37495,10 @@
     "tools": ""
   },
   {
-    "order_index": 993,
+    "order_index": 1007,
     "id": "S60",
     "domain": "audio",
-    "subsection": "Audio-visual understanding",
+    "subsection": "Audio and video understanding",
     "rank_num": 3,
     "rank": "rank-3",
     "rank_label": "RANK 3 \u00b7 DEMO ONLY",
@@ -37020,10 +37530,10 @@
     "tools": ""
   },
   {
-    "order_index": 994,
+    "order_index": 1008,
     "id": "S61",
     "domain": "audio",
-    "subsection": "Audio-visual understanding",
+    "subsection": "Audio and video understanding",
     "rank_num": 3,
     "rank": "rank-3",
     "rank_label": "RANK 3 \u00b7 DEMO ONLY",
@@ -37055,10 +37565,10 @@
     "tools": ""
   },
   {
-    "order_index": 995,
+    "order_index": 1009,
     "id": "S62",
     "domain": "audio",
-    "subsection": "Audio-visual understanding",
+    "subsection": "Audio and video understanding",
     "rank_num": 3,
     "rank": "rank-3",
     "rank_label": "RANK 3 \u00b7 DEMO ONLY",
@@ -37090,10 +37600,10 @@
     "tools": ""
   },
   {
-    "order_index": 996,
+    "order_index": 1010,
     "id": "S63",
     "domain": "audio",
-    "subsection": "Audio-visual understanding",
+    "subsection": "Audio and video understanding",
     "rank_num": 3,
     "rank": "rank-3",
     "rank_label": "RANK 3 \u00b7 DEMO ONLY",
@@ -37125,10 +37635,10 @@
     "tools": ""
   },
   {
-    "order_index": 997,
+    "order_index": 1011,
     "id": "S64",
     "domain": "audio",
-    "subsection": "Audio-visual understanding",
+    "subsection": "Audio and video understanding",
     "rank_num": 3,
     "rank": "rank-3",
     "rank_label": "RANK 3 \u00b7 DEMO ONLY",
@@ -37170,10 +37680,10 @@
     "tools": ""
   },
   {
-    "order_index": 998,
+    "order_index": 1012,
     "id": "S65",
     "domain": "audio",
-    "subsection": "Audio-visual understanding",
+    "subsection": "Audio and video understanding",
     "rank_num": 3,
     "rank": "rank-3",
     "rank_label": "RANK 3 \u00b7 DEMO ONLY",
@@ -37210,10 +37720,10 @@
     "tools": ""
   },
   {
-    "order_index": 999,
+    "order_index": 1013,
     "id": "S100",
     "domain": "audio",
-    "subsection": "Audio-visual understanding",
+    "subsection": "Audio and video understanding",
     "rank_num": 3,
     "rank": "rank-3",
     "rank_label": "RANK 3 \u00b7 DEMO ONLY",
@@ -37245,10 +37755,10 @@
     "tools": "Codex (named in the author's later posts)"
   },
   {
-    "order_index": 1000,
+    "order_index": 1014,
     "id": "S101",
     "domain": "audio",
-    "subsection": "Audio-visual understanding",
+    "subsection": "Audio and video understanding",
     "rank_num": 3,
     "rank": "rank-3",
     "rank_label": "RANK 3 \u00b7 DEMO ONLY",
@@ -37280,10 +37790,10 @@
     "tools": "Codex, with a video-understanding skill (per the clip)"
   },
   {
-    "order_index": 1001,
+    "order_index": 1015,
     "id": "S102",
     "domain": "audio",
-    "subsection": "Audio-visual understanding",
+    "subsection": "Audio and video understanding",
     "rank_num": 3,
     "rank": "rank-3",
     "rank_label": "RANK 3 \u00b7 DEMO ONLY",
@@ -37315,10 +37825,10 @@
     "tools": "ElevenLabs for the voice (per the clip)"
   },
   {
-    "order_index": 1002,
+    "order_index": 1016,
     "id": "S103",
     "domain": "audio",
-    "subsection": "Audio-visual understanding",
+    "subsection": "Audio and video understanding",
     "rank_num": 3,
     "rank": "rank-3",
     "rank_label": "RANK 3 \u00b7 DEMO ONLY",
@@ -37350,10 +37860,10 @@
     "tools": ""
   },
   {
-    "order_index": 1003,
+    "order_index": 1017,
     "id": "S104",
     "domain": "audio",
-    "subsection": "Audio-visual understanding",
+    "subsection": "Audio and video understanding",
     "rank_num": 3,
     "rank": "rank-3",
     "rank_label": "RANK 3 \u00b7 DEMO ONLY",
@@ -37385,10 +37895,10 @@
     "tools": ""
   },
   {
-    "order_index": 1004,
+    "order_index": 1018,
     "id": "S105",
     "domain": "audio",
-    "subsection": "Audio-visual understanding",
+    "subsection": "Audio and video understanding",
     "rank_num": 3,
     "rank": "rank-3",
     "rank_label": "RANK 3 \u00b7 DEMO ONLY",
@@ -37420,10 +37930,10 @@
     "tools": ""
   },
   {
-    "order_index": 1005,
+    "order_index": 1019,
     "id": "S106",
     "domain": "audio",
-    "subsection": "Audio-visual understanding",
+    "subsection": "Audio and video understanding",
     "rank_num": 3,
     "rank": "rank-3",
     "rank_label": "RANK 3 \u00b7 DEMO ONLY",
@@ -37455,10 +37965,10 @@
     "tools": "VOICEVOX for the voice (per the clip)"
   },
   {
-    "order_index": 1006,
+    "order_index": 1020,
     "id": "S107",
     "domain": "audio",
-    "subsection": "Audio-visual understanding",
+    "subsection": "Audio and video understanding",
     "rank_num": 3,
     "rank": "rank-3",
     "rank_label": "RANK 3 \u00b7 DEMO ONLY",
@@ -37490,7 +38000,43 @@
     "tools": ""
   },
   {
-    "order_index": 1007,
+    "order_index": 1021,
+    "id": "S115",
+    "domain": "audio",
+    "subsection": "Audio and video understanding",
+    "rank_num": 3,
+    "rank": "rank-3",
+    "rank_label": "RANK 3 \u00b7 DEMO ONLY",
+    "rank_title": "Rank 3 \u00b7 Recorded media",
+    "title": "Tracking a covered die from the motion of a cup and the sound of impacts",
+    "author": "@sciencedegens",
+    "coauthors": [],
+    "source_url": "https://x.com/sciencedegens/status/2132510692268027949",
+    "platform": "X",
+    "desc": "A die starts with five facing up. The creator\u2019s replay tracks the rim of the blue cup, simulates 1,800 trajectories and uses five impact sounds to narrow the possibilities. It predicts three, which the reveal confirms. This is one filmed trial with both video and audio. The [creator cautions against assuming perfect accuracy](https://x.com/sciencedegens/status/2132619275286515848). In a [separate test](https://www.balloonconan.com/blog/gpt-6-3-astra-dice-sound-test), Balloon Conan provided only synthesized sounds from three simulated dice. None of six guesses matched all three faces. Both the input and the task differed.",
+    "img_url": "assets/gallery/s115.jpg",
+    "remote_img": "https://frank-zy-dou.github.io/awesome-ai-3d-modeling-robotics/assets/images/s115-astra63-cup-die.jpg",
+    "rel_img": "assets/images/s115-astra63-cup-die.jpg",
+    "video_url": "https://video.twimg.com/amplify_video/2132510665764208641/vid/avc1/1280x720/AwP-zwgBdkGuuh3v.mp4?tag=29",
+    "code_url": "",
+    "code_label": "Code",
+    "code_url2": "",
+    "code_label2": "",
+    "demo_url": "",
+    "demo_label": "Interactive Demo",
+    "model": "GPT-6.3 Astra",
+    "model_labels": [
+      [
+        "GPT-6.3 Astra",
+        "openai",
+        false
+      ]
+    ],
+    "input": "Audio + video",
+    "tools": "Cup tracking, impact timing, simulated die trajectories"
+  },
+  {
+    "order_index": 1022,
     "id": "S108",
     "domain": "audio",
     "subsection": "Music transcription and analysis",
@@ -37530,7 +38076,7 @@
     "tools": "GAPS and Basic Pitch (per the README)"
   },
   {
-    "order_index": 1008,
+    "order_index": 1023,
     "id": "S109",
     "domain": "audio",
     "subsection": "Music transcription and analysis",
@@ -37565,7 +38111,7 @@
     "tools": ""
   },
   {
-    "order_index": 1009,
+    "order_index": 1024,
     "id": "S12",
     "domain": "audio",
     "subsection": "Music transcription and analysis",
@@ -37600,7 +38146,7 @@
     "tools": "Codex; Blender; Ableton Live, Python, librosa and Ozone; Z-Anatomy and BodyParts3D anatomy (per the article)"
   },
   {
-    "order_index": 1010,
+    "order_index": 1025,
     "id": "S13",
     "domain": "audio",
     "subsection": "Music transcription and analysis",
@@ -37635,7 +38181,7 @@
     "tools": "LilyPond (named in the post)"
   },
   {
-    "order_index": 1011,
+    "order_index": 1026,
     "id": "S14",
     "domain": "audio",
     "subsection": "Music transcription and analysis",
@@ -37670,7 +38216,7 @@
     "tools": ""
   },
   {
-    "order_index": 1012,
+    "order_index": 1027,
     "id": "S15",
     "domain": "audio",
     "subsection": "Music transcription and analysis",
@@ -37705,7 +38251,7 @@
     "tools": "the author's stem separator in djbooth (per a reply)"
   },
   {
-    "order_index": 1013,
+    "order_index": 1028,
     "id": "S16",
     "domain": "audio",
     "subsection": "Music transcription and analysis",
@@ -37740,7 +38286,7 @@
     "tools": ""
   },
   {
-    "order_index": 1014,
+    "order_index": 1029,
     "id": "S17",
     "domain": "audio",
     "subsection": "Music transcription and analysis",
@@ -37775,7 +38321,7 @@
     "tools": "Demucs, PyTorch, NumPy, SciPy, SoundFile, FFmpeg, Node.js with napi-rs/canvas and the Web Audio API (per a reply)"
   },
   {
-    "order_index": 1015,
+    "order_index": 1030,
     "id": "S18",
     "domain": "audio",
     "subsection": "Music transcription and analysis",
@@ -37810,7 +38356,7 @@
     "tools": ""
   },
   {
-    "order_index": 1016,
+    "order_index": 1031,
     "id": "S19",
     "domain": "audio",
     "subsection": "Music transcription and analysis",
@@ -37845,7 +38391,7 @@
     "tools": ""
   },
   {
-    "order_index": 1017,
+    "order_index": 1032,
     "id": "S55",
     "domain": "audio",
     "subsection": "Music transcription and analysis",
@@ -37880,7 +38426,7 @@
     "tools": ""
   },
   {
-    "order_index": 1018,
+    "order_index": 1033,
     "id": "S66",
     "domain": "audio",
     "subsection": "Music transcription and analysis",
@@ -37915,7 +38461,7 @@
     "tools": ""
   },
   {
-    "order_index": 1019,
+    "order_index": 1034,
     "id": "S67",
     "domain": "audio",
     "subsection": "Music transcription and analysis",
@@ -37950,7 +38496,7 @@
     "tools": ""
   },
   {
-    "order_index": 1020,
+    "order_index": 1035,
     "id": "S68",
     "domain": "audio",
     "subsection": "Music transcription and analysis",
@@ -37985,7 +38531,7 @@
     "tools": ""
   },
   {
-    "order_index": 1021,
+    "order_index": 1036,
     "id": "S69",
     "domain": "audio",
     "subsection": "Music transcription and analysis",
@@ -37998,7 +38544,7 @@
     "coauthors": [],
     "source_url": "https://x.com/bilawalsidhu/status/2131780826962731116",
     "platform": "X",
-    "desc": "The author writes \"I asked Astra 6.3 to watch this video of me playing guitar, figure out what I\u2019m playing, and visualize the notes in augmented reality.\" and \"Oh and make me go Super Saiyan when the riff kicks in.\" The 37 s vertical clip shows the author playing a red electric guitar in front of a green screen, with note names and frequencies such as \"E5\" and \"651 Hz\" over the fretboard and a pitch trace at the top; near the end, flames and glowing eyes are laid over the picture. [A reply](https://x.com/bilawalsidhu/status/2131799320567636221) says \"Was trying to build this as a standalone pipeline a few months ago and it wasn\u2019t nearly as good - 6.3 just blitzed through it\". The post does not say how the overlay was rendered. Same author as [M73](#case-m73). [A day later](https://x.com/bilawalsidhu/status/2132140356338593848) the author went on: \"Upgraded the 3D augmented reality annotations and plugged in Suno so Astra can now jam with me - generating drums & bass around my riffs, isolating the stems and mixing it all down into my original performance.\" The 24 s clip adds a magnified view of the fretting hand with the string and the finger, the fret number and the playing technique, such as \"ALT PICKING\" or \"VIBRATO\"; the flames start when the drums come in. The author calls the tool FretSight and [says of live use](https://x.com/bilawalsidhu/status/2132152152202355027) \"The tracking isn't as high quality as offline but it's certainly good enough for practice sessions and learning new songs\".",
+    "desc": "The author writes \"I asked Astra 6.3 to watch this video of me playing guitar, figure out what I\u2019m playing, and visualize the notes in augmented reality.\" and \"Oh and make me go Super Saiyan when the riff kicks in.\" The 37 s vertical clip shows the author playing a red electric guitar in front of a green screen, with note names and frequencies such as \"E5\" and \"651 Hz\" over the fretboard and a pitch trace at the top; near the end, flames and glowing eyes are laid over the picture. [A reply](https://x.com/bilawalsidhu/status/2131799320567636221) says \"Was trying to build this as a standalone pipeline a few months ago and it wasn\u2019t nearly as good - 6.3 just blitzed through it\". The post does not say how the overlay was rendered. Same author as [M73](#case-m73). [A day later](https://x.com/bilawalsidhu/status/2132140356338593848) the author went on: \"Upgraded the 3D augmented reality annotations and plugged in Suno so Astra can now jam with me - generating drums & bass around my riffs, isolating the stems and mixing it all down into my original performance.\" The 24 s clip adds a magnified view of the fretting hand with the string and the finger, the fret number and the playing technique, such as \"ALT PICKING\" or \"VIBRATO\"; the flames start when the drums come in. The author calls the tool FretSight and [says of live use](https://x.com/bilawalsidhu/status/2132152152202355027) \"The tracking isn't as high quality as offline but it's certainly good enough for practice sessions and learning new songs\". In a [later FretSight recording](https://x.com/bilawalsidhu/status/2132873517087457663), Sidhu overlays 3D annotations on the fretboard, mixes separate stems from a Suno backing track with the original take and [changes the camera angle](https://video.twimg.com/amplify_video/2132873461211029504/vid/avc1/1820x1024/otKfrbs9wU2iXt9D.mp4?tag=29). He credits 4D Gaussian splatting and feed-forward 3D models for the new viewpoint.",
     "img_url": "https://frank-zy-dou.github.io/awesome-ai-3d-modeling-robotics/assets/images/s69-astra63-guitar-ar-notes-bilawalsidhu.jpg",
     "remote_img": "https://frank-zy-dou.github.io/awesome-ai-3d-modeling-robotics/assets/images/s69-astra63-guitar-ar-notes-bilawalsidhu.jpg",
     "rel_img": "assets/images/s69-astra63-guitar-ar-notes-bilawalsidhu.jpg",
@@ -38020,7 +38566,7 @@
     "tools": ""
   },
   {
-    "order_index": 1022,
+    "order_index": 1037,
     "id": "S110",
     "domain": "audio",
     "subsection": "Music transcription and analysis",
@@ -38055,7 +38601,7 @@
     "tools": "PICO headset and a MIDI keyboard (per the post)"
   },
   {
-    "order_index": 1023,
+    "order_index": 1038,
     "id": "S111",
     "domain": "audio",
     "subsection": "Music transcription and analysis",
@@ -38091,7 +38637,7 @@
     "game_category": "Music and sound"
   },
   {
-    "order_index": 1024,
+    "order_index": 1039,
     "id": "S70",
     "domain": "audio",
     "subsection": "Music and sound generation",
@@ -38131,7 +38677,7 @@
     "tools": "Ableton Live 12 (per the video)"
   },
   {
-    "order_index": 1025,
+    "order_index": 1040,
     "id": "S71",
     "domain": "audio",
     "subsection": "Music and sound generation",
@@ -38166,7 +38712,7 @@
     "tools": "Blender 5.2.1 with Cycles and samples from VCSL and VSCO 2 Community Edition (per the notes)"
   },
   {
-    "order_index": 1026,
+    "order_index": 1041,
     "id": "S20",
     "domain": "audio",
     "subsection": "Music and sound generation",
@@ -38201,7 +38747,7 @@
     "tools": "ChatGPT Sites (per the screenshots)"
   },
   {
-    "order_index": 1027,
+    "order_index": 1042,
     "id": "S21",
     "domain": "audio",
     "subsection": "Music and sound generation",
@@ -38236,7 +38782,7 @@
     "tools": ""
   },
   {
-    "order_index": 1028,
+    "order_index": 1043,
     "id": "S22",
     "domain": "audio",
     "subsection": "Music and sound generation",
@@ -38271,7 +38817,7 @@
     "tools": "Web Audio with recorded instrument samples (per the page credits)"
   },
   {
-    "order_index": 1029,
+    "order_index": 1044,
     "id": "S72",
     "domain": "audio",
     "subsection": "Music and sound generation",
@@ -38306,7 +38852,7 @@
     "tools": "Three.js (per the page title)"
   },
   {
-    "order_index": 1030,
+    "order_index": 1045,
     "id": "S112",
     "domain": "audio",
     "subsection": "Music and sound generation",
@@ -38341,7 +38887,7 @@
     "tools": "Rust compiled to WebAssembly (per the thread)"
   },
   {
-    "order_index": 1031,
+    "order_index": 1046,
     "id": "S23",
     "domain": "audio",
     "subsection": "Music and sound generation",
@@ -38376,7 +38922,7 @@
     "tools": "Codex (per a reply); Suno through Suno MCP (per the prompt)"
   },
   {
-    "order_index": 1032,
+    "order_index": 1047,
     "id": "S24",
     "domain": "audio",
     "subsection": "Music and sound generation",
@@ -38411,7 +38957,7 @@
     "tools": "numpy (per the post)"
   },
   {
-    "order_index": 1033,
+    "order_index": 1048,
     "id": "S25",
     "domain": "audio",
     "subsection": "Music and sound generation",
@@ -38446,7 +38992,7 @@
     "tools": "Blender (per the post)"
   },
   {
-    "order_index": 1034,
+    "order_index": 1049,
     "id": "S26",
     "domain": "audio",
     "subsection": "Music and sound generation",
@@ -38481,7 +39027,7 @@
     "tools": ""
   },
   {
-    "order_index": 1035,
+    "order_index": 1050,
     "id": "S27",
     "domain": "audio",
     "subsection": "Music and sound generation",
@@ -38516,7 +39062,7 @@
     "tools": "a Versilian solo violin and NotePerformer for the rendering (per the model's message in a screenshot)"
   },
   {
-    "order_index": 1036,
+    "order_index": 1051,
     "id": "S28",
     "domain": "audio",
     "subsection": "Music and sound generation",
@@ -38551,7 +39097,7 @@
     "tools": ""
   },
   {
-    "order_index": 1037,
+    "order_index": 1052,
     "id": "S29",
     "domain": "audio",
     "subsection": "Music and sound generation",
@@ -38586,7 +39132,7 @@
     "tools": "Codex app; ACE Music v1 Flash; yt-dlp (per the prompt)"
   },
   {
-    "order_index": 1038,
+    "order_index": 1053,
     "id": "S30",
     "domain": "audio",
     "subsection": "Music and sound generation",
@@ -38621,7 +39167,7 @@
     "tools": "Suno; Codex; an FL Studio MCP server (per the replies); FL Studio (seen in the clip)"
   },
   {
-    "order_index": 1039,
+    "order_index": 1054,
     "id": "S31",
     "domain": "audio",
     "subsection": "Music and sound generation",
@@ -38656,7 +39202,7 @@
     "tools": ""
   },
   {
-    "order_index": 1040,
+    "order_index": 1055,
     "id": "S32",
     "domain": "audio",
     "subsection": "Music and sound generation",
@@ -38691,7 +39237,7 @@
     "tools": "Codex (per a reply)"
   },
   {
-    "order_index": 1041,
+    "order_index": 1056,
     "id": "S33",
     "domain": "audio",
     "subsection": "Music and sound generation",
@@ -38731,7 +39277,7 @@
     "tools": ""
   },
   {
-    "order_index": 1042,
+    "order_index": 1057,
     "id": "S34",
     "domain": "audio",
     "subsection": "Music and sound generation",
@@ -38766,7 +39312,7 @@
     "tools": ""
   },
   {
-    "order_index": 1043,
+    "order_index": 1058,
     "id": "S35",
     "domain": "audio",
     "subsection": "Music and sound generation",
@@ -38801,7 +39347,7 @@
     "tools": "Suno v6 (per the post)"
   },
   {
-    "order_index": 1044,
+    "order_index": 1059,
     "id": "S36",
     "domain": "audio",
     "subsection": "Music and sound generation",
@@ -38836,7 +39382,7 @@
     "tools": ""
   },
   {
-    "order_index": 1045,
+    "order_index": 1060,
     "id": "S56",
     "domain": "audio",
     "subsection": "Music and sound generation",
@@ -38871,7 +39417,7 @@
     "tools": "Suno through Suno MCP (per the prompt)"
   },
   {
-    "order_index": 1046,
+    "order_index": 1061,
     "id": "S57",
     "domain": "audio",
     "subsection": "Music and sound generation",
@@ -38906,7 +39452,7 @@
     "tools": ""
   },
   {
-    "order_index": 1047,
+    "order_index": 1062,
     "id": "S58",
     "domain": "audio",
     "subsection": "Music and sound generation",
@@ -38941,7 +39487,7 @@
     "tools": ""
   },
   {
-    "order_index": 1048,
+    "order_index": 1063,
     "id": "S73",
     "domain": "audio",
     "subsection": "Music and sound generation",
@@ -38976,7 +39522,7 @@
     "tools": ""
   },
   {
-    "order_index": 1049,
+    "order_index": 1064,
     "id": "S74",
     "domain": "audio",
     "subsection": "Music and sound generation",
@@ -39011,7 +39557,7 @@
     "tools": "Three.js (per the post)"
   },
   {
-    "order_index": 1050,
+    "order_index": 1065,
     "id": "S75",
     "domain": "audio",
     "subsection": "Music and sound generation",
@@ -39046,7 +39592,7 @@
     "tools": ""
   },
   {
-    "order_index": 1051,
+    "order_index": 1066,
     "id": "S76",
     "domain": "audio",
     "subsection": "Music and sound generation",
@@ -39081,7 +39627,7 @@
     "tools": ""
   },
   {
-    "order_index": 1052,
+    "order_index": 1067,
     "id": "S77",
     "domain": "audio",
     "subsection": "Music and sound generation",
@@ -39116,7 +39662,7 @@
     "tools": ""
   },
   {
-    "order_index": 1053,
+    "order_index": 1068,
     "id": "S78",
     "domain": "audio",
     "subsection": "Music and sound generation",
@@ -39151,7 +39697,7 @@
     "tools": "LilyPond 2.24 (per the prompt)"
   },
   {
-    "order_index": 1054,
+    "order_index": 1069,
     "id": "S79",
     "domain": "audio",
     "subsection": "Music and sound generation",
@@ -39186,7 +39732,7 @@
     "tools": "irodori (per a reply)"
   },
   {
-    "order_index": 1055,
+    "order_index": 1070,
     "id": "S80",
     "domain": "audio",
     "subsection": "Music and sound generation",
@@ -39221,7 +39767,7 @@
     "tools": ""
   },
   {
-    "order_index": 1056,
+    "order_index": 1071,
     "id": "S81",
     "domain": "audio",
     "subsection": "Music and sound generation",
@@ -39257,7 +39803,7 @@
     "game_category": "Music and sound"
   },
   {
-    "order_index": 1057,
+    "order_index": 1072,
     "id": "S82",
     "domain": "audio",
     "subsection": "Music and sound generation",
@@ -39292,7 +39838,7 @@
     "tools": "Suno v6 through Suno MCP, Apple Metal for rendering, ffmpeg and ffprobe (per the post)"
   },
   {
-    "order_index": 1058,
+    "order_index": 1073,
     "id": "S83",
     "domain": "audio",
     "subsection": "Music and sound generation",
@@ -39327,7 +39873,7 @@
     "tools": ""
   },
   {
-    "order_index": 1059,
+    "order_index": 1074,
     "id": "S37",
     "domain": "audio",
     "subsection": "Sound for animation, games and video",
@@ -39362,7 +39908,7 @@
     "tools": "React, TypeScript, React Three Fiber, Three.js and Web Audio (per the README); GitHub and Vercel (per the prompt)"
   },
   {
-    "order_index": 1060,
+    "order_index": 1075,
     "id": "S84",
     "domain": "audio",
     "subsection": "Sound for animation, games and video",
@@ -39397,7 +39943,7 @@
     "tools": "Python, OpenGL and FFmpeg (per the README)"
   },
   {
-    "order_index": 1061,
+    "order_index": 1076,
     "id": "S85",
     "domain": "audio",
     "subsection": "Sound for animation, games and video",
@@ -39432,7 +39978,7 @@
     "tools": "CapyAI (per the post and the README); Python with NumPy, OpenCV, pycairo, SciPy and Pillow, and FFmpeg (per the README)"
   },
   {
-    "order_index": 1062,
+    "order_index": 1077,
     "id": "S38",
     "domain": "audio",
     "subsection": "Sound for animation, games and video",
@@ -39468,7 +40014,7 @@
     "game_category": "Music and sound"
   },
   {
-    "order_index": 1063,
+    "order_index": 1078,
     "id": "S39",
     "domain": "audio",
     "subsection": "Sound for animation, games and video",
@@ -39503,7 +40049,7 @@
     "tools": ""
   },
   {
-    "order_index": 1064,
+    "order_index": 1079,
     "id": "S40",
     "domain": "audio",
     "subsection": "Sound for animation, games and video",
@@ -39538,7 +40084,7 @@
     "tools": "Codex (per the post)"
   },
   {
-    "order_index": 1065,
+    "order_index": 1080,
     "id": "S113",
     "domain": "audio",
     "subsection": "Sound for animation, games and video",
@@ -39573,7 +40119,7 @@
     "tools": "three.js and Web Audio (per the notes page)"
   },
   {
-    "order_index": 1066,
+    "order_index": 1081,
     "id": "S114",
     "domain": "audio",
     "subsection": "Sound for animation, games and video",
@@ -39608,7 +40154,7 @@
     "tools": ""
   },
   {
-    "order_index": 1067,
+    "order_index": 1082,
     "id": "S41",
     "domain": "audio",
     "subsection": "Sound for animation, games and video",
@@ -39643,7 +40189,7 @@
     "tools": ""
   },
   {
-    "order_index": 1068,
+    "order_index": 1083,
     "id": "S42",
     "domain": "audio",
     "subsection": "Sound for animation, games and video",
@@ -39678,7 +40224,7 @@
     "tools": ""
   },
   {
-    "order_index": 1069,
+    "order_index": 1084,
     "id": "S43",
     "domain": "audio",
     "subsection": "Sound for animation, games and video",
@@ -39713,7 +40259,7 @@
     "tools": "Blender; Blender MCP (per the post)"
   },
   {
-    "order_index": 1070,
+    "order_index": 1085,
     "id": "S44",
     "domain": "audio",
     "subsection": "Sound for animation, games and video",
@@ -39748,7 +40294,7 @@
     "tools": "Suno (for the song); Fal (guessed by the author)"
   },
   {
-    "order_index": 1071,
+    "order_index": 1086,
     "id": "S45",
     "domain": "audio",
     "subsection": "Sound for animation, games and video",
@@ -39783,7 +40329,7 @@
     "tools": ""
   },
   {
-    "order_index": 1072,
+    "order_index": 1087,
     "id": "S46",
     "domain": "audio",
     "subsection": "Sound for animation, games and video",
@@ -39818,7 +40364,7 @@
     "tools": ""
   },
   {
-    "order_index": 1073,
+    "order_index": 1088,
     "id": "S47",
     "domain": "audio",
     "subsection": "Sound for animation, games and video",
@@ -39853,7 +40399,7 @@
     "tools": ""
   },
   {
-    "order_index": 1074,
+    "order_index": 1089,
     "id": "S48",
     "domain": "audio",
     "subsection": "Sound for animation, games and video",
@@ -39888,7 +40434,7 @@
     "tools": ""
   },
   {
-    "order_index": 1075,
+    "order_index": 1090,
     "id": "S49",
     "domain": "audio",
     "subsection": "Sound for animation, games and video",
@@ -39923,7 +40469,7 @@
     "tools": ""
   },
   {
-    "order_index": 1076,
+    "order_index": 1091,
     "id": "S50",
     "domain": "audio",
     "subsection": "Sound for animation, games and video",
@@ -39958,7 +40504,7 @@
     "tools": "Python; GLSL with OpenGL 4.3 and ModernGL (per the second post)"
   },
   {
-    "order_index": 1077,
+    "order_index": 1092,
     "id": "S52",
     "domain": "audio",
     "subsection": "Sound for animation, games and video",
@@ -39993,7 +40539,7 @@
     "tools": ""
   },
   {
-    "order_index": 1078,
+    "order_index": 1093,
     "id": "S53",
     "domain": "audio",
     "subsection": "Sound for animation, games and video",
@@ -40028,7 +40574,7 @@
     "tools": "Three.js and GLSL (per the post)"
   },
   {
-    "order_index": 1079,
+    "order_index": 1094,
     "id": "S54",
     "domain": "audio",
     "subsection": "Sound for animation, games and video",
@@ -40063,7 +40609,7 @@
     "tools": ""
   },
   {
-    "order_index": 1080,
+    "order_index": 1095,
     "id": "S86",
     "domain": "audio",
     "subsection": "Sound for animation, games and video",
@@ -40103,7 +40649,7 @@
     "tools": ""
   },
   {
-    "order_index": 1081,
+    "order_index": 1096,
     "id": "S87",
     "domain": "audio",
     "subsection": "Sound for animation, games and video",
@@ -40138,7 +40684,7 @@
     "tools": "Blender and a custom renderer (per a reply)"
   },
   {
-    "order_index": 1082,
+    "order_index": 1097,
     "id": "S88",
     "domain": "audio",
     "subsection": "Sound for animation, games and video",
@@ -40173,7 +40719,7 @@
     "tools": "Python with NumPy and SciPy for the music, FFmpeg (per the model's answer in the screenshot)"
   },
   {
-    "order_index": 1083,
+    "order_index": 1098,
     "id": "S89",
     "domain": "audio",
     "subsection": "Sound for animation, games and video",
@@ -40208,7 +40754,7 @@
     "tools": "Rust, Metal shaders and FFmpeg (per the model's account in a reply)"
   },
   {
-    "order_index": 1084,
+    "order_index": 1099,
     "id": "S90",
     "domain": "audio",
     "subsection": "Sound for animation, games and video",
@@ -40243,7 +40789,7 @@
     "tools": ""
   },
   {
-    "order_index": 1085,
+    "order_index": 1100,
     "id": "S91",
     "domain": "audio",
     "subsection": "Sound for animation, games and video",
@@ -40278,7 +40824,7 @@
     "tools": "ffmpeg, Python, Node, Chromium and sox in the sandbox (per the prompt)"
   },
   {
-    "order_index": 1086,
+    "order_index": 1101,
     "id": "S92",
     "domain": "audio",
     "subsection": "Sound for animation, games and video",
@@ -40313,7 +40859,7 @@
     "tools": ""
   },
   {
-    "order_index": 1087,
+    "order_index": 1102,
     "id": "S93",
     "domain": "audio",
     "subsection": "Sound for animation, games and video",
@@ -40348,7 +40894,7 @@
     "tools": ""
   },
   {
-    "order_index": 1088,
+    "order_index": 1103,
     "id": "S94",
     "domain": "audio",
     "subsection": "Sound for animation, games and video",
@@ -40383,7 +40929,7 @@
     "tools": "Blender on an RTX 5060 Ti (per the post)"
   },
   {
-    "order_index": 1089,
+    "order_index": 1104,
     "id": "S95",
     "domain": "audio",
     "subsection": "Sound for animation, games and video",
@@ -40418,7 +40964,7 @@
     "tools": "ffmpeg, Python, Node, Chromium and sox in the sandbox (per the prompt)"
   },
   {
-    "order_index": 1090,
+    "order_index": 1105,
     "id": "S96",
     "domain": "audio",
     "subsection": "Sound for animation, games and video",
@@ -40453,7 +40999,7 @@
     "tools": ""
   },
   {
-    "order_index": 1091,
+    "order_index": 1106,
     "id": "S97",
     "domain": "audio",
     "subsection": "Sound for animation, games and video",
@@ -40488,7 +41034,7 @@
     "tools": ""
   },
   {
-    "order_index": 1092,
+    "order_index": 1107,
     "id": "S98",
     "domain": "audio",
     "subsection": "Sound for animation, games and video",
@@ -40523,7 +41069,7 @@
     "tools": ""
   },
   {
-    "order_index": 1093,
+    "order_index": 1108,
     "id": "S99",
     "domain": "audio",
     "subsection": "Sound for animation, games and video",

@@ -357,3 +357,42 @@
   #domain-games .gallery-domain-header { padding-top: 0; }
   #domain-games .gallery-subsection-badge { flex-shrink: 0; }
 }
+
+/* Keep the original-post button visible before the optional source notes. */
+#lightbox-modal .modal-inner { min-width: 0; max-width: 100%; }
+#lightbox-modal .modal-close { position: fixed; z-index: 1; }
+#lightbox-modal .modal-notes {
+  width: min(70ch, 100%);
+  margin: .55rem auto 0;
+  font: .94rem/1.57 var(--font-sans);
+  color: #f1f5f9;
+  overflow-wrap: anywhere;
+  scroll-margin-block: 1.5rem;
+}
+.modal-notes summary {
+  margin-inline: auto;
+  width: fit-content;
+  cursor: pointer;
+  padding: .45rem .85rem;
+  color: #e2e8f0;
+  font-weight: 600;
+}
+.modal-notes summary:hover, .modal-notes summary:focus-visible { color: white; }
+.modal-notes p {
+  text-align: left;
+  max-height: 37vh;
+  overflow-y: auto;
+  margin: .3rem 0 0;
+  padding: .9rem 1.1rem;
+  background: #151e2b;
+  border: 1px solid #475569;
+  border-radius: 8px;
+}
+#lightbox-notes a { color: #bae6fd; text-decoration: underline; text-underline-offset: .15em; }
+#lightbox-notes a:hover, #lightbox-notes a:focus-visible { color: #fff; }
+@media (max-width: 650px) {
+  #lightbox-modal { padding: 3.75rem 1rem 1.5rem; }
+  #lightbox-modal .modal-close { right: .6rem; top: .5rem; }
+  #lightbox-modal .modal-actions { gap: .5rem; margin-top: .75rem; }
+  #lightbox-modal .modal-notes p { max-height: none; }
+}

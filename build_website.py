@@ -753,7 +753,7 @@ def get_gallery_items(cases, readme_text=None):
     sections = re.split(r"\n##\s+", readme_text)
     items = []
     # The last three only end the field before them: M113, R40 and R50 put them on the Model line.
-    field_keys = ["Model:", "Code:", "Demo:", "Tools:", "Archived copy:", "Original video:", "Follow-up:", "Also shared by:", "Links:"]
+    field_keys = ["Model:", "Code:", "Demo:", "Setting:", "Input:", "Tools:", "Archived copy:", "Original video:", "Follow-up:", "Also shared by:", "Links:"]
 
     for sec in sections:
         sec_lines = sec.strip().split("\n")
@@ -941,6 +941,9 @@ def get_gallery_items(cases, readme_text=None):
                     "remote_img": remote_fallback_img,
                     "rel_img": rel_img,
                     "video_url": video_url,
+                    **({"animation_url": preview_href} if re.fullmatch(
+                        r"https://raw\.githubusercontent\.com/[\w.-]+/[\w.-]+/[0-9a-f]{40}/[\w./-]+\.gif",
+                        preview_href) else {}),
                     "code_url": code_url,
                     "code_label": code_label,
                     "code_url2": code_url2,
@@ -949,6 +952,7 @@ def get_gallery_items(cases, readme_text=None):
                     "demo_label": demo_label,
                     "model": model_name,
                     "model_labels": model_labels(model_name, gid),
+                    **{key.lower(): fields[key] for key in ("Setting", "Input") if fields.get(key)},
                     "tools": tools_name
                 })
 
@@ -963,29 +967,31 @@ def get_gallery_items(cases, readme_text=None):
 
     return items
 
-def count_benchmark_rows(readme_text):
-    """Rows in the archive's benchmark tables: (robotics, 3D/CAD/spatial, video and audio, reverse engineering)."""
-    lines = readme_text.split("\n")
-    def rows(head):
-        if head not in lines:
-            return 0
-        a = lines.index(head)
-        n = 0
-        for l in lines[a + 1:]:
-            if l.startswith("### ") or l.startswith("## "):
-                break
-            if l.startswith("| ") and not l.startswith("| Evaluation |"):
-                n += 1
-        return n
-    return rows("### Robotics and embodied"), rows("### 3D, CAD and spatial"), rows("### Video and audio understanding"), rows("### Reverse engineering of programs")
-
-
 BENCH_AREAS = (
-    ("robotics", "Robotics & embodied AI"),
-    ("spatial", "3D, CAD & spatial reasoning"),
-    ("media", "Video & audio"),
-    ("reverse", "Reverse engineering"),
+    # URL key, label in the filter, heading in the source archive.
+    ("robotics", "Robotics & embodied AI", "Robotics and embodied"),
+    ("spatial", "3D, CAD & spatial reasoning", "3D, CAD and spatial"),
+    ("media", "Video & audio", "Video and audio understanding"),
+    ("reverse", "Reverse engineering", "Reverse engineering of programs"),
+    ("behavior", "Computer use & behavior", "Computer use and model behavior"),
 )
+
+
+def benchmark_sections(readme_text):
+    """Keep the headings, filter labels and links aligned as new tables appear."""
+    content = readme_text.split("\n## Benchmarks\n", 1)[1].split("\n## ", 1)[0]
+    sections = re.split(r"\n### +", content)[1:]
+    headings = [body.partition("\n")[0].strip() for body in sections]
+    if headings != [heading for _, _, heading in BENCH_AREAS]:
+        raise ValueError(f"Unexpected benchmark headings: {headings}")
+    return sections
+
+
+def count_benchmark_rows(readme_text):
+    return tuple(sum(line.startswith("| ") and not line.startswith("| Evaluation |")
+                     for line in section.splitlines())
+                 for section in benchmark_sections(readme_text))
+
 
 # Some result cells discuss missing rows, registration, a different task or
 # contradictory figures. A model name alone is insufficient for the quick filter.
@@ -1056,11 +1062,7 @@ def benchmark_table_html(lines, domain_of):
 
 
 def build_benchmarks_section_html(readme_text):
-    content = readme_text.split("\n## Benchmarks\n", 1)[1].split("\n## ", 1)[0]
-    parts = re.split(r'\n###\s+', content)
-    sections = parts[1:]
-    if len(sections) != len(BENCH_AREAS):
-        raise ValueError("Review the benchmark headings before rebuilding the tables.")
+    sections = benchmark_sections(readme_text)
     domain_of = {}
     current = None
     domain_names = {'3D Modeling': '3d', 'Industrial Design and CAD': 'cad', 'Robot Control': 'robotics',
@@ -1075,7 +1077,7 @@ def build_benchmarks_section_html(readme_text):
     counts = count_benchmark_rows(readme_text)
     tabs, groups, notes = [], [], []
     n63 = 0
-    for (slug, name), body, expected in zip(BENCH_AREAS, sections, counts):
+    for (slug, name, _), body, expected in zip(BENCH_AREAS, sections, counts):
         table_lines, _, coverage = body.partition('Notes on coverage:')
         rows, inline = benchmark_table_html(table_lines.splitlines(), domain_of)
         count = rows.count('<tr data-gpt63=')
@@ -1889,6 +1891,7 @@ DOMAINS_CONFIG = [
         "desc": "Compare physical trials with simulation. Tasks range from grasping objects and playing instruments to navigating unfamiliar spaces.",
         "sub_short_names": {
             "Manipulation evaluations": "Manipulation Evaluations",
+            "Skydive and screen-based control": "Skydive & Screen Control",
             "Personal arms and unseen robots": "Personal Arms",
             "Dexterous hands": "Dexterous Hands",
             "Robot design and simulation": "Robot Design & Sim",
@@ -1933,7 +1936,7 @@ DOMAINS_CONFIG = [
         "short_title": "Audio",
         "desc": "Listen to synthesized instruments and scores. Other cases test what a model can infer from recordings.",
         "sub_short_names": {
-            "Audio-visual understanding": "Audio-Visual Understanding",
+            "Audio and video understanding": "Audio & Video Understanding",
             "Music transcription and analysis": "Transcription & Analysis",
             "Music and sound generation": "Music & Sound Generation",
             "Sound for animation, games and video": "Sound for Media"
@@ -1942,6 +1945,9 @@ DOMAINS_CONFIG = [
 ]
 
 def slugify(text):
+    # The audio section now includes recordings without video. Keep its existing permalink.
+    if text == "Audio and video understanding":
+        return "audio-visual-understanding"
     s = text.lower().strip()
     s = re.sub(r'[^a-z0-9]+', '-', s)
     return s.strip('-')
@@ -2317,7 +2323,12 @@ def render_tile_html(item, stack_id=""):
     rank_num = item["rank_num"]
     rank_class = item["rank"]
     sub_text = item.get("subsection", "")
-    sub_badge = f'<span class="tile-subcat-badge" title="{sub_text}">{sub_text}</span>' if sub_text else ""
+    # Show exactly what the creator tested. The section name remains searchable.
+    context = item.get("setting") or item.get("input")
+    if context:
+        sub_text = sub_text + " · " + context
+    label = html_escape(context or sub_text)
+    sub_badge = f'<span class="tile-subcat-badge" title="{html_escape(sub_text)}">{label}</span>' if sub_text else ""
     
     # &nbsp; keeps "· Platform" on the same line as the last word of the name.
     if has_link:
@@ -2332,6 +2343,10 @@ def render_tile_html(item, stack_id=""):
     if sub_badge:
         author_html = f'{author_html} <span class="tile-subcat-wrap"><span class="tile-subcat-sep">·</span> {sub_badge}</span>'
 
+    # A repository or a live demo may itself be the creator's original source.
+    post_btn = (f'''<a href="{source_url}" target="_blank" rel="noopener noreferrer" class="tile-btn btn-post" title="Open source post on {item['platform']}">
+            <span>Post</span> ↗
+          </a>''' if source_url not in (code_url, code_url2, demo_url) else '')
     # Action Buttons per Rank
     if rank_num == 1:
         if code_url2:
@@ -2347,9 +2362,7 @@ def render_tile_html(item, stack_id=""):
             <svg width="12" height="12" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"></path></svg>
             <span>{lbl2}</span> ↗
           </a>
-          <a href="{source_url}" target="_blank" rel="noopener noreferrer" class="tile-btn btn-post" title="Open source post on {item['platform']}">
-            <span>Post</span> ↗
-          </a>
+          {post_btn}
         </div>
         '''
         else:
@@ -2367,9 +2380,7 @@ def render_tile_html(item, stack_id=""):
             <svg width="12" height="12" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"></path></svg>
             <span>Code</span> ↗
           </a>{demo_btn}
-          <a href="{source_url}" target="_blank" rel="noopener noreferrer" class="tile-btn btn-post" title="Open source post on {item['platform']}">
-            <span>Post</span> ↗
-          </a>
+          {post_btn}
         </div>
         '''
     elif rank_num == 2:
@@ -2379,9 +2390,7 @@ def render_tile_html(item, stack_id=""):
             <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/><line x1="2" y1="12" x2="22" y2="12"/></svg>
             <span>Interactive Demo</span> ↗
           </a>
-          <a href="{source_url}" target="_blank" rel="noopener noreferrer" class="tile-btn btn-post" title="Open source post on {item['platform']}">
-            <span>Post</span> ↗
-          </a>
+          {post_btn}
         </div>
         '''
     else:
@@ -2410,7 +2419,11 @@ def render_tile_html(item, stack_id=""):
     safe_code2 = code_url2.replace("'", "\\'")
     safe_label2 = code_label2.replace("'", "\\'")
     video_badge = '<span class="tile-badge-video" title="Direct video playback available">▶ Video</span>' if video_url else ''
-    onclick_js = f"openShowcaseModal('{item['img_url']}', '{item['id']}', '{safe_title}', '{safe_author}', '{safe_source}', '{safe_platform}', '{safe_rank_lbl}', '{rank_class}', '{safe_code}', '{safe_demo}', '{safe_video}', '{safe_model}', '{safe_tools}', '{safe_sub}', '{safe_code2}', '{safe_label2}')"
+    animation_url = item.get("animation_url")
+    animation_arg = f", '{animation_url}'" if animation_url else ""
+    if animation_url and not video_url:
+        video_badge = '<span class="tile-badge-video" title="Animated preview">GIF</span>'
+    onclick_js = f"openShowcaseModal('{item['img_url']}', '{item['id']}', '{safe_title}', '{safe_author}', '{safe_source}', '{safe_platform}', '{safe_rank_lbl}', '{rank_class}', '{safe_code}', '{safe_demo}', '{safe_video}', '{safe_model}', '{safe_tools}', '{safe_sub}', '{safe_code2}', '{safe_label2}'{animation_arg})"
 
     remote_fallback = item.get('remote_img', '')
     rel_img_val = item.get('rel_img', '')
@@ -3230,6 +3243,7 @@ def build_full_html():
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#750014">
+  <meta name="referrer" content="same-origin">
   <link rel="icon" href="assets/logos/mit_favicon.svg" type="image/svg+xml">
   <link rel="canonical" href="https://mit-cdfg.github.io/Survey-AI-for-3D-modeling-Robotics/">
   <meta property="og:type" content="article">
@@ -3293,8 +3307,9 @@ def build_full_html():
   <link href="https://fonts.googleapis.com/css2?family=Inconsolata:wght@400;500;600;700&family=Libertinus+Sans:ital,wght@0,400;0,700;1,400&family=Libertinus+Serif:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="css/style.css?v=20261213-model-dock">
-  <link rel="stylesheet" href="css/survey.css?v=20261215">
+  <link rel="stylesheet" href="css/survey.css?v=20261215b">
   <script src="js/benchmarks.js?v=20261214" defer></script>
+  <script src="js/case-notes.js?v=20261215" defer></script>
 </head>
 <body id="top">
 
@@ -3585,6 +3600,7 @@ def build_full_html():
     <div class="modal-inner">
       <video id="lightbox-video" class="modal-media" controls autoplay loop playsinline style="display: none;"></video>
       <img src="" alt="" id="lightbox-img" class="modal-media">
+      <div id="lightbox-unavailable" class="modal-meta" role="status" hidden>Video unavailable. Open the original source below.</div>
       <div id="lightbox-textonly" class="modal-textonly" hidden>Text commentary only: open the original post to read it.</div>
       <div style="display: flex; align-items: center; justify-content: center; gap: 0.5rem; margin-top: 0.75rem;">
         <span class="tile-badge-id" id="lightbox-id-badge" style="display: none;"></span>
@@ -3608,6 +3624,10 @@ def build_full_html():
           <span>Open Original Post ↗</span>
         </a>
       </div>
+      <details class="modal-notes" id="lightbox-notes" hidden>
+        <summary>Case notes &amp; sources</summary>
+        <p tabindex="0"></p>
+      </details>
     </div>
   </div>
 
@@ -4521,7 +4541,7 @@ def build_full_html():
       if (start) scrollToAnchor(start, true);
     }}
 
-    function openShowcaseModal(imgUrl, id, title, author, sourceUrl, platform, rankLabel, rankClass, codeUrl, demoUrl, videoUrl, model, tools, subsection, codeUrl2, codeLabel2) {{
+    function openShowcaseModal(imgUrl, id, title, author, sourceUrl, platform, rankLabel, rankClass, codeUrl, demoUrl, videoUrl, model, tools, subsection, codeUrl2, codeLabel2, animationUrl) {{
       var m = document.getElementById('lightbox-modal');
       var img = document.getElementById('lightbox-img');
       var video = document.getElementById('lightbox-video');
@@ -4535,8 +4555,22 @@ def build_full_html():
 
       var textOnly = document.getElementById('lightbox-textonly');
       if (textOnly) textOnly.hidden = !!(videoUrl || imgUrl);
+      img.onerror = null;
       img.alt = title ? String(title).replace(/<[^>]+>/g, '') : '';
+      var unavailable = document.getElementById('lightbox-unavailable');
+      unavailable.hidden = true;
+      video.onerror = null;
       if (videoUrl && videoUrl !== '') {{
+        video.poster = imgUrl || '';
+        video.onerror = function() {{
+          if (!video.error || !m.classList.contains('active')) return;
+          video.style.display = 'none';
+          unavailable.hidden = false;
+          if (imgUrl) {{
+            img.src = imgUrl;
+            img.style.display = 'block';
+          }}
+        }};
         video.src = videoUrl;
         video.style.display = 'block';
         img.style.display = 'none';
@@ -4550,7 +4584,15 @@ def build_full_html():
           video.style.display = 'none';
         }}
         if (imgUrl) {{
-          img.src = imgUrl;
+          if (animationUrl && !matchMedia('(prefers-reduced-motion: reduce)').matches) {{
+            img.onerror = function() {{
+              img.onerror = null;
+              img.src = imgUrl;
+            }};
+            img.src = animationUrl;
+          }} else {{
+            img.src = imgUrl;
+          }}
           img.style.display = 'block';
         }} else {{
           img.removeAttribute('src');
@@ -4617,12 +4659,14 @@ def build_full_html():
         if (sourceUrl && sourceUrl !== '#' && sourceUrl !== '') {{
           sourceLink.href = sourceUrl;
           sourceLink.innerHTML = '<span>Open Original Post on ' + (platform || 'Source') + ' ↗</span>';
-          sourceLink.style.display = 'inline-flex';
+          sourceLink.style.display = [codeUrl, codeUrl2, demoUrl].includes(sourceUrl) ? 'none' : 'inline-flex';
         }} else {{
           sourceLink.style.display = 'none';
         }}
       }}
 
+      if (window.setCaseNotes) window.setCaseNotes(id, title);
+      m.scrollTop = 0;
       if (!m.classList.contains('active')) {{
         lightboxReturnFocus = document.activeElement;
         document.documentElement.classList.add('modal-open');
@@ -4646,8 +4690,12 @@ def build_full_html():
     function closeLightbox() {{
       var m = document.getElementById('lightbox-modal');
       if (!m.classList.contains('active')) return;
+      var preview = document.getElementById('lightbox-img');
+      preview.onerror = null;
+      preview.removeAttribute('src');
       var v = document.getElementById('lightbox-video');
       if (v) {{
+        v.onerror = null;
         v.pause();
         v.removeAttribute('src');
         v.load();
@@ -4684,7 +4732,7 @@ def build_full_html():
       var dialog = open ? m : (stackOpen ? document.getElementById('stack-modal') : null);
       if (dialog && e.key === 'Tab') {{
         // keep keyboard focus inside the dialog
-        var f = Array.from(dialog.querySelectorAll('button, a[href], video[controls], [role="button"][tabindex="0"]')).filter(function(x) {{
+        var f = Array.from(dialog.querySelectorAll('button, a[href], video[controls], summary, #lightbox-notes p, [role="button"][tabindex="0"]')).filter(function(x) {{
           return x.offsetParent !== null;
         }});
         if (!f.length) return;
@@ -5093,6 +5141,10 @@ def build_full_html():
 
       if (id.indexOf('sub-') === 0 || id.indexOf('domain-') === 0) {{
         switchView('view-gallery', false, true);
+        // A deep link can point outside the currently filtered set of cases.
+        if (!el.getClientRects().length && el.dataset.domain) {{
+          resetGalleryFilters(el.dataset.domain, true);
+        }}
         if (fromLoad) {{
           highlightSidebarTarget(id);
           settleOnAnchor(el);
