@@ -325,14 +325,10 @@
 
 /* Games connects cases across the six research domains. */
 .model-pill[hidden], .model-group[hidden],
-.games-nav .sidebar-sub-list[hidden], .games-options[hidden], .games-jumps a[hidden] { display: none; }
-.games-nav { border-bottom: 1px solid var(--border-subtle); padding-bottom: .7rem; }
+.games-options[hidden], .games-jumps a[hidden] { display: none; }
 .games-nav.selected .sidebar-domain-head { color: var(--mit-red); }
-.games-note { margin-left: .5rem; font-size: .72rem; font-weight: 400; color: var(--ink-secondary); }
-.games-nav.selected { border-bottom: 0; padding-bottom: 0; }
 .games-nav:not(.selected) .games-exit, .tools-count-text[hidden] { display: none; }
 .games-exit { font-size: .8rem; padding: .35rem .4rem; font-weight: 600; color: var(--mit-red); }
-.games-nav .sidebar-domain-count { margin-left: auto; }
 .games-options {
   display: flex; align-items: baseline; flex-wrap: wrap; gap: .2rem .9rem;
   margin: .65rem 0 0 7.85rem; font: .88rem/1.4 var(--font-sans); color: var(--ink-secondary);

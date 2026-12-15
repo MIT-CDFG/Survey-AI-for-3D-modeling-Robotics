@@ -2792,10 +2792,11 @@ def game_links(groups, sidebar=False):
     links = []
     for title, cases in groups.items():
         slug = "sub-games-" + slugify(title)
-        label = html_escape(title.replace(" and ", " & "))
+        short_title = title.replace(" and ", " & ")
+        label = html_escape(short_title.title() if sidebar else short_title)
         if sidebar:
             links.append(f"""<li><a href="#{slug}" class="sidebar-sub-link" data-sub-slug="{slug}" data-domain="games" onclick="handleSidebarJump(event, '{slug}')">
-              <span class="sub-name">{label}</span><span class="sub-cnt" id="badge-{slug}">{len(cases)}</span>
+              <span class="sub-name">{label}</span><span class="sub-cnt" id="badge-{slug}" data-category="{html_escape(title)}">{len(cases)}</span>
             </a></li>""")
         else:
             links.append(f"""<a href="#{slug}" onclick="handleSidebarJump(event, '{slug}')">{label} <span id="jump-{slug}">{len(cases)}</span></a>""")
@@ -2822,17 +2823,6 @@ def build_gallery_sidebar_html(gallery_items, games, llm_tools=None, n_suites=No
       </a>
       <nav class="sidebar-nav">
     ''')
-
-    sidebar_html.append(f"""
-        <div class="sidebar-domain-group games-nav" id="nav-group-games">
-          <a class="sidebar-domain-head" data-domain="games" href="#domain-games" onclick="browseGames(event)" title="Browse games across the survey">
-            <span>Games</span><span class="games-note">Collection</span>
-            <span class="sidebar-domain-count" id="badge-domain-games">{sum(map(len, games.values()))}</span>
-          </a>
-          <ul class="sidebar-sub-list" hidden>{game_links(games, sidebar=True)}</ul>
-          <a class="games-exit" href="#view-gallery" onclick="leaveGames(event)">← All domains</a>
-        </div>
-    """)
 
     for d_cfg in DOMAINS_CONFIG:
         d_id = d_cfg['id']
@@ -2866,6 +2856,17 @@ def build_gallery_sidebar_html(gallery_items, games, llm_tools=None, n_suites=No
           </ul>
         </div>
         ''')
+
+    sidebar_html.append(f"""
+        <div class="sidebar-domain-group games-nav" data-domain="games" id="nav-group-games">
+          <a class="sidebar-domain-head" data-domain="games" href="#domain-games" onclick="browseGames(event)" title="Browse games across the survey">
+            <span>Games</span>
+            <span class="sidebar-domain-count" id="badge-domain-games">{sum(map(len, games.values()))}</span>
+          </a>
+          <ul class="sidebar-sub-list">{game_links(games, sidebar=True)}</ul>
+          <a class="games-exit" href="#view-gallery" onclick="leaveGames(event)">← All domains</a>
+        </div>
+    """)
 
     for d_id, d_title, d_tools in (("design2d", DESIGN2D_TITLE, design_tools), ("tools", "LLM Tools", llm_tools)):  # LLM Tools last
         if not d_tools:
@@ -3292,7 +3293,7 @@ def build_full_html():
   <link href="https://fonts.googleapis.com/css2?family=Inconsolata:wght@400;500;600;700&family=Libertinus+Sans:ital,wght@0,400;0,700;1,400&family=Libertinus+Serif:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="css/style.css?v=20261213-model-dock">
-  <link rel="stylesheet" href="css/survey.css?v=20261214">
+  <link rel="stylesheet" href="css/survey.css?v=20261215">
   <script src="js/benchmarks.js?v=20261214" defer></script>
 </head>
 <body id="top">
@@ -3456,9 +3457,6 @@ def build_full_html():
               <button class="filter-pill domain-pill" aria-pressed="false" data-domain="3d" onclick="setDomainFilter('3d')">
                 3D modeling ({m_count})
               </button>
-              <button type="button" class="filter-pill domain-pill" aria-pressed="false" data-domain="games" onclick="setDomainFilter('games')" title="Games across all six domains">
-                Games ({game_count})
-              </button>
               <button class="filter-pill domain-pill" aria-pressed="false" data-domain="cad" onclick="setDomainFilter('cad')">
                 Design &amp; CAD ({cad_count})
               </button>
@@ -3473,6 +3471,9 @@ def build_full_html():
               </button>
               <button class="filter-pill domain-pill" aria-pressed="false" data-domain="audio" onclick="setDomainFilter('audio')">
                 Audio ({audio_count})
+              </button>
+              <button type="button" class="filter-pill domain-pill" aria-pressed="false" data-domain="games" onclick="setDomainFilter('games')" title="Games across all six domains">
+                Games ({game_count})
               </button>
               <button class="filter-pill domain-pill tools-pill" aria-pressed="false" data-domain="design2d" onclick="setDomainFilter('design2d')" title="Applications, agent connectors and components for 2D image, video and design work; not cases">
                 2D Image, Video &amp; Design ({design_count})
@@ -3801,7 +3802,6 @@ def build_full_html():
       sortGallery(grids);
       var nav = document.getElementById('nav-group-games');
       nav.querySelector('.sidebar-domain-head').setAttribute('aria-current', enabled ? 'true' : 'false');
-      nav.querySelector('ul').hidden = !enabled;
       nav.classList.toggle('selected', enabled);
       document.getElementById('games-options').hidden = !enabled;
       document.querySelectorAll('[data-games-total]').forEach(function(el) {{
@@ -4320,6 +4320,7 @@ def build_full_html():
       var inGames = activeDomain === 'games';
       var demosOnly = inGames && document.getElementById('games-demos').checked;
       var gameCount = 0, demoCount = 0;
+      var gameCounts = new Map();
 
       tiles.forEach(function(t) {{
         var d = t.closest('.gallery-domain-section').dataset.domain;
@@ -4333,11 +4334,16 @@ def build_full_html():
         var matchesModel = tileMatchesModel(t);
 
         var eligible = matchesRank && matchesSearch && matchesModel;
+        var hasDemo = t.hasAttribute('data-has-demo');
+        var matches = matchesDomain && eligible && (!demosOnly || hasDemo);
         if (eligible && t.hasAttribute('data-game-category')) {{
-          gameCount++;
-          if (t.hasAttribute('data-has-demo')) demoCount++;
+          if (hasDemo) demoCount++;
+          if (matches) {{
+            var category = t.dataset.gameCategory;
+            gameCounts.set(category, (gameCounts.get(category) || 0) + 1);
+            gameCount++;
+          }}
         }}
-        var matches = matchesDomain && eligible && (!demosOnly || t.hasAttribute('data-has-demo'));
         t.setAttribute('data-match', matches ? '1' : '0');
         if (matches) {{
           t.style.display = 'flex';
@@ -4366,7 +4372,6 @@ def build_full_html():
           var jump = document.getElementById('jump-' + slug);
           jump.textContent = count;
           jump.parentNode.hidden = !count;
-          sideBadge.closest('li').hidden = !count;
         }}
 
         if (activeDomain !== 'all' && blockDomain !== activeDomain) {{
@@ -4382,7 +4387,7 @@ def build_full_html():
           var noun = badge.parentElement && badge.parentElement.querySelector('.sub-noun');
           if (noun) noun.innerText = count === 1 ? noun.getAttribute('data-one') : noun.getAttribute('data-many');
         }}
-        if (sideBadge) {{
+        if (sideBadge && blockDomain !== 'games') {{
           sideBadge.innerText = count;
           var link = sideBadge.closest('.sidebar-sub-link');
           if (link) {{
@@ -4422,9 +4427,15 @@ def build_full_html():
         if (sideDomainBadge) sideDomainBadge.innerText = dCount;
       }});
 
+      // In All domains the game cards still live in their original sections.
       var gameNav = document.getElementById('nav-group-games');
-      gameNav.style.display = '';
-      document.getElementById('badge-domain-games').textContent = inGames ? visibleCount : gameCount;
+      gameNav.style.display = inGames || (activeDomain === 'all' && gameCount) ? '' : 'none';
+      gameNav.querySelectorAll('.sub-cnt').forEach(function(badge) {{
+        var count = gameCounts.get(badge.dataset.category) || 0;
+        badge.textContent = count;
+        badge.closest('li').hidden = !count;
+      }});
+      document.getElementById('badge-domain-games').textContent = gameCount;
       document.getElementById('games-demo-count').textContent = demoCount;
       var countEl = document.getElementById('gallery-visible-count');
       if (countEl) {{
@@ -4736,7 +4747,13 @@ def build_full_html():
     }}
 
     function handleSidebarJump(e, targetId) {{
+      if (e && (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey)) return;
       if (e && e.preventDefault) e.preventDefault();
+      if (targetId.startsWith('sub-games-') && activeDomain !== 'games') {{
+        // Open the group directly, keeping one history entry for this jump.
+        pushHistory('#' + targetId);
+        setDomainFilter('games', true);
+      }}
       var el = document.getElementById(targetId);
       if (!el) return;
 
