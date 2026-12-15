@@ -737,7 +737,8 @@
         false
       ]
     ],
-    "tools": "Blender; three.js and React Three Fiber; Tesseract (the first version); Antigravity (per the posts)"
+    "tools": "Blender; three.js and React Three Fiber; Tesseract (the first version); Antigravity (per the posts)",
+    "game_category": "Puzzles and arcade"
   },
   {
     "order_index": 20,
@@ -1627,7 +1628,8 @@
         false
       ]
     ],
-    "tools": "Tripo; OpenStreetMap data; three.js (from the page's script)"
+    "tools": "Tripo; OpenStreetMap data; three.js (from the page's script)",
+    "game_category": "Worlds and exploration"
   },
   {
     "order_index": 45,
@@ -1662,7 +1664,8 @@
         false
       ]
     ],
-    "tools": "persistent mode (per the post); three.js (from the page's script)"
+    "tools": "persistent mode (per the post); three.js (from the page's script)",
+    "game_category": "Strategy and simulation"
   },
   {
     "order_index": 46,
@@ -1767,7 +1770,8 @@
         false
       ]
     ],
-    "tools": ""
+    "tools": "",
+    "game_category": "Strategy and simulation"
   },
   {
     "order_index": 49,
@@ -1802,7 +1806,8 @@
         false
       ]
     ],
-    "tools": "persistent mode (per the post); three.js (per the page's credits)"
+    "tools": "persistent mode (per the post); three.js (per the page's credits)",
+    "game_category": "Strategy and simulation"
   },
   {
     "order_index": 50,
@@ -4957,7 +4962,8 @@
         false
       ]
     ],
-    "tools": "ChatGPT (reference image and build prompt); Blender; Three.js; custom environment-builder skill"
+    "tools": "ChatGPT (reference image and build prompt); Blender; Three.js; custom environment-builder skill",
+    "game_category": "Worlds and exploration"
   },
   {
     "order_index": 138,
@@ -5322,7 +5328,8 @@
         false
       ]
     ],
-    "tools": "WebGPU with no engine or 3D library; a visual-critic subagent each round; Node.js and Python build scripts (per the README)"
+    "tools": "WebGPU with no engine or 3D library; a visual-critic subagent each round; Node.js and Python build scripts (per the README)",
+    "game_category": "Racing and sports"
   },
   {
     "order_index": 148,
@@ -5437,7 +5444,8 @@
         false
       ]
     ],
-    "tools": "Blender 5.3 with Cycles; three.js; Flowith canvas and AgentBox; Codex; Claude Code (per the post and the README); Seed Audio 1.5 for the score (per the README)"
+    "tools": "Blender 5.3 with Cycles; three.js; Flowith canvas and AgentBox; Codex; Claude Code (per the post and the README); Seed Audio 1.5 for the score (per the README)",
+    "game_category": "Worlds and exploration"
   },
   {
     "order_index": 151,
@@ -5517,7 +5525,8 @@
         false
       ]
     ],
-    "tools": "Blender 5.2; Codex CLI, Claude Code and Antigravity CLI (per the README)"
+    "tools": "Blender 5.2; Codex CLI, Claude Code and Antigravity CLI (per the README)",
+    "game_category": "Action and adventure"
   },
   {
     "order_index": 153,
@@ -9617,7 +9626,8 @@
         true
       ]
     ],
-    "tools": "UniMate (robot-dog animation); Unreal Engine 5.8 with Groom hair and Deformer Graph (per the bath post); Blender (foam clumps)"
+    "tools": "UniMate (robot-dog animation); Unreal Engine 5.8 with Groom hair and Deformer Graph (per the bath post); Blender (foam clumps)",
+    "game_category": "Game assets and animation"
   },
   {
     "order_index": 259,
@@ -9652,7 +9662,8 @@
         false
       ]
     ],
-    "tools": "Unreal Engine 5.8; MetaHuman and MetaHuman Animator; GPT Image; an unnamed 3D generator; Python; Gemini 3.8 Flash TTS"
+    "tools": "Unreal Engine 5.8; MetaHuman and MetaHuman Animator; GPT Image; an unnamed 3D generator; Python; Gemini 3.8 Flash TTS",
+    "game_category": "Game assets and animation"
   },
   {
     "order_index": 260,
@@ -9757,7 +9768,8 @@
         false
       ]
     ],
-    "tools": "Three.js"
+    "tools": "Three.js",
+    "game_category": "Action and adventure"
   },
   {
     "order_index": 263,
@@ -9792,7 +9804,8 @@
         false
       ]
     ],
-    "tools": "Three.js; Blender"
+    "tools": "Three.js; Blender",
+    "game_category": "Worlds and exploration"
   },
   {
     "order_index": 264,
@@ -9827,7 +9840,8 @@
         false
       ]
     ],
-    "tools": "WebGPU"
+    "tools": "WebGPU",
+    "game_category": "Strategy and simulation"
   },
   {
     "order_index": 265,
@@ -9862,7 +9876,8 @@
         false
       ]
     ],
-    "tools": "Blender; image generation; Three.js"
+    "tools": "Blender; image generation; Three.js",
+    "game_category": "Action and adventure"
   },
   {
     "order_index": 266,
@@ -9897,7 +9912,8 @@
         false
       ]
     ],
-    "tools": "Claude Code; Three.js; Cloudflare Pages"
+    "tools": "Claude Code; Three.js; Cloudflare Pages",
+    "game_category": "Game assets and animation"
   },
   {
     "order_index": 267,
@@ -9937,7 +9953,8 @@
         false
       ]
     ],
-    "tools": "Codex; Blender MCP; Blender; Three.js; image generation"
+    "tools": "Codex; Blender MCP; Blender; Three.js; image generation",
+    "game_category": "Worlds and exploration"
   },
   {
     "order_index": 268,
@@ -9972,7 +9989,8 @@
         false
       ]
     ],
-    "tools": "Claude Code; three.js; Nano Banana; Tripo P2; ElevenLabs; Sonilo; Project 0"
+    "tools": "Claude Code; three.js; Nano Banana; Tripo P2; ElevenLabs; Sonilo; Project 0",
+    "game_category": "Racing and sports"
   },
   {
     "order_index": 269,
@@ -10007,7 +10025,8 @@
         false
       ]
     ],
-    "tools": "Three.js; Blender; custom skill"
+    "tools": "Three.js; Blender; custom skill",
+    "game_category": "Strategy and simulation"
   },
   {
     "order_index": 270,
@@ -10042,7 +10061,8 @@
         false
       ]
     ],
-    "tools": "Claude Code; Three.js"
+    "tools": "Claude Code; Three.js",
+    "game_category": "Worlds and exploration"
   },
   {
     "order_index": 271,
@@ -10077,7 +10097,8 @@
         false
       ]
     ],
-    "tools": "Three.js and the Web Audio API (per the repository README)"
+    "tools": "Three.js and the Web Audio API (per the repository README)",
+    "game_category": "Action and adventure"
   },
   {
     "order_index": 272,
@@ -10112,7 +10133,8 @@
         false
       ]
     ],
-    "tools": "Three.js (per the repository); Lyria and TTS Flash for the music and the calls (named in the clip); Blender's glTF exporter (per the model files)"
+    "tools": "Three.js (per the repository); Lyria and TTS Flash for the music and the calls (named in the clip); Blender's glTF exporter (per the model files)",
+    "game_category": "Racing and sports"
   },
   {
     "order_index": 273,
@@ -10147,7 +10169,8 @@
         false
       ]
     ],
-    "tools": "Three.js; Lyria 3 music and Gemini 3.8 Flash TTS voices (per the page)"
+    "tools": "Three.js; Lyria 3 music and Gemini 3.8 Flash TTS voices (per the page)",
+    "game_category": "Strategy and simulation"
   },
   {
     "order_index": 274,
@@ -10182,7 +10205,8 @@
         false
       ]
     ],
-    "tools": "Three.js (named in the post); Gemini 3.8 Flash TTS voices and user-provided sound effects (per the code)"
+    "tools": "Three.js (named in the post); Gemini 3.8 Flash TTS voices and user-provided sound effects (per the code)",
+    "game_category": "Action and adventure"
   },
   {
     "order_index": 275,
@@ -10217,7 +10241,8 @@
         false
       ]
     ],
-    "tools": "Three.js; Lyria 3 and Gemini TTS for the audio (per the code)"
+    "tools": "Three.js; Lyria 3 and Gemini TTS for the audio (per the code)",
+    "game_category": "Action and adventure"
   },
   {
     "order_index": 276,
@@ -10252,7 +10277,8 @@
         false
       ]
     ],
-    "tools": "Three.js (per the repository)"
+    "tools": "Three.js (per the repository)",
+    "game_category": "Strategy and simulation"
   },
   {
     "order_index": 277,
@@ -10287,7 +10313,8 @@
         false
       ]
     ],
-    "tools": "Three.js; Nano Banana textures, Lyria 3 music and Gemini 3.8 Flash TTS voices (per the page)"
+    "tools": "Three.js; Nano Banana textures, Lyria 3 music and Gemini 3.8 Flash TTS voices (per the page)",
+    "game_category": "Strategy and simulation"
   },
   {
     "order_index": 278,
@@ -10322,7 +10349,8 @@
         false
       ]
     ],
-    "tools": "Google Antigravity (named in the video title); Gemini Deep Research for the specification (shown in the video); Next.js, Babylon.js and Tailwind CSS (per the repository)"
+    "tools": "Google Antigravity (named in the video title); Gemini Deep Research for the specification (shown in the video); Next.js, Babylon.js and Tailwind CSS (per the repository)",
+    "game_category": "Racing and sports"
   },
   {
     "order_index": 279,
@@ -10367,7 +10395,8 @@
         false
       ]
     ],
-    "tools": "three.js 0.169 and Web Audio for the Fable version (per the repository); WebGL and GLSL shaders for the Argon version (named on its page)"
+    "tools": "three.js 0.169 and Web Audio for the Fable version (per the repository); WebGL and GLSL shaders for the Argon version (named on its page)",
+    "game_category": "Worlds and exploration"
   },
   {
     "order_index": 280,
@@ -10412,7 +10441,8 @@
         false
       ]
     ],
-    "tools": "Codex and Antigravity (named in the later post), with the Fable 5.1 run given as \"in Code\"; three.js r180 for the Fable 5.1 version (per the repository)"
+    "tools": "Codex and Antigravity (named in the later post), with the Fable 5.1 run given as \"in Code\"; three.js r180 for the Fable 5.1 version (per the repository)",
+    "game_category": "Strategy and simulation"
   },
   {
     "order_index": 281,
@@ -10477,7 +10507,8 @@
         false
       ]
     ],
-    "tools": "Next.js, Babylon.js, Zustand and Web Audio (per the Argon repository README); Codex for the Astra 6 build (per its episode)"
+    "tools": "Next.js, Babylon.js, Zustand and Web Audio (per the Argon repository README); Codex for the Astra 6 build (per its episode)",
+    "game_category": "Action and adventure"
   },
   {
     "order_index": 282,
@@ -10517,7 +10548,8 @@
         false
       ]
     ],
-    "tools": "Three.js (named in the prompt; the Argon version loads r128, per the README)"
+    "tools": "Three.js (named in the prompt; the Argon version loads r128, per the README)",
+    "game_category": "Worlds and exploration"
   },
   {
     "order_index": 283,
@@ -10557,7 +10589,8 @@
         false
       ]
     ],
-    "tools": "three.js and Vite (per the repository); GPT Image (per the thread)"
+    "tools": "three.js and Vite (per the repository); GPT Image (per the thread)",
+    "game_category": "Worlds and exploration"
   },
   {
     "order_index": 284,
@@ -10592,7 +10625,8 @@
         false
       ]
     ],
-    "tools": "three.js r170; headless Chrome and ffmpeg for the test and recording tools (per the README)"
+    "tools": "three.js r170; headless Chrome and ffmpeg for the test and recording tools (per the README)",
+    "game_category": "Strategy and simulation"
   },
   {
     "order_index": 285,
@@ -10632,7 +10666,8 @@
         false
       ]
     ],
-    "tools": "esbuild for the first build, then Vite and TypeScript; fal for the photo-to-hero feature (per the repository)"
+    "tools": "esbuild for the first build, then Vite and TypeScript; fal for the photo-to-hero feature (per the repository)",
+    "game_category": "Action and adventure"
   },
   {
     "order_index": 286,
@@ -10677,7 +10712,8 @@
         false
       ]
     ],
-    "tools": "Antigravity; Claude Code; three.js with WebGL2, Rapier and Web Audio in both games; Blender with Python for the cars (per the READMEs and the write-up)"
+    "tools": "Antigravity; Claude Code; three.js with WebGL2, Rapier and Web Audio in both games; Blender with Python for the cars (per the READMEs and the write-up)",
+    "game_category": "Racing and sports"
   },
   {
     "order_index": 287,
@@ -10717,7 +10753,8 @@
         false
       ]
     ],
-    "tools": "three.js, Vite and TypeScript; Cloudflare Workers for hosting and a Cloudflare Durable Object for the later multiplayer (per the repository and the posts)"
+    "tools": "three.js, Vite and TypeScript; Cloudflare Workers for hosting and a Cloudflare Durable Object for the later multiplayer (per the repository and the posts)",
+    "game_category": "Worlds and exploration"
   },
   {
     "order_index": 288,
@@ -10757,7 +10794,8 @@
         false
       ]
     ],
-    "tools": "three.js; Rapier; Codex CLI and Claude Code (whetstone)"
+    "tools": "three.js; Rapier; Codex CLI and Claude Code (whetstone)",
+    "game_category": "Action and adventure"
   },
   {
     "order_index": 289,
@@ -10802,7 +10840,8 @@
         false
       ]
     ],
-    "tools": "TypeScript and three.js (per the README)"
+    "tools": "TypeScript and three.js (per the README)",
+    "game_category": "Strategy and simulation"
   },
   {
     "order_index": 290,
@@ -10842,7 +10881,8 @@
         false
       ]
     ],
-    "tools": "three.js and the Web Audio API (per the README)"
+    "tools": "three.js and the Web Audio API (per the README)",
+    "game_category": "Action and adventure"
   },
   {
     "order_index": 291,
@@ -10877,7 +10917,8 @@
         false
       ]
     ],
-    "tools": "WebGL 2 and the Web Audio API (per the README)"
+    "tools": "WebGL 2 and the Web Audio API (per the README)",
+    "game_category": "Worlds and exploration"
   },
   {
     "order_index": 292,
@@ -10922,7 +10963,8 @@
         false
       ]
     ],
-    "tools": "Antigravity; Google Flow; Tripo H3.5; Blender 4.5; Three.js; Web Audio (per the README)"
+    "tools": "Antigravity; Google Flow; Tripo H3.5; Blender 4.5; Three.js; Web Audio (per the README)",
+    "game_category": "Racing and sports"
   },
   {
     "order_index": 293,
@@ -10962,7 +11004,8 @@
         false
       ]
     ],
-    "tools": "Claude Code; the project's own 6502 assembler and disk writer in Node.js; ImageMagick; GoatTracker 2; VICE for the tests (per the README)"
+    "tools": "Claude Code; the project's own 6502 assembler and disk writer in Node.js; ImageMagick; GoatTracker 2; VICE for the tests (per the README)",
+    "game_category": "Puzzles and arcade"
   },
   {
     "order_index": 294,
@@ -11022,7 +11065,8 @@
         false
       ]
     ],
-    "tools": "Codex (per both reports)"
+    "tools": "Codex (per both reports)",
+    "game_category": "Racing and sports"
   },
   {
     "order_index": 295,
@@ -11057,7 +11101,8 @@
         false
       ]
     ],
-    "tools": ""
+    "tools": "",
+    "game_category": "Puzzles and arcade"
   },
   {
     "order_index": 296,
@@ -11092,7 +11137,8 @@
         false
       ]
     ],
-    "tools": "three.js and WebGL 2 (per the README); hosted on Patch"
+    "tools": "three.js and WebGL 2 (per the README); hosted on Patch",
+    "game_category": "Strategy and simulation"
   },
   {
     "order_index": 297,
@@ -11127,7 +11173,8 @@
         false
       ]
     ],
-    "tools": "three.js and Blender (per the README); fal (per the post)"
+    "tools": "three.js and Blender (per the README); fal (per the post)",
+    "game_category": "Action and adventure"
   },
   {
     "order_index": 298,
@@ -11162,7 +11209,8 @@
         false
       ]
     ],
-    "tools": "three.js (per the README); hosted on Patch"
+    "tools": "three.js (per the README); hosted on Patch",
+    "game_category": "Worlds and exploration"
   },
   {
     "order_index": 299,
@@ -11197,7 +11245,8 @@
         false
       ]
     ],
-    "tools": "three.js r170, Web Audio and an image generation tool (per the README)"
+    "tools": "three.js r170, Web Audio and an image generation tool (per the README)",
+    "game_category": "Action and adventure"
   },
   {
     "order_index": 300,
@@ -11267,7 +11316,8 @@
         false
       ]
     ],
-    "tools": "dsh, MiniMax Code, ZCode, Kimi Code Desktop, Grok Build and Codex Desktop, by version (per the README)"
+    "tools": "dsh, MiniMax Code, ZCode, Kimi Code Desktop, Grok Build and Codex Desktop, by version (per the README)",
+    "game_category": "Worlds and exploration"
   },
   {
     "order_index": 301,
@@ -11302,7 +11352,8 @@
         false
       ]
     ],
-    "tools": "Tripo Studio (models, Smart Mesh, rigging), Quaternius's Universal Animation Library (CC0), ElevenLabs (music in the hosted game), three.js (per the README and PIPELINE.md)"
+    "tools": "Tripo Studio (models, Smart Mesh, rigging), Quaternius's Universal Animation Library (CC0), ElevenLabs (music in the hosted game), three.js (per the README and PIPELINE.md)",
+    "game_category": "Action and adventure"
   },
   {
     "order_index": 302,
@@ -11337,7 +11388,8 @@
         false
       ]
     ],
-    "tools": ""
+    "tools": "",
+    "game_category": "Racing and sports"
   },
   {
     "order_index": 303,
@@ -11377,7 +11429,8 @@
         false
       ]
     ],
-    "tools": "three.js, Vite, Playwright, Sharp, FFmpeg and ffprobe (per the README); the author's world-taste skill, StarKnightt/world-taste (MIT)"
+    "tools": "three.js, Vite, Playwright, Sharp, FFmpeg and ffprobe (per the README); the author's world-taste skill, StarKnightt/world-taste (MIT)",
+    "game_category": "Racing and sports"
   },
   {
     "order_index": 304,
@@ -11417,7 +11470,8 @@
         false
       ]
     ],
-    "tools": "three.js, Vite, Playwright and FFmpeg (per the README); the author's world-taste skill, StarKnightt/world-taste (MIT)"
+    "tools": "three.js, Vite, Playwright and FFmpeg (per the README); the author's world-taste skill, StarKnightt/world-taste (MIT)",
+    "game_category": "Action and adventure"
   },
   {
     "order_index": 305,
@@ -11452,7 +11506,8 @@
         false
       ]
     ],
-    "tools": "fal; Three.js and Blender (per the README)"
+    "tools": "fal; Three.js and Blender (per the README)",
+    "game_category": "Puzzles and arcade"
   },
   {
     "order_index": 306,
@@ -11487,7 +11542,8 @@
         false
       ]
     ],
-    "tools": "Three.js"
+    "tools": "Three.js",
+    "game_category": "Racing and sports"
   },
   {
     "order_index": 307,
@@ -11522,7 +11578,8 @@
         false
       ]
     ],
-    "tools": "Meshy, Blender"
+    "tools": "Meshy, Blender",
+    "game_category": "Action and adventure"
   },
   {
     "order_index": 308,
@@ -11557,7 +11614,8 @@
         false
       ]
     ],
-    "tools": "three.js"
+    "tools": "three.js",
+    "game_category": "Worlds and exploration"
   },
   {
     "order_index": 309,
@@ -11592,7 +11650,8 @@
         false
       ]
     ],
-    "tools": "ChatGPT Sites"
+    "tools": "ChatGPT Sites",
+    "game_category": "Racing and sports"
   },
   {
     "order_index": 310,
@@ -11627,7 +11686,8 @@
         false
       ]
     ],
-    "tools": "Codex (gpt-6-astra medium); imagegen skill; img2threejs skill; Three.js; HTML5; TypeScript; Vite; Playwright"
+    "tools": "Codex (gpt-6-astra medium); imagegen skill; img2threejs skill; Three.js; HTML5; TypeScript; Vite; Playwright",
+    "game_category": "Worlds and exploration"
   },
   {
     "order_index": 311,
@@ -11667,7 +11727,8 @@
         false
       ]
     ],
-    "tools": "CNVS"
+    "tools": "CNVS",
+    "game_category": "Puzzles and arcade"
   },
   {
     "order_index": 312,
@@ -11707,7 +11768,8 @@
         true
       ]
     ],
-    "tools": "Three.js, YouWare"
+    "tools": "Three.js, YouWare",
+    "game_category": "Puzzles and arcade"
   },
   {
     "order_index": 313,
@@ -11742,7 +11804,8 @@
         false
       ]
     ],
-    "tools": "not stated"
+    "tools": "not stated",
+    "game_category": "Puzzles and arcade"
   },
   {
     "order_index": 314,
@@ -11777,7 +11840,8 @@
         false
       ]
     ],
-    "tools": "not stated in the post"
+    "tools": "not stated in the post",
+    "game_category": "Strategy and simulation"
   },
   {
     "order_index": 315,
@@ -11812,7 +11876,8 @@
         false
       ]
     ],
-    "tools": "Crayon (prompt-to-game studio); Three.js"
+    "tools": "Crayon (prompt-to-game studio); Three.js",
+    "game_category": "Action and adventure"
   },
   {
     "order_index": 316,
@@ -11847,7 +11912,8 @@
         true
       ]
     ],
-    "tools": "three.js; WebGPU"
+    "tools": "three.js; WebGPU",
+    "game_category": "Strategy and simulation"
   },
   {
     "order_index": 317,
@@ -11882,7 +11948,8 @@
         false
       ]
     ],
-    "tools": "three.js"
+    "tools": "three.js",
+    "game_category": "Worlds and exploration"
   },
   {
     "order_index": 318,
@@ -11917,7 +11984,8 @@
         false
       ]
     ],
-    "tools": "three.js (per the author's hashtags)"
+    "tools": "three.js (per the author's hashtags)",
+    "game_category": "Puzzles and arcade"
   },
   {
     "order_index": 319,
@@ -11952,7 +12020,8 @@
         false
       ]
     ],
-    "tools": "Blender MCP; Blender"
+    "tools": "Blender MCP; Blender",
+    "game_category": "Action and adventure"
   },
   {
     "order_index": 320,
@@ -11997,7 +12066,8 @@
         false
       ]
     ],
-    "tools": "Unity CLI; Blender MCP; Meshy; ElevenLabs"
+    "tools": "Unity CLI; Blender MCP; Meshy; ElevenLabs",
+    "game_category": "Racing and sports"
   },
   {
     "order_index": 321,
@@ -12032,7 +12102,8 @@
         false
       ]
     ],
-    "tools": "Codex (remote control); Blender; WASM; WebGPU"
+    "tools": "Codex (remote control); Blender; WASM; WebGPU",
+    "game_category": "Action and adventure"
   },
   {
     "order_index": 322,
@@ -12067,7 +12138,8 @@
         false
       ]
     ],
-    "tools": "Blender; Tripo; GPT Images 2.5; Rust; WASM; WebGPU; Colyseus; ElevenLabs"
+    "tools": "Blender; Tripo; GPT Images 2.5; Rust; WASM; WebGPU; Colyseus; ElevenLabs",
+    "game_category": "Action and adventure"
   },
   {
     "order_index": 323,
@@ -12102,7 +12174,8 @@
         false
       ]
     ],
-    "tools": "Blender; Tripo; GPT Images 2.5; Rust; WASM; WebGPU"
+    "tools": "Blender; Tripo; GPT Images 2.5; Rust; WASM; WebGPU",
+    "game_category": "Strategy and simulation"
   },
   {
     "order_index": 324,
@@ -12137,7 +12210,8 @@
         false
       ]
     ],
-    "tools": "WebGPU"
+    "tools": "WebGPU",
+    "game_category": "Worlds and exploration"
   },
   {
     "order_index": 325,
@@ -12172,7 +12246,8 @@
         false
       ]
     ],
-    "tools": "not stated in the post"
+    "tools": "not stated in the post",
+    "game_category": "Strategy and simulation"
   },
   {
     "order_index": 326,
@@ -12207,7 +12282,8 @@
         false
       ]
     ],
-    "tools": "Blender; Tripo; Spriterrific (all named in replies)"
+    "tools": "Blender; Tripo; Spriterrific (all named in replies)",
+    "game_category": "Action and adventure"
   },
   {
     "order_index": 327,
@@ -12242,7 +12318,8 @@
         false
       ]
     ],
-    "tools": "Rust; WASM; WebGPU (named in a reply)"
+    "tools": "Rust; WASM; WebGPU (named in a reply)",
+    "game_category": "Worlds and exploration"
   },
   {
     "order_index": 328,
@@ -12277,7 +12354,8 @@
         false
       ]
     ],
-    "tools": "Tripo; Blender; GPT Image 2.5; Rust; WASM; WebGPU; ElevenLabs"
+    "tools": "Tripo; Blender; GPT Image 2.5; Rust; WASM; WebGPU; ElevenLabs",
+    "game_category": "Puzzles and arcade"
   },
   {
     "order_index": 329,
@@ -12312,7 +12390,8 @@
         false
       ]
     ],
-    "tools": "GPT Images 2.5; Blender MCP; Rust; WASM; WebGPU; Three.js (named on the end card)"
+    "tools": "GPT Images 2.5; Blender MCP; Rust; WASM; WebGPU; Three.js (named on the end card)",
+    "game_category": "Puzzles and arcade"
   },
   {
     "order_index": 330,
@@ -12347,7 +12426,8 @@
         false
       ]
     ],
-    "tools": "Three.js; WebGL; Web Audio (named in the posts)"
+    "tools": "Three.js; WebGL; Web Audio (named in the posts)",
+    "game_category": "Worlds and exploration"
   },
   {
     "order_index": 331,
@@ -12382,7 +12462,8 @@
         false
       ]
     ],
-    "tools": "Three.js; WebGL (named in the prompt)"
+    "tools": "Three.js; WebGL (named in the prompt)",
+    "game_category": "Action and adventure"
   },
   {
     "order_index": 332,
@@ -12417,7 +12498,8 @@
         false
       ]
     ],
-    "tools": "Three.js (per a reply)"
+    "tools": "Three.js (per a reply)",
+    "game_category": "Worlds and exploration"
   },
   {
     "order_index": 333,
@@ -12452,7 +12534,8 @@
         false
       ]
     ],
-    "tools": "WebGPU (named on the live page)"
+    "tools": "WebGPU (named on the live page)",
+    "game_category": "Racing and sports"
   },
   {
     "order_index": 334,
@@ -12487,7 +12570,8 @@
         false
       ]
     ],
-    "tools": "Replit Agent and WebGPU (named in the posts); audio from Pixabay (per the author)"
+    "tools": "Replit Agent and WebGPU (named in the posts); audio from Pixabay (per the author)",
+    "game_category": "Racing and sports"
   },
   {
     "order_index": 335,
@@ -12522,7 +12606,8 @@
         false
       ]
     ],
-    "tools": "Replit Agent, from the Replit mobile app (per the author); music from Pixabay (per the author)"
+    "tools": "Replit Agent, from the Replit mobile app (per the author); music from Pixabay (per the author)",
+    "game_category": "Puzzles and arcade"
   },
   {
     "order_index": 336,
@@ -12557,7 +12642,8 @@
         false
       ]
     ],
-    "tools": "Replit (named in the post)"
+    "tools": "Replit (named in the post)",
+    "game_category": "Action and adventure"
   },
   {
     "order_index": 337,
@@ -12592,7 +12678,8 @@
         false
       ]
     ],
-    "tools": "Codex (named in the posts); music from Pixabay (per the credits)"
+    "tools": "Codex (named in the posts); music from Pixabay (per the credits)",
+    "game_category": "Action and adventure"
   },
   {
     "order_index": 338,
@@ -12627,7 +12714,8 @@
         false
       ]
     ],
-    "tools": "Codex (named in the posts); Replit for five of the cars (per the author); car models and music listed in the page's third-party notices"
+    "tools": "Codex (named in the posts); Replit for five of the cars (per the author); car models and music listed in the page's third-party notices",
+    "game_category": "Racing and sports"
   },
   {
     "order_index": 339,
@@ -12667,7 +12755,8 @@
         false
       ]
     ],
-    "tools": "Replit Agent (named on the page); ElevenLabs through Replit (per a reply); sound effects from Pixabay (per the author)"
+    "tools": "Replit Agent (named on the page); ElevenLabs through Replit (per a reply); sound effects from Pixabay (per the author)",
+    "game_category": "Action and adventure"
   },
   {
     "order_index": 340,
@@ -12702,7 +12791,8 @@
         false
       ]
     ],
-    "tools": "Codex (named in the hashtags); textures from ambientCG and models from Poly Haven (from the page's asset folders)"
+    "tools": "Codex (named in the hashtags); textures from ambientCG and models from Poly Haven (from the page's asset folders)",
+    "game_category": "Action and adventure"
   },
   {
     "order_index": 341,
@@ -12737,7 +12827,8 @@
         false
       ]
     ],
-    "tools": "Replit Agent (shown in the clips)"
+    "tools": "Replit Agent (shown in the clips)",
+    "game_category": "Action and adventure"
   },
   {
     "order_index": 342,
@@ -12772,7 +12863,8 @@
         false
       ]
     ],
-    "tools": "Replit and Codex (named in the post)"
+    "tools": "Replit and Codex (named in the post)",
+    "game_category": "Action and adventure"
   },
   {
     "order_index": 343,
@@ -12807,7 +12899,8 @@
         false
       ]
     ],
-    "tools": "Replit; ThreeJSAssets packs (named in the posts)"
+    "tools": "Replit; ThreeJSAssets packs (named in the posts)",
+    "game_category": "Racing and sports"
   },
   {
     "order_index": 344,
@@ -12842,7 +12935,8 @@
         false
       ]
     ],
-    "tools": "Replit Agent with the author's two skills, later released as AndrewBlumson/replit-webgpu-skills; terrain data, materials and meshes as listed on the page's credits"
+    "tools": "Replit Agent with the author's two skills, later released as AndrewBlumson/replit-webgpu-skills; terrain data, materials and meshes as listed on the page's credits",
+    "game_category": "Racing and sports"
   },
   {
     "order_index": 345,
@@ -12877,7 +12971,8 @@
         false
       ]
     ],
-    "tools": "Claude Code (named in the posts); ElevenLabs for speech, sound effects and music (per the author)"
+    "tools": "Claude Code (named in the posts); ElevenLabs for speech, sound effects and music (per the author)",
+    "game_category": "Racing and sports"
   },
   {
     "order_index": 346,
@@ -12912,7 +13007,8 @@
         false
       ]
     ],
-    "tools": "Claude Code (named in the hashtags); ElevenLabs for the optional speech, audio and effects (per the author)"
+    "tools": "Claude Code (named in the hashtags); ElevenLabs for the optional speech, audio and effects (per the author)",
+    "game_category": "Action and adventure"
   },
   {
     "order_index": 347,
@@ -12947,7 +13043,8 @@
         false
       ]
     ],
-    "tools": "Replit; a ThreeJSAssets pack (named in the post)"
+    "tools": "Replit; a ThreeJSAssets pack (named in the post)",
+    "game_category": "Action and adventure"
   },
   {
     "order_index": 348,
@@ -12982,7 +13079,8 @@
         false
       ]
     ],
-    "tools": "Replit; ThreeJSAssets characters and ElevenLabs audio (named in the post)"
+    "tools": "Replit; ThreeJSAssets characters and ElevenLabs audio (named in the post)",
+    "game_category": "Action and adventure"
   },
   {
     "order_index": 349,
@@ -13017,7 +13115,8 @@
         false
       ]
     ],
-    "tools": "three.js WebGPU; Meshy and fal for the skater; a SuperSplat Gaussian-splat scan by tanha (all per the author)"
+    "tools": "three.js WebGPU; Meshy and fal for the skater; a SuperSplat Gaussian-splat scan by tanha (all per the author)",
+    "game_category": "Racing and sports"
   },
   {
     "order_index": 350,
@@ -13057,7 +13156,8 @@
         false
       ]
     ],
-    "tools": "Three.js (named in the first post); Meshy for the assets (per a reply); WebGPU (named on the page)"
+    "tools": "Three.js (named in the first post); Meshy for the assets (per a reply); WebGPU (named on the page)",
+    "game_category": "Racing and sports"
   },
   {
     "order_index": 351,
@@ -13092,7 +13192,8 @@
         false
       ]
     ],
-    "tools": "the AIHubMix API (per the post)"
+    "tools": "the AIHubMix API (per the post)",
+    "game_category": "Worlds and exploration"
   },
   {
     "order_index": 352,
@@ -13127,7 +13228,8 @@
         false
       ]
     ],
-    "tools": "Antigravity (named in the post); Three.js (per a reply); Tone.js for the tile sounds (named on the page)"
+    "tools": "Antigravity (named in the post); Three.js (per a reply); Tone.js for the tile sounds (named on the page)",
+    "game_category": "Puzzles and arcade"
   },
   {
     "order_index": 353,
@@ -13162,7 +13264,8 @@
         false
       ]
     ],
-    "tools": "Cursor (named in the post); Colyseus, Blender (headless), GPT Images 2.5, WebGPU and Wasm (per replies); Tripo or Meshy (named in a reply on how to make such models)"
+    "tools": "Cursor (named in the post); Colyseus, Blender (headless), GPT Images 2.5, WebGPU and Wasm (per replies); Tripo or Meshy (named in a reply on how to make such models)",
+    "game_category": "Action and adventure"
   },
   {
     "order_index": 354,
@@ -13197,7 +13300,8 @@
         false
       ]
     ],
-    "tools": "Devin (named in the post)"
+    "tools": "Devin (named in the post)",
+    "game_category": "Worlds and exploration"
   },
   {
     "order_index": 355,
@@ -13252,7 +13356,8 @@
         false
       ]
     ],
-    "tools": "Pi, run through GitHub Copilot (per the bench page)"
+    "tools": "Pi, run through GitHub Copilot (per the bench page)",
+    "game_category": "Worlds and exploration"
   },
   {
     "order_index": 356,
@@ -13287,7 +13392,8 @@
         false
       ]
     ],
-    "tools": "a Claude artifact (one HTML page); no engine named by the author"
+    "tools": "a Claude artifact (one HTML page); no engine named by the author",
+    "game_category": "Action and adventure"
   },
   {
     "order_index": 357,
@@ -13322,7 +13428,8 @@
         false
       ]
     ],
-    "tools": "three.js (from the page's script); fal for the assets (per the post)"
+    "tools": "three.js (from the page's script); fal for the assets (per the post)",
+    "game_category": "Strategy and simulation"
   },
   {
     "order_index": 358,
@@ -13362,7 +13469,8 @@
         false
       ]
     ],
-    "tools": "Perplexity's multi-agent effort mode (per the post); three.js (from the page's script)"
+    "tools": "Perplexity's multi-agent effort mode (per the post); three.js (from the page's script)",
+    "game_category": "Action and adventure"
   },
   {
     "order_index": 359,
@@ -13397,7 +13505,8 @@
         false
       ]
     ],
-    "tools": "Spawn, the author's company (per the profile); Midjourney pictures as references (per the post)"
+    "tools": "Spawn, the author's company (per the profile); Midjourney pictures as references (per the post)",
+    "game_category": "Worlds and exploration"
   },
   {
     "order_index": 360,
@@ -13432,7 +13541,8 @@
         false
       ]
     ],
-    "tools": "Spawn 7 (named in the post)"
+    "tools": "Spawn 7 (named in the post)",
+    "game_category": "Action and adventure"
   },
   {
     "order_index": 361,
@@ -13477,7 +13587,8 @@
         false
       ]
     ],
-    "tools": "TypeScript and three.js (per the post)"
+    "tools": "TypeScript and three.js (per the post)",
+    "game_category": "Action and adventure"
   },
   {
     "order_index": 362,
@@ -13512,7 +13623,8 @@
         false
       ]
     ],
-    "tools": "Unity and Blender (per the post); a Unity WebGL build (per the page)"
+    "tools": "Unity and Blender (per the post); a Unity WebGL build (per the page)",
+    "game_category": "Action and adventure"
   },
   {
     "order_index": 363,
@@ -13547,7 +13659,8 @@
         false
       ]
     ],
-    "tools": "three.js and WebGPU (per the post)"
+    "tools": "three.js and WebGPU (per the post)",
+    "game_category": "Worlds and exploration"
   },
   {
     "order_index": 364,
@@ -13582,7 +13695,8 @@
         false
       ]
     ],
-    "tools": "three.js; Tripo3D; Poly Haven CC0 materials (per the page's credits)"
+    "tools": "three.js; Tripo3D; Poly Haven CC0 materials (per the page's credits)",
+    "game_category": "Worlds and exploration"
   },
   {
     "order_index": 365,
@@ -13617,7 +13731,8 @@
         false
       ]
     ],
-    "tools": "CC0 scans and panoramas for textures and lighting (per the post)"
+    "tools": "CC0 scans and panoramas for textures and lighting (per the post)",
+    "game_category": "Action and adventure"
   },
   {
     "order_index": 366,
@@ -13652,7 +13767,8 @@
         false
       ]
     ],
-    "tools": "Spawn (the page says the game was \"made by @mattshumer in conversation with Savi\")"
+    "tools": "Spawn (the page says the game was \"made by @mattshumer in conversation with Savi\")",
+    "game_category": "Action and adventure"
   },
   {
     "order_index": 367,
@@ -13687,7 +13803,8 @@
         false
       ]
     ],
-    "tools": ""
+    "tools": "",
+    "game_category": "Action and adventure"
   },
   {
     "order_index": 368,
@@ -13722,7 +13839,8 @@
         false
       ]
     ],
-    "tools": ""
+    "tools": "",
+    "game_category": "Worlds and exploration"
   },
   {
     "order_index": 369,
@@ -13757,7 +13875,8 @@
         false
       ]
     ],
-    "tools": ""
+    "tools": "",
+    "game_category": "Strategy and simulation"
   },
   {
     "order_index": 370,
@@ -13792,7 +13911,8 @@
         false
       ]
     ],
-    "tools": ""
+    "tools": "",
+    "game_category": "Action and adventure"
   },
   {
     "order_index": 371,
@@ -13827,7 +13947,8 @@
         false
       ]
     ],
-    "tools": "three.js and Blender (per the post)"
+    "tools": "three.js and Blender (per the post)",
+    "game_category": "Action and adventure"
   },
   {
     "order_index": 372,
@@ -13862,7 +13983,8 @@
         false
       ]
     ],
-    "tools": "Blender, driven by Python scripts, and three.js (per the post)"
+    "tools": "Blender, driven by Python scripts, and three.js (per the post)",
+    "game_category": "Action and adventure"
   },
   {
     "order_index": 373,
@@ -13897,7 +14019,8 @@
         false
       ]
     ],
-    "tools": ""
+    "tools": "",
+    "game_category": "Worlds and exploration"
   },
   {
     "order_index": 374,
@@ -13932,7 +14055,8 @@
         false
       ]
     ],
-    "tools": "three.js, with the author's own three.js skills (per the post and replies)"
+    "tools": "three.js, with the author's own three.js skills (per the post and replies)",
+    "game_category": "Action and adventure"
   },
   {
     "order_index": 375,
@@ -13967,7 +14091,8 @@
         false
       ]
     ],
-    "tools": "Rust compiled to WebAssembly for the destruction physics (per the post and the page's loader script)"
+    "tools": "Rust compiled to WebAssembly for the destruction physics (per the post and the page's loader script)",
+    "game_category": "Action and adventure"
   },
   {
     "order_index": 376,
@@ -14002,7 +14127,8 @@
         false
       ]
     ],
-    "tools": "Three.js and ChatGPT Sites (named in the prompt)"
+    "tools": "Three.js and ChatGPT Sites (named in the prompt)",
+    "game_category": "Strategy and simulation"
   },
   {
     "order_index": 377,
@@ -14037,7 +14163,8 @@
         false
       ]
     ],
-    "tools": "sub-agents in Dots rather than Codex (the author's reply); Poly Haven textures (the page's credits)"
+    "tools": "sub-agents in Dots rather than Codex (the author's reply); Poly Haven textures (the page's credits)",
+    "game_category": "Worlds and exploration"
   },
   {
     "order_index": 378,
@@ -14072,7 +14199,8 @@
         false
       ]
     ],
-    "tools": ""
+    "tools": "",
+    "game_category": "Racing and sports"
   },
   {
     "order_index": 379,
@@ -14107,7 +14235,8 @@
         false
       ]
     ],
-    "tools": "Godot 4.8, ChatGPT and Codex; OpenAI image generation for the art (per the post and the page's credits)"
+    "tools": "Godot 4.8, ChatGPT and Codex; OpenAI image generation for the art (per the post and the page's credits)",
+    "game_category": "Puzzles and arcade"
   },
   {
     "order_index": 380,
@@ -14142,7 +14271,8 @@
         false
       ]
     ],
-    "tools": "ChatGPT Sites (the post says \"a Sites\")"
+    "tools": "ChatGPT Sites (the post says \"a Sites\")",
+    "game_category": "Racing and sports"
   },
   {
     "order_index": 381,
@@ -14177,7 +14307,8 @@
         false
       ]
     ],
-    "tools": ""
+    "tools": "",
+    "game_category": "Racing and sports"
   },
   {
     "order_index": 382,
@@ -14212,7 +14343,8 @@
         false
       ]
     ],
-    "tools": ""
+    "tools": "",
+    "game_category": "Action and adventure"
   },
   {
     "order_index": 383,
@@ -14247,7 +14379,8 @@
         false
       ]
     ],
-    "tools": ""
+    "tools": "",
+    "game_category": "Racing and sports"
   },
   {
     "order_index": 384,
@@ -14282,7 +14415,8 @@
         false
       ]
     ],
-    "tools": "Codex (per the post)"
+    "tools": "Codex (per the post)",
+    "game_category": "Action and adventure"
   },
   {
     "order_index": 385,
@@ -14317,7 +14451,8 @@
         false
       ]
     ],
-    "tools": ""
+    "tools": "",
+    "game_category": "Strategy and simulation"
   },
   {
     "order_index": 386,
@@ -14352,7 +14487,8 @@
         false
       ]
     ],
-    "tools": ""
+    "tools": "",
+    "game_category": "Racing and sports"
   },
   {
     "order_index": 387,
@@ -14387,7 +14523,8 @@
         false
       ]
     ],
-    "tools": ""
+    "tools": "",
+    "game_category": "Action and adventure"
   },
   {
     "order_index": 388,
@@ -14422,7 +14559,8 @@
         false
       ]
     ],
-    "tools": "three.js r180; CC0 assets from Poly Haven and Freesound (per the page)"
+    "tools": "three.js r180; CC0 assets from Poly Haven and Freesound (per the page)",
+    "game_category": "Worlds and exploration"
   },
   {
     "order_index": 389,
@@ -14457,7 +14595,8 @@
         false
       ]
     ],
-    "tools": "the Responses API with a clock tool; three.js r159 from a CDN (per the article and the page)"
+    "tools": "the Responses API with a clock tool; three.js r159 from a CDN (per the article and the page)",
+    "game_category": "Action and adventure"
   },
   {
     "order_index": 390,
@@ -14492,7 +14631,8 @@
         false
       ]
     ],
-    "tools": "three.js r170; a CC BY 4.0 Ferrari 458 Italia model from the three.js examples; CC0 environment and road from Poly Haven (per the page)"
+    "tools": "three.js r170; a CC BY 4.0 Ferrari 458 Italia model from the three.js examples; CC0 environment and road from Poly Haven (per the page)",
+    "game_category": "Racing and sports"
   },
   {
     "order_index": 391,
@@ -14527,7 +14667,8 @@
         false
       ]
     ],
-    "tools": ""
+    "tools": "",
+    "game_category": "Puzzles and arcade"
   },
   {
     "order_index": 392,
@@ -14562,7 +14703,8 @@
         false
       ]
     ],
-    "tools": ""
+    "tools": "",
+    "game_category": "Strategy and simulation"
   },
   {
     "order_index": 393,
@@ -14597,7 +14739,8 @@
         false
       ]
     ],
-    "tools": ""
+    "tools": "",
+    "game_category": "Racing and sports"
   },
   {
     "order_index": 394,
@@ -14632,7 +14775,8 @@
         false
       ]
     ],
-    "tools": ""
+    "tools": "",
+    "game_category": "Action and adventure"
   },
   {
     "order_index": 395,
@@ -14667,7 +14811,8 @@
         false
       ]
     ],
-    "tools": "WebGPU with WGSL shaders; the author's Pelagia splat engine (per the post)"
+    "tools": "WebGPU with WGSL shaders; the author's Pelagia splat engine (per the post)",
+    "game_category": "Worlds and exploration"
   },
   {
     "order_index": 396,
@@ -14702,7 +14847,8 @@
         false
       ]
     ],
-    "tools": ""
+    "tools": "",
+    "game_category": "Worlds and exploration"
   },
   {
     "order_index": 397,
@@ -14737,7 +14883,8 @@
         false
       ]
     ],
-    "tools": "Codex"
+    "tools": "Codex",
+    "game_category": "Strategy and simulation"
   },
   {
     "order_index": 398,
@@ -14772,7 +14919,8 @@
         false
       ]
     ],
-    "tools": "Three.js"
+    "tools": "Three.js",
+    "game_category": "Puzzles and arcade"
   },
   {
     "order_index": 399,
@@ -14807,7 +14955,8 @@
         false
       ]
     ],
-    "tools": "Unreal Engine"
+    "tools": "Unreal Engine",
+    "game_category": "Worlds and exploration"
   },
   {
     "order_index": 400,
@@ -14842,7 +14991,8 @@
         false
       ]
     ],
-    "tools": "Blender"
+    "tools": "Blender",
+    "game_category": "Game assets and animation"
   },
   {
     "order_index": 401,
@@ -14877,7 +15027,8 @@
         false
       ]
     ],
-    "tools": "not stated"
+    "tools": "not stated",
+    "game_category": "Action and adventure"
   },
   {
     "order_index": 402,
@@ -14912,7 +15063,8 @@
         false
       ]
     ],
-    "tools": "Roblox; custom skill"
+    "tools": "Roblox; custom skill",
+    "game_category": "Racing and sports"
   },
   {
     "order_index": 403,
@@ -14952,7 +15104,8 @@
         false
       ]
     ],
-    "tools": "Codex visible in the video; no creation tool named in the post"
+    "tools": "Codex visible in the video; no creation tool named in the post",
+    "game_category": "Worlds and exploration"
   },
   {
     "order_index": 404,
@@ -14987,7 +15140,8 @@
         false
       ]
     ],
-    "tools": "ChatGPT (Chat and Work); Blender; Unity/FBX in the prompt"
+    "tools": "ChatGPT (Chat and Work); Blender; Unity/FBX in the prompt",
+    "game_category": "Game assets and animation"
   },
   {
     "order_index": 405,
@@ -15022,7 +15176,8 @@
         false
       ]
     ],
-    "tools": "Codex; img2threejs skill"
+    "tools": "Codex; img2threejs skill",
+    "game_category": "Worlds and exploration"
   },
   {
     "order_index": 406,
@@ -15057,7 +15212,8 @@
         false
       ]
     ],
-    "tools": "Voice prompts; no engine named"
+    "tools": "Voice prompts; no engine named",
+    "game_category": "Action and adventure"
   },
   {
     "order_index": 407,
@@ -15092,7 +15248,8 @@
         false
       ]
     ],
-    "tools": "Unity; Unity skills; Unity CLI; Codex; computer use; Unity Asset Store city assets"
+    "tools": "Unity; Unity skills; Unity CLI; Codex; computer use; Unity Asset Store city assets",
+    "game_category": "Game assets and animation"
   },
   {
     "order_index": 408,
@@ -15127,7 +15284,8 @@
         false
       ]
     ],
-    "tools": "Godot"
+    "tools": "Godot",
+    "game_category": "Action and adventure"
   },
   {
     "order_index": 409,
@@ -15162,7 +15320,8 @@
         false
       ]
     ],
-    "tools": "Blender (named in the original title)"
+    "tools": "Blender (named in the original title)",
+    "game_category": "Action and adventure"
   },
   {
     "order_index": 410,
@@ -15197,7 +15356,8 @@
         false
       ]
     ],
-    "tools": "not stated in the post"
+    "tools": "not stated in the post",
+    "game_category": "Action and adventure"
   },
   {
     "order_index": 411,
@@ -15237,7 +15397,8 @@
         false
       ]
     ],
-    "tools": "Higgsfield"
+    "tools": "Higgsfield",
+    "game_category": "Action and adventure"
   },
   {
     "order_index": 412,
@@ -15277,7 +15438,8 @@
         false
       ]
     ],
-    "tools": "Higgsfield"
+    "tools": "Higgsfield",
+    "game_category": "Action and adventure"
   },
   {
     "order_index": 413,
@@ -15312,7 +15474,8 @@
         false
       ]
     ],
-    "tools": "Higgsfield API"
+    "tools": "Higgsfield API",
+    "game_category": "Racing and sports"
   },
   {
     "order_index": 414,
@@ -15347,7 +15510,8 @@
         false
       ]
     ],
-    "tools": "not stated in the post"
+    "tools": "not stated in the post",
+    "game_category": "Racing and sports"
   },
   {
     "order_index": 415,
@@ -15387,7 +15551,8 @@
         false
       ]
     ],
-    "tools": "Higgsfield"
+    "tools": "Higgsfield",
+    "game_category": "Racing and sports"
   },
   {
     "order_index": 416,
@@ -15427,7 +15592,8 @@
         false
       ]
     ],
-    "tools": "not stated in the post"
+    "tools": "not stated in the post",
+    "game_category": "Action and adventure"
   },
   {
     "order_index": 417,
@@ -15467,7 +15633,8 @@
         false
       ]
     ],
-    "tools": "not stated in the post"
+    "tools": "not stated in the post",
+    "game_category": "Strategy and simulation"
   },
   {
     "order_index": 418,
@@ -15502,7 +15669,8 @@
         false
       ]
     ],
-    "tools": "Blender MCP; Blender"
+    "tools": "Blender MCP; Blender",
+    "game_category": "Game assets and animation"
   },
   {
     "order_index": 419,
@@ -15537,7 +15705,8 @@
         false
       ]
     ],
-    "tools": "Unity; Blender MCP; Blender"
+    "tools": "Unity; Blender MCP; Blender",
+    "game_category": "Strategy and simulation"
   },
   {
     "order_index": 420,
@@ -15577,7 +15746,8 @@
         false
       ]
     ],
-    "tools": "Blender MCP; Unity CLI; Unity; Unreal Engine 5.8 MCP"
+    "tools": "Blender MCP; Unity CLI; Unity; Unreal Engine 5.8 MCP",
+    "game_category": "Worlds and exploration"
   },
   {
     "order_index": 421,
@@ -15622,7 +15792,8 @@
         false
       ]
     ],
-    "tools": "Unreal Engine; Blender; Meshy (earlier assets)"
+    "tools": "Unreal Engine; Blender; Meshy (earlier assets)",
+    "game_category": "Action and adventure"
   },
   {
     "order_index": 422,
@@ -15657,7 +15828,8 @@
         false
       ]
     ],
-    "tools": "Meshy API; Blender MCP; Unity CLI"
+    "tools": "Meshy API; Blender MCP; Unity CLI",
+    "game_category": "Game assets and animation"
   },
   {
     "order_index": 423,
@@ -15692,7 +15864,8 @@
         false
       ]
     ],
-    "tools": "Blender MCP; GPT Images 2.5; Rust; WASM; WebGPU"
+    "tools": "Blender MCP; GPT Images 2.5; Rust; WASM; WebGPU",
+    "game_category": "Action and adventure"
   },
   {
     "order_index": 424,
@@ -15727,7 +15900,8 @@
         false
       ]
     ],
-    "tools": "Unreal Engine; Unreal MCP"
+    "tools": "Unreal Engine; Unreal MCP",
+    "game_category": "Worlds and exploration"
   },
   {
     "order_index": 425,
@@ -15767,7 +15941,8 @@
         false
       ]
     ],
-    "tools": "Tripo P2; Blender MCP; Unity CLI; Unity MCP; Jev"
+    "tools": "Tripo P2; Blender MCP; Unity CLI; Unity MCP; Jev",
+    "game_category": "Strategy and simulation"
   },
   {
     "order_index": 426,
@@ -15802,7 +15977,8 @@
         false
       ]
     ],
-    "tools": "Three.js; Poly Haven models"
+    "tools": "Three.js; Poly Haven models",
+    "game_category": "Racing and sports"
   },
   {
     "order_index": 427,
@@ -15837,7 +16013,8 @@
         false
       ]
     ],
-    "tools": "not stated in the post"
+    "tools": "not stated in the post",
+    "game_category": "Action and adventure"
   },
   {
     "order_index": 428,
@@ -15872,7 +16049,8 @@
         false
       ]
     ],
-    "tools": "Three.js; TSL"
+    "tools": "Three.js; TSL",
+    "game_category": "Worlds and exploration"
   },
   {
     "order_index": 429,
@@ -15907,7 +16085,8 @@
         false
       ]
     ],
-    "tools": "Three.js"
+    "tools": "Three.js",
+    "game_category": "Worlds and exploration"
   },
   {
     "order_index": 430,
@@ -15942,7 +16121,8 @@
         false
       ]
     ],
-    "tools": "Three.js; Blender"
+    "tools": "Three.js; Blender",
+    "game_category": "Strategy and simulation"
   },
   {
     "order_index": 431,
@@ -15977,7 +16157,8 @@
         false
       ]
     ],
-    "tools": "Three.js; Rapier; Blender"
+    "tools": "Three.js; Rapier; Blender",
+    "game_category": "Action and adventure"
   },
   {
     "order_index": 432,
@@ -16012,7 +16193,8 @@
         false
       ]
     ],
-    "tools": "Three.js"
+    "tools": "Three.js",
+    "game_category": "Game assets and animation"
   },
   {
     "order_index": 433,
@@ -16047,7 +16229,8 @@
         false
       ]
     ],
-    "tools": "Claude Code; Unity; Blender; Higgsfield API (3D models, images, music)"
+    "tools": "Claude Code; Unity; Blender; Higgsfield API (3D models, images, music)",
+    "game_category": "Action and adventure"
   },
   {
     "order_index": 434,
@@ -16082,7 +16265,8 @@
         false
       ]
     ],
-    "tools": "Higgsfield MCP (3D models, images, voices, billboard video loops); Tripo (kaiju bodies); fal ai (voices, sound effects, music)"
+    "tools": "Higgsfield MCP (3D models, images, voices, billboard video loops); Tripo (kaiju bodies); fal ai (voices, sound effects, music)",
+    "game_category": "Action and adventure"
   },
   {
     "order_index": 435,
@@ -16117,7 +16301,8 @@
         false
       ]
     ],
-    "tools": "Claude Code; Nano Banana Pro; Tripo P2; Project 0"
+    "tools": "Claude Code; Nano Banana Pro; Tripo P2; Project 0",
+    "game_category": "Action and adventure"
   },
   {
     "order_index": 436,
@@ -16167,7 +16352,8 @@
         false
       ]
     ],
-    "tools": "Unity with a Unity MCP server; Blender and Blender MCP; Tripo P2.0; Seedance 2.5 and MiniMax H3; Mixamo and mocap; MicroSplat; Patina by fal; Gemini 3.1 Flash TTS, Google Lyria 3.5 and Mureka 9.5 (Day 15)"
+    "tools": "Unity with a Unity MCP server; Blender and Blender MCP; Tripo P2.0; Seedance 2.5 and MiniMax H3; Mixamo and mocap; MicroSplat; Patina by fal; Gemini 3.1 Flash TTS, Google Lyria 3.5 and Mureka 9.5 (Day 15)",
+    "game_category": "Strategy and simulation"
   },
   {
     "order_index": 437,
@@ -16202,7 +16388,8 @@
         false
       ]
     ],
-    "tools": "Blender; Spriterrific; GPT Images 2.5 (shown in the clip); WebGPU; WebGL"
+    "tools": "Blender; Spriterrific; GPT Images 2.5 (shown in the clip); WebGPU; WebGL",
+    "game_category": "Strategy and simulation"
   },
   {
     "order_index": 438,
@@ -16237,7 +16424,8 @@
         false
       ]
     ],
-    "tools": "Unity, driven through its command line and plugin (per the replies)"
+    "tools": "Unity, driven through its command line and plugin (per the replies)",
+    "game_category": "Worlds and exploration"
   },
   {
     "order_index": 439,
@@ -16272,7 +16460,8 @@
         false
       ]
     ],
-    "tools": "not stated in the post"
+    "tools": "not stated in the post",
+    "game_category": "Strategy and simulation"
   },
   {
     "order_index": 440,
@@ -16307,7 +16496,8 @@
         false
       ]
     ],
-    "tools": "Roblox Studio; custom environment skill"
+    "tools": "Roblox Studio; custom environment skill",
+    "game_category": "Strategy and simulation"
   },
   {
     "order_index": 441,
@@ -16342,7 +16532,8 @@
         false
       ]
     ],
-    "tools": "custom skill"
+    "tools": "custom skill",
+    "game_category": "Strategy and simulation"
   },
   {
     "order_index": 442,
@@ -16377,7 +16568,8 @@
         false
       ]
     ],
-    "tools": "not stated in the post"
+    "tools": "not stated in the post",
+    "game_category": "Worlds and exploration"
   },
   {
     "order_index": 443,
@@ -16417,7 +16609,8 @@
         false
       ]
     ],
-    "tools": "Unity (named in the later post)"
+    "tools": "Unity (named in the later post)",
+    "game_category": "Action and adventure"
   },
   {
     "order_index": 444,
@@ -16472,7 +16665,8 @@
         false
       ]
     ],
-    "tools": "Unreal Engine; Blender (named in the 2026-09-24 follow-up); Google Earth (for the comparison)"
+    "tools": "Unreal Engine; Blender (named in the 2026-09-24 follow-up); Google Earth (for the comparison)",
+    "game_category": "Puzzles and arcade"
   },
   {
     "order_index": 445,
@@ -16507,7 +16701,8 @@
         false
       ]
     ],
-    "tools": "Metal and Swift (per a reply)"
+    "tools": "Metal and Swift (per a reply)",
+    "game_category": "Strategy and simulation"
   },
   {
     "order_index": 446,
@@ -16697,7 +16892,8 @@
         false
       ]
     ],
-    "tools": "Blender (the blockout); fal for FLUX 3 Klein and Fibo 2; Vite and Playwright (per the repository)"
+    "tools": "Blender (the blockout); fal for FLUX 3 Klein and Fibo 2; Vite and Playwright (per the repository)",
+    "game_category": "Game assets and animation"
   },
   {
     "order_index": 451,
@@ -16737,7 +16933,8 @@
         false
       ]
     ],
-    "tools": "Claude Code in headless mode; agent-browser with Chrome for screenshots; OfflineAudioContext for sound checks; three.js (per the article and the README)"
+    "tools": "Claude Code in headless mode; agent-browser with Chrome for screenshots; OfflineAudioContext for sound checks; three.js (per the article and the README)",
+    "game_category": "Game assets and animation"
   },
   {
     "order_index": 452,
@@ -16807,7 +17004,8 @@
         false
       ]
     ],
-    "tools": "Codex; ImageGen; Blender; Godot 4 (per the posts and the README)"
+    "tools": "Codex; ImageGen; Blender; Godot 4 (per the posts and the README)",
+    "game_category": "Game assets and animation"
   },
   {
     "order_index": 454,
@@ -16892,7 +17090,8 @@
         false
       ]
     ],
-    "tools": "three.js (per the posts and the README)"
+    "tools": "three.js (per the posts and the README)",
+    "game_category": "Game assets and animation"
   },
   {
     "order_index": 456,
@@ -21937,7 +22136,8 @@
         false
       ]
     ],
-    "tools": "Claude Code; FreeCAD; FreeCAD MCP"
+    "tools": "Claude Code; FreeCAD; FreeCAD MCP",
+    "game_category": "Game assets and animation"
   },
   {
     "order_index": 599,
@@ -26557,7 +26757,8 @@
         false
       ]
     ],
-    "tools": "MuJoCo"
+    "tools": "MuJoCo",
+    "game_category": "Action and adventure"
   },
   {
     "order_index": 722,
@@ -28062,7 +28263,8 @@
         false
       ]
     ],
-    "tools": ""
+    "tools": "",
+    "game_category": "Strategy and simulation"
   },
   {
     "order_index": 763,
@@ -28672,7 +28874,8 @@
         false
       ]
     ],
-    "tools": "MuJoCo; the D1, a two-arm mobile manipulator (simulation); Stockfish (for the analysis)"
+    "tools": "MuJoCo; the D1, a two-arm mobile manipulator (simulation); Stockfish (for the analysis)",
+    "game_category": "Strategy and simulation"
   },
   {
     "order_index": 779,
@@ -29482,7 +29685,8 @@
         false
       ]
     ],
-    "tools": ""
+    "tools": "",
+    "game_category": "Racing and sports"
   },
   {
     "order_index": 800,
@@ -29977,7 +30181,8 @@
         false
       ]
     ],
-    "tools": "Three.js; WebGPU; Blender (Impala)"
+    "tools": "Three.js; WebGPU; Blender (Impala)",
+    "game_category": "Game assets and animation"
   },
   {
     "order_index": 812,
@@ -30692,7 +30897,8 @@
         false
       ]
     ],
-    "tools": "Tripo P2.0; Seedance; Blender; Unity"
+    "tools": "Tripo P2.0; Seedance; Blender; Unity",
+    "game_category": "Game assets and animation"
   },
   {
     "order_index": 832,
@@ -30882,7 +31088,8 @@
         false
       ]
     ],
-    "tools": "Blender"
+    "tools": "Blender",
+    "game_category": "Game assets and animation"
   },
   {
     "order_index": 837,
@@ -30987,7 +31194,8 @@
         false
       ]
     ],
-    "tools": "Tripo P2; Odyssey 3 (motion reference); Claude Code; Blender MCP; Blender"
+    "tools": "Tripo P2; Odyssey 3 (motion reference); Claude Code; Blender MCP; Blender",
+    "game_category": "Game assets and animation"
   },
   {
     "order_index": 840,
@@ -31997,7 +32205,8 @@
         false
       ]
     ],
-    "tools": "the Gemini chat with Canvas (per the post and the prompt); Three.js r128 (per the page)"
+    "tools": "the Gemini chat with Canvas (per the post and the prompt); Three.js r128 (per the page)",
+    "game_category": "Game assets and animation"
   },
   {
     "order_index": 866,
@@ -32502,7 +32711,8 @@
         false
       ]
     ],
-    "tools": "not stated in the post"
+    "tools": "not stated in the post",
+    "game_category": "Game assets and animation"
   },
   {
     "order_index": 880,
@@ -33432,7 +33642,8 @@
         false
       ]
     ],
-    "tools": "Three.js; WebGPU"
+    "tools": "Three.js; WebGPU",
+    "game_category": "Puzzles and arcade"
   },
   {
     "order_index": 906,
@@ -33572,7 +33783,8 @@
         false
       ]
     ],
-    "tools": "Effekseer; Godot; Blender (for some of the earlier effects)"
+    "tools": "Effekseer; Godot; Blender (for some of the earlier effects)",
+    "game_category": "Game assets and animation"
   },
   {
     "order_index": 910,
@@ -33642,7 +33854,8 @@
         false
       ]
     ],
-    "tools": "Replit (named in the posts); Three.js WebGPU (per the README)"
+    "tools": "Replit (named in the posts); Three.js WebGPU (per the README)",
+    "game_category": "Game assets and animation"
   },
   {
     "order_index": 912,
@@ -34607,7 +34820,8 @@
         false
       ]
     ],
-    "tools": "Antigravity for the Argon run (per the clip and the page); Three.js r128 and a Web Audio synth in Argon's world (per the page's \"Under the hood\" table)"
+    "tools": "Antigravity for the Argon run (per the clip and the page); Three.js r128 and a Web Audio synth in Argon's world (per the page's \"Under the hood\" table)",
+    "game_category": "Puzzles and arcade"
   },
   {
     "order_index": 934,
@@ -35842,7 +36056,8 @@
         false
       ]
     ],
-    "tools": "Hopper, Ghidra, IDA or Kuna for native analysis"
+    "tools": "Hopper, Ghidra, IDA or Kuna for native analysis",
+    "game_category": "Reverse engineering"
   },
   {
     "order_index": 968,
@@ -35877,7 +36092,8 @@
         false
       ]
     ],
-    "tools": "Claude; Rust; Ghidra 12.2 headless as the baseline"
+    "tools": "Claude; Rust; Ghidra 12.2 headless as the baseline",
+    "game_category": "Reverse engineering"
   },
   {
     "order_index": 969,
@@ -36192,7 +36408,8 @@
         false
       ]
     ],
-    "tools": "Codex; decomp.dev"
+    "tools": "Codex; decomp.dev",
+    "game_category": "Reverse engineering"
   },
   {
     "order_index": 977,
@@ -36227,7 +36444,8 @@
         false
       ]
     ],
-    "tools": "REA; Ghidra with Ghidra-Switch-Loader; ssbu-recomp"
+    "tools": "REA; Ghidra with Ghidra-Switch-Loader; ssbu-recomp",
+    "game_category": "Reverse engineering"
   },
   {
     "order_index": 978,
@@ -36262,7 +36480,8 @@
         false
       ]
     ],
-    "tools": "Luma3DS plugin loader"
+    "tools": "Luma3DS plugin loader",
+    "game_category": "Reverse engineering"
   },
   {
     "order_index": 979,
@@ -36307,7 +36526,8 @@
         false
       ]
     ],
-    "tools": "WiiCompiled's translator and runtime; Aurora for GX rendering and Dawn for WebGPU; Dolphin as a reference for Wii hardware behaviour (per the README)"
+    "tools": "WiiCompiled's translator and runtime; Aurora for GX rendering and Dawn for WebGPU; Dolphin as a reference for Wii hardware behaviour (per the README)",
+    "game_category": "Reverse engineering"
   },
   {
     "order_index": 980,
@@ -37832,7 +38052,8 @@
         false
       ]
     ],
-    "tools": ""
+    "tools": "",
+    "game_category": "Music and sound"
   },
   {
     "order_index": 1023,
@@ -38997,7 +39218,8 @@
         false
       ]
     ],
-    "tools": ""
+    "tools": "",
+    "game_category": "Music and sound"
   },
   {
     "order_index": 1056,
@@ -39207,7 +39429,8 @@
         false
       ]
     ],
-    "tools": "Three.js and WebGL (per the post)"
+    "tools": "Three.js and WebGL (per the post)",
+    "game_category": "Music and sound"
   },
   {
     "order_index": 1062,

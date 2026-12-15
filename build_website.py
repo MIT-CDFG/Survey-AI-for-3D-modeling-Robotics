@@ -952,6 +952,7 @@ def get_gallery_items(cases, readme_text=None):
                     "tools": tools_name
                 })
 
+    tag_game_cases(items)
     # Curated order preserved: "README 里每个小节的顺序已经是按档位排好的，网站照原顺序展示即可。"
     # DO NOT sort globally by rank_num.
     try:
@@ -1795,6 +1796,62 @@ def convert_paper_html(bib_urls=None):
     out = resolve_latex_refs(out)
     return out
 
+# Games is a collection across the paper's six domains. Each case gets one
+# browsing category based on the work shown, regardless of its evidence rank.
+# Using a game engine or mentioning someone else's game is not enough.
+GAME_CATEGORIES = {
+    "Action and adventure": """
+        M04 M26 M68 M79 M80 M88 M103 M109 M169 M225 M228 M230 M232 M233 M302
+        M303 M305 M307 M316 M320 M351 M357 M358 M360 M361 M362 M363 M367 M368
+        M369 M376 M384 M385 M399 M424 M426 M430 M433 M437 M439 M440 M441 M471
+        M473 M474 M475 M476 M479 M480 M481 M483 M484 M491 M493 M503 M505 M510
+        M515 M518 R110 X12 X13 X22 X37 X47 X67
+    """,
+    "Racing and sports": """
+        M25 M34 M92 M95 M231 M264 M304 M353 M354 M359 M364 M365 M366 M370 M374
+        M382 M391 M435 M487 M489 M490 M492 M495 M506 M509 M516 M517 M562
+        R149 X21 X61 X64 X66
+    """,
+    "Strategy and simulation": """
+        M23 M110 M154 M155 M173 M226 M234 M306 M309 M313 M315 M319 M321 M322 M323
+        M383 M386 M387 M423 M431 M432 M453 M457 M458 M470 M478 M485 M494 M508 M548 M564
+        R122 R143 X46
+    """,
+    "Puzzles and arcade": """
+        M27 M186 M310 M311 M355 M380 M436 M445 M469 M488 M507 M546 M565
+        A17 X01 X16 X38 X53
+    """,
+    "Worlds and exploration": """
+        M13 M24 M38 M51 M57 M67 M108 M185 M227 M235 M291 M308 M312 M314 M317
+        M318 M324 M326 M350 M352 M377 M408 M422 M425 M434 M438 M442 M444 M447
+        M464 M472 M477 M482 M486 M504 M547 M563 X45 X50 X52 X70
+    """,
+    "Game assets and animation": """
+        M19 M41 M69 M184 M215 M229 M299 M300 M325 M420 M427 M429 M496
+        I26 A18 A22 A32 A51 A52 A67 A70 X30
+    """,
+    "Music and sound": "S38 S81 S111",
+    "Reverse engineering": "E01 E08 E09 E10 E11 E13",
+}
+
+
+def tag_game_cases(items):
+    """Give new cases in game-specific sections a place until the next review."""
+    by_id = {item["id"]: item for item in items}
+    for category, ids in GAME_CATEGORIES.items():
+        for cid in ids.split():
+            if cid not in by_id:
+                raise ValueError(f"Unknown case {cid} in Games")
+            if "game_category" in by_id[cid]:
+                raise ValueError(f"Duplicate case {cid} in Games")
+            by_id[cid]["game_category"] = category
+    for item in items:
+        if item["subsection"] == "3D games and engines":
+            item.setdefault("game_category", "Reverse engineering")
+        elif item["subsection"] == "Game assets and playable worlds":
+            item.setdefault("game_category", "Other games and worlds")
+
+
 DOMAINS_CONFIG = [
     {
         "id": "3d",
@@ -2383,8 +2440,14 @@ def render_tile_html(item, stack_id=""):
 
     search_blob = " ".join(str(v) for v in [
         item['id'], all_authors, item['platform'], sub_text, item['title'], item['desc'],
+        'games ' + item['game_category'] if 'game_category' in item else '',
         item.get('model', ''), item.get('tools', '')] if v).lower()
 
+    game_attr = ""
+    if "game_category" in item:
+        game_attr = f' data-game-category="{html_escape(item["game_category"])}"'
+        if demo_url:
+            game_attr += ' data-has-demo="1"'
     stack_attr = f' data-stack="{stack_id}"' if stack_id else ""
     co_class = " has-coauthors" if item.get("coauthors") else ""
     labels = item.get("model_labels") or model_labels(item.get("model", ""), item["id"])
@@ -2393,7 +2456,7 @@ def render_tile_html(item, stack_id=""):
                    f' data-vendors="{"|".join(sorted({l[1] for l in labels}))}"'
                    + (' data-newest="1"' if any(l[0] == NEWEST_MODEL for l in labels) else ""))
     return f"""
-    <div class="gallery-tile {domain_class} {rank_class}{co_class}" data-domain="{item['domain']}" data-rank="{item['rank']}" data-rank-num="{item['rank_num']}" data-order="{item['order_index']}" data-id="{item['id']}" data-author="{html_escape(item['author'])}" data-desc="{html_escape(item['title'] + ' ' + item['desc'])}" data-search="{html_escape(search_blob)}"{models_attr}{stack_attr}>
+    <div class="gallery-tile {domain_class} {rank_class}{co_class}" data-domain="{item['domain']}" data-rank="{item['rank']}" data-rank-num="{item['rank_num']}" data-order="{item['order_index']}" data-id="{item['id']}" data-author="{html_escape(item['author'])}" data-desc="{html_escape(item['title'] + ' ' + item['desc'])}" data-search="{html_escape(search_blob)}"{models_attr}{stack_attr}{game_attr}>
       {media_wrap_html}
       <div class="tile-meta">
         {model_chips_html(labels)}
@@ -2436,11 +2499,11 @@ STACK_ICON = ('<svg width="12" height="12" viewBox="0 0 24 24" fill="none" strok
               '<polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>')
 
 
-def render_stack_html(stack_id, members, domain_title):
+def render_stack_html(stack_id, members, domain_title, subsection=None):
     """The stacked card for one author's cases in one subsection (members in archive order)."""
     first = members[0]
     n = len(members)
-    sub_text = first.get("subsection", "")
+    sub_text = subsection or first.get("subsection", "")
     from html import unescape
     author = html_escape(unescape(first["author"]))  # README names may carry entities such as &#124;
     profile = author_profile_url(first)
@@ -2715,7 +2778,31 @@ def tool_section_slug(domain, g_title):
     return ("tools-" if domain == "tools" else domain + "-") + slugify(g_title)
 
 
-def build_gallery_sidebar_html(gallery_items, llm_tools=None, n_suites=None, design_tools=None):
+def game_groups(items):
+    """Project cases into the collection without changing the survey's domain counts."""
+    groups = {category: [] for category in GAME_CATEGORIES}
+    for item in items:
+        category = item.get("game_category")
+        if category:
+            groups.setdefault(category, []).append(item)
+    return {title: rows for title, rows in groups.items() if rows}
+
+
+def game_links(groups, sidebar=False):
+    links = []
+    for title, cases in groups.items():
+        slug = "sub-games-" + slugify(title)
+        label = html_escape(title.replace(" and ", " & "))
+        if sidebar:
+            links.append(f"""<li><a href="#{slug}" class="sidebar-sub-link" data-sub-slug="{slug}" data-domain="games" onclick="handleSidebarJump(event, '{slug}')">
+              <span class="sub-name">{label}</span><span class="sub-cnt" id="badge-{slug}">{len(cases)}</span>
+            </a></li>""")
+        else:
+            links.append(f"""<a href="#{slug}" onclick="handleSidebarJump(event, '{slug}')">{label} <span id="jump-{slug}">{len(cases)}</span></a>""")
+    return "\n".join(links)
+
+
+def build_gallery_sidebar_html(gallery_items, games, llm_tools=None, n_suites=None, design_tools=None):
     grouped = {}
     for item in gallery_items:
         d = item['domain']
@@ -2735,6 +2822,17 @@ def build_gallery_sidebar_html(gallery_items, llm_tools=None, n_suites=None, des
       </a>
       <nav class="sidebar-nav">
     ''')
+
+    sidebar_html.append(f"""
+        <div class="sidebar-domain-group games-nav" id="nav-group-games">
+          <a class="sidebar-domain-head" data-domain="games" href="#domain-games" onclick="browseGames(event)" title="Browse games across the survey">
+            <span>Games</span><span class="games-note">Collection</span>
+            <span class="sidebar-domain-count" id="badge-domain-games">{sum(map(len, games.values()))}</span>
+          </a>
+          <ul class="sidebar-sub-list" hidden>{game_links(games, sidebar=True)}</ul>
+          <a class="games-exit" href="#view-gallery" onclick="leaveGames(event)">← All domains</a>
+        </div>
+    """)
 
     for d_cfg in DOMAINS_CONFIG:
         d_id = d_cfg['id']
@@ -2854,7 +2952,7 @@ def build_gallery_sections_html(gallery_items, llm_tools=None, design_tools=None
     return "\n".join(html)
 
 
-def build_case_sections_html(gallery_items):
+def build_case_sections_html(gallery_items, games=None):
     grouped = {}
     for item in gallery_items:
         d = item['domain']
@@ -2862,7 +2960,12 @@ def build_case_sections_html(gallery_items):
         grouped.setdefault(d, {}).setdefault(sub, []).append(item)
 
     html = []
-    for d_cfg in DOMAINS_CONFIG:
+    configs = DOMAINS_CONFIG
+    if games is not None:
+        grouped = {"games": games}
+        configs = [dict(id="games", title="Games", badge="Collection",
+                        desc="Explore games, worlds and the work behind them. Each case also appears in its original domain.")]
+    for d_cfg in configs:
         d_id = d_cfg['id']
         d_badge = d_cfg['badge']
         d_title = d_cfg['title']
@@ -2878,14 +2981,16 @@ def build_case_sections_html(gallery_items):
               <h3 class="gallery-domain-title">{d_title}</h3>
             </div>
             <span class="domain-count-badge" id="domain-head-cnt-{d_id}">
-              <span class="domain-visible-cnt" id="cnt-domain-{d_id}">{d_total}</span> cases
+              <span class="domain-visible-cnt" id="cnt-domain-{d_id}">{d_total}</span> <span class="domain-count-noun">cases</span>
             </span>
           </div>
           <p class="domain-header-desc">{d_desc}</p>
         ''')
 
+        if games is not None:
+            html.append(f'<nav class="games-jumps" aria-label="Game categories">{game_links(games)}</nav>')
         for sub_title, items in sub_dict.items():
-            slug = slugify(sub_title)
+            slug = ("games-" if games is not None else "") + slugify(sub_title)
             # default order: cases that name the newest model first, then archive order (rank 1, 2, 3)
             items = sorted(items, key=lambda it: (0 if names_newest_model(it) else 1, it["order_index"]))
             # one stack per author with STACK_MIN or more cases here, placed where the
@@ -2904,9 +3009,14 @@ def build_case_sections_html(gallery_items):
             for it in items:
                 sid, members = stack_of.get(it["id"], ("", None))
                 if sid and sid not in emitted:
-                    tiles_html.append(render_stack_html(sid, members, d_cfg.get("short_title", d_title)))
+                    tiles_html.append(render_stack_html(sid, members, d_cfg.get("short_title", d_title),
+                                                        subsection=sub_title))
                     emitted.add(sid)
-                tiles_html.append(render_tile_html(it, stack_id=sid))
+                if games is None:
+                    tiles_html.append(render_tile_html(it, stack_id=sid))
+                else:
+                    # Slots use the original cards, so case IDs and source links stay unique.
+                    tiles_html.append(f'<template data-game-case="{it["id"]}" data-stack="{sid}"></template>')
             html.append(f'''
           <div class="gallery-subsection-block" id="sub-{slug}" data-domain="{d_id}" data-sub-slug="sub-{slug}" data-sub="{sub_title}">
             <div class="gallery-subsection-header">
@@ -3005,7 +3115,12 @@ def build_full_html():
     tools_count = len(all_tools)  # both tool sections; the domain pills count each one
     llm_count, design_count = len(llm_tools), len(design_tools)
     n_suites = sum(count_benchmark_rows(readme_text))
-    gallery_sidebar_html = build_gallery_sidebar_html(gallery_items, llm_tools, n_suites=n_suites, design_tools=design_tools)
+    games = game_groups(gallery_items)
+    game_count = sum(map(len, games.values()))
+    game_demo_count = sum(bool(item["demo_url"]) for group in games.values() for item in group)
+    game_ranks = collections.Counter(item["rank_num"] for group in games.values() for item in group)
+    game_sections_html = build_case_sections_html([], games=games)
+    gallery_sidebar_html = build_gallery_sidebar_html(gallery_items, games, llm_tools, n_suites=n_suites, design_tools=design_tools)
     gallery_sections_html = build_gallery_sections_html(gallery_items, llm_tools, design_tools)
     paper_html = add_intrinsic_image_sizes(convert_paper_html(bib_urls))
     paper_toc_html = build_paper_toc_html(paper_html)
@@ -3314,19 +3429,19 @@ def build_full_html():
             <div class="filter-label">Evidence</div>
             <div class="filter-pills" role="group" aria-label="Filter by evidence rank">
               <button class="filter-pill rank-pill active" aria-pressed="true" data-rank="all" onclick="setRankFilter('all')">
-                All ranks ({total_count:,})
+                <span>All ranks (<span data-games-total="{game_count}">{total_count:,}</span>)</span>
               </button>
               <button class="filter-pill rank-pill pill-r1" aria-pressed="false" data-rank="rank-1" onclick="setRankFilter('rank-1')">
                 <span class="rank-dot dot-r1"></span>
-                <span>Rank 1 · Code ({r1_count})</span>
+                <span>Rank 1 · Code (<span data-games-total="{game_ranks[1]}">{r1_count}</span>)</span>
               </button>
               <button class="filter-pill rank-pill pill-r2" aria-pressed="false" data-rank="rank-2" onclick="setRankFilter('rank-2')">
                 <span class="rank-dot dot-r2"></span>
-                <span>Rank 2 · Interactive ({r2_count})</span>
+                <span>Rank 2 · Interactive (<span data-games-total="{game_ranks[2]}">{r2_count}</span>)</span>
               </button>
               <button class="filter-pill rank-pill pill-r3" aria-pressed="false" data-rank="rank-3" onclick="setRankFilter('rank-3')">
                 <span class="rank-dot dot-r3"></span>
-                <span>Rank 3 · Media only ({r3_count})</span>
+                <span>Rank 3 · Media only (<span data-games-total="{game_ranks[3]}">{r3_count}</span>)</span>
               </button>
             </div>
           </div>
@@ -3340,6 +3455,9 @@ def build_full_html():
               </button>
               <button class="filter-pill domain-pill" aria-pressed="false" data-domain="3d" onclick="setDomainFilter('3d')">
                 3D modeling ({m_count})
+              </button>
+              <button type="button" class="filter-pill domain-pill" aria-pressed="false" data-domain="games" onclick="setDomainFilter('games')" title="Games across all six domains">
+                Games ({game_count})
               </button>
               <button class="filter-pill domain-pill" aria-pressed="false" data-domain="cad" onclick="setDomainFilter('cad')">
                 Design &amp; CAD ({cad_count})
@@ -3364,6 +3482,10 @@ def build_full_html():
               </button>
             </div>
           </div>
+          <div class="games-options" id="games-options" hidden>
+            <label><input type="checkbox" id="games-demos" onchange="applyGalleryFilters()"> Has a demo link (<span id="games-demo-count">{game_demo_count}</span>)</label>
+            <span>Includes Rank 1 cases with demos.</span>
+          </div>
 {model_filter_html}
           <!-- Search Input, Sort Selector & Live Counter Row -->
           <div class="gallery-search-wrap">
@@ -3380,7 +3502,7 @@ def build_full_html():
               </select>
             </div>
             <div class="filter-status-text" aria-live="polite">
-              Showing <strong id="gallery-visible-count">{total_count}</strong> of {total_count} cases<span class="tools-count-text"> · <strong id="gallery-visible-tools">{tools_count}</strong> of {tools_count} tools</span>
+              Showing <strong id="gallery-visible-count">{total_count}</strong> of <span data-games-total="{game_count}">{total_count}</span> cases<span class="tools-count-text"> · <strong id="gallery-visible-tools">{tools_count}</strong> of {tools_count} tools</span>
             </div>
           </div>
         </div>
@@ -3391,6 +3513,7 @@ def build_full_html():
         </div>
 
         <!-- Archival Sections Grouped by Domain and Subsection -->
+        <template id="games-layout">{game_sections_html}</template>
         {gallery_sections_html}
 {model_dock_html}
       </div>
@@ -3536,6 +3659,7 @@ def build_full_html():
       if (!target || !target.classList.contains('view-panel')) return;
       var prev = currentViewId();
       var nextHash = viewId === 'view-stats' && window.benchmarkHash ? window.benchmarkHash() : '#' + viewId;
+      if (viewId === 'view-gallery' && activeDomain === 'games') nextHash = '#domain-games';
       if (updateHash !== false && location.hash !== nextHash) pushHistory(nextHash);
       if (prev !== viewId) viewScroll[prev] = window.pageYOffset;
       document.querySelectorAll('.view-panel').forEach(function(el) {{
@@ -3600,15 +3724,118 @@ def build_full_html():
 
     function setRankFilter(rank) {{
       activeRank = rank;
-      document.querySelectorAll('.filter-pill.rank-pill').forEach(function(p) {{
-        var on = p.getAttribute('data-rank') === rank;
-        p.classList.toggle('active', on);
-        p.setAttribute('aria-pressed', on ? 'true' : 'false');
-      }});
+      syncRankPills();
       applyGalleryFilters();
     }}
 
-    function setDomainFilter(domain) {{
+    function syncRankPills() {{
+      document.querySelectorAll('.filter-pill.rank-pill').forEach(function(p) {{
+        var on = p.getAttribute('data-rank') === activeRank;
+        p.classList.toggle('active', on);
+        p.setAttribute('aria-pressed', on ? 'true' : 'false');
+      }});
+    }}
+
+    // Keep one card per case. When Games is open, its category grids borrow
+    // the original cards so the preview, links and model filters stay intact.
+    var gamesLayout = document.getElementById('games-layout');
+    var gamesSection = gamesLayout.content.firstElementChild;
+    var gameCards;
+    function syncGameModels(enabled) {{
+      // One case can name several models, but each vendor counts it only once.
+      var counts = new Map([['all', gameCards.length]]);
+      gameCards.forEach(function(card) {{
+        function tally(value) {{ if (value) counts.set(value, (counts.get(value) || 0) + 1); }}
+        (card.tile.dataset.models || '').split('|').forEach(tally);
+        (card.tile.dataset.vendors || '').split('|').forEach(function(v) {{ if (v) tally('vendor:' + v); }});
+      }});
+      var list = document.querySelectorAll('.model-pill:not(.model-chosen), #model-dock-select option');
+      list.forEach(function(el) {{
+        var key = el.dataset.model || el.value;
+        var count = counts.get(key) || 0;
+        var label = el.querySelector('span:last-child') || el;
+        if (!label.dataset.original) label.dataset.original = label.textContent.trim();
+        if (el.title && !el.dataset.originalTitle) el.dataset.originalTitle = el.title;
+        label.textContent = enabled ? label.dataset.original.replace(/\\([\\d,]+\\)$/, '(' + count + ')') : label.dataset.original;
+        if (el.dataset.originalTitle) {{
+          el.title = enabled && /^\\d+ cases? names? /.test(el.dataset.originalTitle)
+            ? count + (count === 1 ? ' case names ' : ' cases name ') + key : el.dataset.originalTitle;
+        }}
+        el.hidden = enabled && !count && key !== activeModel;
+      }});
+      document.querySelectorAll('#model-more-panel .model-group, #model-dock-select optgroup').forEach(function(group) {{
+        group.hidden = !group.querySelector('button:not([hidden]), option:not([hidden])');
+      }});
+      var more = document.querySelector('.model-more-text');
+      if (!more.dataset.original) more.dataset.original = more.dataset.open;
+      var total = Array.from(counts.keys()).filter(function(k) {{ return k !== 'all' && !k.startsWith('vendor:'); }}).length;
+      more.dataset.open = enabled ? 'Show all ' + total + ' models' : more.dataset.original;
+      if (document.getElementById('model-more-panel').hidden) more.textContent = more.dataset.open;
+      syncModelPills();
+    }}
+
+
+    function showGames(enabled) {{
+      if (enabled === gamesSection.isConnected) return;
+      if (!gameCards) {{
+        var cards = new Map();
+        document.querySelectorAll('.gallery-domain-section .gallery-tile:not(.tool-tile)').forEach(function(tile) {{
+          cards.set(tile.dataset.id, tile);
+        }});
+        gameCards = Array.from(gamesSection.querySelectorAll('[data-game-case]'), function(slot) {{
+          var tile = cards.get(slot.dataset.gameCase);
+          return {{ tile: tile, home: tile.parentNode, stack: tile.dataset.stack, slot: slot }};
+        }});
+      }}
+      if (enabled) gamesLayout.after(gamesSection);
+      else gamesLayout.content.appendChild(gamesSection);
+      var grids = new Set();
+      gameCards.forEach(function(card) {{
+        var grid = enabled ? card.slot.parentNode : card.home;
+        var stack = enabled ? card.slot.dataset.stack : card.stack;
+        if (stack) card.tile.dataset.stack = stack;
+        else delete card.tile.dataset.stack;
+        grid.appendChild(card.tile);
+        grids.add(grid);
+      }});
+      sortGallery(grids);
+      var nav = document.getElementById('nav-group-games');
+      nav.querySelector('.sidebar-domain-head').setAttribute('aria-current', enabled ? 'true' : 'false');
+      nav.querySelector('ul').hidden = !enabled;
+      nav.classList.toggle('selected', enabled);
+      document.getElementById('games-options').hidden = !enabled;
+      document.querySelectorAll('[data-games-total]').forEach(function(el) {{
+        if (!el.dataset.archiveTotal) el.dataset.archiveTotal = el.textContent;
+        el.textContent = enabled ? el.dataset.gamesTotal : el.dataset.archiveTotal;
+      }});
+      document.querySelector('.tools-count-text').hidden = enabled;
+      syncGameModels(enabled);
+      if (!enabled) document.getElementById('games-demos').checked = false;
+    }}
+
+    function leaveGames(e) {{
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      e.preventDefault();
+      setDomainFilter('all');
+      jumpToGalleryOverview(e);
+    }}
+
+    function browseGames(e) {{
+      if (e && (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey)) return;
+      if (e) e.preventDefault();
+      setDomainFilter('games');
+      if (location.hash !== '#domain-games') pushHistory('#domain-games');
+      var target = gamesSection.style.display === 'none' ? document.querySelector('.gallery-controls-card') : gamesSection;
+      scrollToAnchor(target, false);
+      updateScrollspy();
+    }}
+
+    function setDomainFilter(domain, fromRoute) {{
+      var remember = !fromRoute && domain !== activeDomain && (domain === 'games' || activeDomain === 'games');
+      if (remember) {{
+        pushHistory(domain === 'all' ? '#view-gallery' : '#domain-' + domain);
+      }}
+      showGames(domain === 'games');
       activeDomain = domain;
       document.querySelectorAll('.filter-pill.domain-pill').forEach(function(p) {{
         var on = p.getAttribute('data-domain') === domain;
@@ -3616,6 +3843,7 @@ def build_full_html():
         p.setAttribute('aria-pressed', on ? 'true' : 'false');
       }});
       applyGalleryFilters();
+      if (remember) saveHistoryState();
     }}
 
     function syncModelPills() {{
@@ -3732,16 +3960,23 @@ def build_full_html():
       applyGalleryFilters();
     }}
 
-    function sortGallery() {{
+    function sortGallery(grids) {{
       var sortBy = document.getElementById('gallery-sort').value;
-      document.querySelectorAll('.gallery-tiles-grid').forEach(function(grid) {{
+      (grids || document.querySelectorAll('.gallery-tiles-grid')).forEach(function(grid) {{
         var tiles = Array.from(grid.querySelectorAll('.gallery-tile'));
+        var isGameGrid = gamesSection.contains(grid);
 
         tiles.sort(function(a, b) {{
           if (sortBy === 'newest') {{
             var nA = a.getAttribute('data-newest') === '1' ? 0 : 1;
             var nB = b.getAttribute('data-newest') === '1' ? 0 : 1;
             if (nA !== nB) return nA - nB;
+            if (isGameGrid) {{
+              var rankDiff = Number(a.dataset.rankNum) - Number(b.dataset.rankNum);
+              if (rankDiff) return rankDiff;
+              var demoDiff = Number(b.hasAttribute('data-has-demo')) - Number(a.hasAttribute('data-has-demo'));
+              if (demoDiff) return demoDiff;
+            }}
             return parseInt(a.getAttribute('data-order') || '0', 10) - parseInt(b.getAttribute('data-order') || '0', 10);
           }} else if (sortBy === 'rank') {{
             var rA = parseInt(a.getAttribute('data-rank-num') || '3', 10);
@@ -3770,7 +4005,7 @@ def build_full_html():
           if (first) grid.insertBefore(s, first);
         }});
       }});
-      refreshStacks();
+      if (!grids) refreshStacks();
     }}
 
     // Series stacks: one author's cases in one subsection share a stacked card, which
@@ -4082,9 +4317,12 @@ def build_full_html():
       var toolCount = 0;  // tools are not cases: counted apart
       var subCounts = {{}};
       var domainCounts = {{}};
+      var inGames = activeDomain === 'games';
+      var demosOnly = inGames && document.getElementById('games-demos').checked;
+      var gameCount = 0, demoCount = 0;
 
       tiles.forEach(function(t) {{
-        var d = t.getAttribute('data-domain');
+        var d = t.closest('.gallery-domain-section').dataset.domain;
         var r = t.getAttribute('data-rank');
         var haystack = (t.getAttribute('data-search') ||
           [t.getAttribute('data-id'), t.getAttribute('data-author'), t.getAttribute('data-desc')].join(' ')).toLowerCase();
@@ -4094,7 +4332,12 @@ def build_full_html():
         var matchesSearch = (!q || q.split(/\\s+/).every(function(term) {{ return haystack.indexOf(term) !== -1; }}));
         var matchesModel = tileMatchesModel(t);
 
-        var matches = matchesDomain && matchesRank && matchesSearch && matchesModel;
+        var eligible = matchesRank && matchesSearch && matchesModel;
+        if (eligible && t.hasAttribute('data-game-category')) {{
+          gameCount++;
+          if (t.hasAttribute('data-has-demo')) demoCount++;
+        }}
+        var matches = matchesDomain && eligible && (!demosOnly || t.hasAttribute('data-has-demo'));
         t.setAttribute('data-match', matches ? '1' : '0');
         if (matches) {{
           t.style.display = 'flex';
@@ -4119,6 +4362,12 @@ def build_full_html():
         var count = subCounts[slug] || 0;
         var badge = document.getElementById('cnt-' + slug);
         var sideBadge = document.getElementById('badge-' + slug);
+        if (blockDomain === 'games') {{
+          var jump = document.getElementById('jump-' + slug);
+          jump.textContent = count;
+          jump.parentNode.hidden = !count;
+          sideBadge.closest('li').hidden = !count;
+        }}
 
         if (activeDomain !== 'all' && blockDomain !== activeDomain) {{
           block.style.display = 'none';
@@ -4168,9 +4417,15 @@ def build_full_html():
         }}
 
         if (dBadge) dBadge.innerText = dCount;
+        var countNoun = sec.querySelector('.domain-count-noun');
+        if (countNoun) countNoun.textContent = dCount === 1 ? 'case' : 'cases';
         if (sideDomainBadge) sideDomainBadge.innerText = dCount;
       }});
 
+      var gameNav = document.getElementById('nav-group-games');
+      gameNav.style.display = '';
+      document.getElementById('badge-domain-games').textContent = inGames ? visibleCount : gameCount;
+      document.getElementById('games-demo-count').textContent = demoCount;
       var countEl = document.getElementById('gallery-visible-count');
       if (countEl) {{
         countEl.innerText = visibleCount;
@@ -4187,25 +4442,22 @@ def build_full_html():
       if (emptyEl) emptyEl.hidden = (visibleCount + toolCount) !== 0;
     }}
 
-    function resetGalleryFilters(domain) {{
+    function resetGalleryFilters(domain, fromRoute) {{
+      document.getElementById('games-demos').checked = false;
       var search = document.getElementById('gallery-search');
       if (search) search.value = '';
       activeRank = 'all';
-      document.querySelectorAll('.filter-pill.rank-pill').forEach(function(p) {{
-        var on = p.getAttribute('data-rank') === 'all';
-        p.classList.toggle('active', on);
-        p.setAttribute('aria-pressed', on ? 'true' : 'false');
-      }});
+      syncRankPills();
       activeModel = 'all';
       syncModelPills();
-      setDomainFilter(domain || 'all');
+      setDomainFilter(domain || 'all', fromRoute);
     }}
 
     // Entry points from the paper's archived-case figure panels
     function openArchiveDomain(domain) {{
       pushHistory('#domain-' + domain);
       switchView('view-gallery', false, true);
-      resetGalleryFilters(domain);
+      resetGalleryFilters(domain, true);
       setTimeout(function() {{
         var sec = document.getElementById('domain-' + domain);
         if (!sec) return;
@@ -4218,7 +4470,7 @@ def build_full_html():
       var hash = '#case-' + String(caseId).toLowerCase();
       if (location.hash.toLowerCase() !== hash) pushHistory(hash);
       switchView('view-gallery', false, true);
-      resetGalleryFilters(domain);
+      resetGalleryFilters(domain, true);
       var tile = null;
       document.querySelectorAll('.gallery-domain-section .gallery-tile').forEach(function(t) {{
         if (!tile && (t.getAttribute('data-id') || '').toUpperCase() === String(caseId).toUpperCase()) tile = t;
@@ -4530,7 +4782,8 @@ def build_full_html():
         behavior: scrollBehavior(true)
       }});
 
-      if (location.hash !== '#view-gallery') pushHistory('#view-gallery');
+      var galleryHash = activeDomain === 'games' ? '#domain-games' : '#view-gallery';
+      if (location.hash !== galleryHash) pushHistory(galleryHash);
 
       setTimeout(function() {{
         isManualJumping = false;
@@ -4790,11 +5043,16 @@ def build_full_html():
         return;
       }}
 
+      if (id === 'domain-games' || (id.startsWith('sub-games-') && gamesSection.querySelector('#' + CSS.escape(id)))) {{
+        resetGalleryFilters('games', true);
+      }} else if (activeDomain === 'games' && (id === 'view-gallery' || id.startsWith('domain-') || id.startsWith('sub-'))) {{
+        resetGalleryFilters('all', true);
+      }}
+
       if (/^case-[a-z][0-9]+$/i.test(id)) {{
         var tile = document.querySelector('.gallery-tile[data-id="' + id.slice(5).toUpperCase() + '"]');
         if (tile) {{
-          var group = tile.closest('.gallery-domain-section');
-          openArchiveCase(id.slice(5).toUpperCase(), group ? group.dataset.domain : 'all');
+          openArchiveCase(id.slice(5).toUpperCase(), tile.dataset.domain || 'all');
           return;
         }}
       }}
@@ -4875,6 +5133,11 @@ def build_full_html():
       try {{
         var overlay = history.state && history.state.overlay;
         var st = {{ view: currentViewId(), y: Math.round(window.pageYOffset) }};
+        if (st.view === 'view-gallery') {{
+          st.gallery = {{ domain: activeDomain, rank: activeRank, model: activeModel,
+                         search: document.getElementById('gallery-search').value,
+                         demos: document.getElementById('games-demos').checked }};
+        }}
         if (overlay) st.overlay = overlay;
         history.replaceState(st, '', location.href);
       }} catch (err) {{}}
@@ -4905,6 +5168,16 @@ def build_full_html():
       if (st && st.view) {{
         if (st.view === 'view-stats' && window.applyBenchmarkLocation) window.applyBenchmarkLocation(location.hash);
         if (st.view !== currentViewId()) switchView(st.view, false, true);
+        if (st.gallery) {{
+          var g = st.gallery;
+          document.getElementById('gallery-search').value = g.search;
+          document.getElementById('games-demos').checked = g.demos;
+          activeModel = g.model;
+          syncModelPills();
+          activeRank = g.rank;
+          syncRankPills();
+          setDomainFilter(g.domain, true);
+        }}
         jumpTo(st.y || 0);
         var hid = location.hash.slice(1);
         var hel = hid && document.getElementById(hid);

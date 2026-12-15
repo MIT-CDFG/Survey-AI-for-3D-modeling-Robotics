@@ -322,3 +322,42 @@
   .survey-section-head .section-menu { padding-inline: .58rem; font-size: .81rem; }
   .survey-section-head .panel-section-title { font-size: 1.52rem; }
 }
+
+/* Games connects cases across the six research domains. */
+.model-pill[hidden], .model-group[hidden],
+.games-nav .sidebar-sub-list[hidden], .games-options[hidden], .games-jumps a[hidden] { display: none; }
+.games-nav { border-bottom: 1px solid var(--border-subtle); padding-bottom: .7rem; }
+.games-nav.selected .sidebar-domain-head { color: var(--mit-red); }
+.games-note { margin-left: .5rem; font-size: .72rem; font-weight: 400; color: var(--ink-secondary); }
+.games-nav.selected { border-bottom: 0; padding-bottom: 0; }
+.games-nav:not(.selected) .games-exit, .tools-count-text[hidden] { display: none; }
+.games-exit { font-size: .8rem; padding: .35rem .4rem; font-weight: 600; color: var(--mit-red); }
+.games-nav .sidebar-domain-count { margin-left: auto; }
+.games-options {
+  display: flex; align-items: baseline; flex-wrap: wrap; gap: .2rem .9rem;
+  margin: .65rem 0 0 7.85rem; font: .88rem/1.4 var(--font-sans); color: var(--ink-secondary);
+}
+.games-options label { min-height: 24px; cursor: pointer; font-weight: 600; color: var(--ink-primary); }
+.games-options input { margin: 0 .3rem 0 0; width: 1em; height: 1em; vertical-align: -.12em; accent-color: var(--mit-red); }
+#domain-games .domain-header-desc { margin-bottom: .85rem; }
+.games-jumps {
+  display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: .15rem 1.4rem;
+  font: 600 .91rem/1.32 var(--font-sans);
+}
+.games-jumps a {
+  display: flex; align-items: baseline; gap: .4rem; justify-content: space-between;
+  color: var(--ink-primary); padding: .6rem 0; border-bottom: 1px solid var(--border-subtle); text-decoration: none;
+}
+.games-jumps a:hover, .games-jumps a:focus-visible { color: var(--mit-red); border-color: currentColor; }
+.games-jumps span { font-variant-numeric: tabular-nums; color: var(--mit-red); }
+@media (max-width: 960px) {
+  .games-jumps { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+@media (max-width: 760px) {
+  .games-options { margin-left: 0; }
+  .games-jumps { gap: 0 1rem; font-size: .86rem; }
+  .games-jumps a { align-items: center; min-height: 44px; }
+  #domain-games .gallery-domain-header, #domain-games .gallery-subsection-header { flex-direction: row; align-items: center; padding-inline: 0; }
+  #domain-games .gallery-domain-header { padding-top: 0; }
+  #domain-games .gallery-subsection-badge { flex-shrink: 0; }
+}
