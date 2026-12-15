@@ -1,7 +1,7 @@
 # On the Opportunities and Risks of Frontier Models for 3D Modeling, Computational Design and Robotics
 
 - **Project page:** [https://mit-cdfg.github.io/Survey-AI-for-3D-modeling-Robotics/](https://mit-cdfg.github.io/Survey-AI-for-3D-modeling-Robotics/)
-- **Paper PDF (360 pages, 3.9 MB):** [https://mit-cdfg.github.io/Survey-AI-for-3D-modeling-Robotics/paper.pdf](https://mit-cdfg.github.io/Survey-AI-for-3D-modeling-Robotics/paper.pdf)
+- **Paper PDF (361 pages, 3.9 MB):** [https://mit-cdfg.github.io/Survey-AI-for-3D-modeling-Robotics/paper.pdf](https://mit-cdfg.github.io/Survey-AI-for-3D-modeling-Robotics/paper.pdf)
 - **Paper summary page:** [https://mit-cdfg.github.io/Survey-AI-for-3D-modeling-Robotics/paper.html](https://mit-cdfg.github.io/Survey-AI-for-3D-modeling-Robotics/paper.html)
 - **Case archive (GitHub):** [https://github.com/Frank-ZY-Dou/awesome-ai-3d-modeling-robotics](https://github.com/Frank-ZY-Dou/awesome-ai-3d-modeling-robotics)
 - **Research group:** [Computational Design and Fabrication Group (CDFG), MIT CSAIL](https://cdfg.csail.mit.edu/)
@@ -14,23 +14,23 @@ Computational Design and Fabrication Group (CDFG), MIT CSAIL
 
 ## Abstract
 
-Frontier multimodal models can build editable 3D scenes, generate parametric computer-aided design (CAD) assemblies, and control robots. A successful demonstration rarely reveals how many attempts failed or how much work a person did to correct the result. In this living survey, we group 2526 public posts into 1093 cases in 3D modeling, industrial design and CAD, robot control, animation, reverse engineering, and audio. We compare the evidence from these cases with published evaluations of models including GPT-6 Astra, GPT-6.2 Astra, GPT-6.3 Astra, Claude Opus 5.5, Claude Fable 5.2, and Gemini 4 Argon and Carbon. On 100 FreeCAD tasks, GPT-6 Astra with Codex earned a mean reward of nearly 85 percent but received full credit on only 45 tasks. Even a perfect score leaves open whether the parts will fit after fabrication. In robotics, a controller developed in simulation can run locally without waiting for the model to respond at each step. When a model chooses actions during a task, its success depends in part on the camera views and controls it can use. We document these differences in test conditions and identify where claims about precision, safety, and reliability still lack independent evidence.
+Frontier multimodal models can build editable 3D scenes, generate parametric computer-aided design (CAD) assemblies, and control robots. A successful demonstration rarely reveals how many attempts failed or how much work a person did to correct the result. In this living survey, we group 2527 public posts into 1094 cases in 3D modeling, industrial design and CAD, robot control, animation, reverse engineering, and audio. We compare the evidence from these cases with published evaluations of models including GPT-6 Astra, GPT-6.2 Astra, GPT-6.3 Astra, Claude Opus 5.5, Claude Fable 5.2, and Gemini 4 Argon and Carbon. On 100 FreeCAD tasks, GPT-6 Astra with Codex earned a mean reward of nearly 85 percent but received full credit on only 45 tasks. Even a perfect score leaves open whether the parts will fit after fabrication. In robotics, a controller developed in simulation can run locally without waiting for the model to respond at each step. When a model chooses actions during a task, its success depends in part on the camera views and controls it can use. We document these differences in test conditions and identify where claims about precision, safety, and reliability still lack independent evidence.
 
 ## Explore the survey
 
-- [Read the paper](https://mit-cdfg.github.io/Survey-AI-for-3D-modeling-Robotics/#view-html) online, open the [summary and citation](https://mit-cdfg.github.io/Survey-AI-for-3D-modeling-Robotics/paper.html) or download the [full PDF](https://mit-cdfg.github.io/Survey-AI-for-3D-modeling-Robotics/paper.pdf). The searchable 360-page report (3.9 MB) includes the complete post index in Appendix C.
-- [Browse 1,093 cases](https://mit-cdfg.github.io/Survey-AI-for-3D-modeling-Robotics/#view-gallery) by domain, evidence, model or author. The six domains cover 3D modeling (598), design and CAD (61), robot control (152), animation (156), reverse engineering (13) and audio (113).
+- [Read the paper](https://mit-cdfg.github.io/Survey-AI-for-3D-modeling-Robotics/#view-html) online, open the [summary and citation](https://mit-cdfg.github.io/Survey-AI-for-3D-modeling-Robotics/paper.html) or download the [full PDF](https://mit-cdfg.github.io/Survey-AI-for-3D-modeling-Robotics/paper.pdf). The searchable 361-page report (3.9 MB) includes the complete post index in Appendix C.
+- [Browse 1,094 cases](https://mit-cdfg.github.io/Survey-AI-for-3D-modeling-Robotics/#view-gallery) by domain, evidence, model or author. The six domains cover 3D modeling (598), design and CAD (61), robot control (153), animation (156), reverse engineering (13) and audio (113).
 - [Explore Games](https://mit-cdfg.github.io/Survey-AI-for-3D-modeling-Robotics/#domain-games) by genre or by the work involved, including animation, sound and reverse engineering. Select **Has a demo link** to find interactive projects, including those with public code. Each case keeps its original domain and counts once in the archive.
-- [Compare 164 evaluations](https://mit-cdfg.github.io/Survey-AI-for-3D-modeling-Robotics/#view-stats) across four areas. Search within reported scores, sources and test setups. The [GPT-6.3 filter](https://mit-cdfg.github.io/Survey-AI-for-3D-modeling-Robotics/#benchmarks?model=gpt-6.3) selects 61 entries with a reported outcome for the task. A filtered URL preserves the search and area when shared.
+- [Compare 165 evaluations](https://mit-cdfg.github.io/Survey-AI-for-3D-modeling-Robotics/#view-stats) across four areas. Search within reported scores, sources and test setups. The [GPT-6.3 filter](https://mit-cdfg.github.io/Survey-AI-for-3D-modeling-Robotics/#benchmarks?model=gpt-6.3) selects 61 entries with a reported outcome for the task. A filtered URL preserves the search and area when shared.
 - [Contribute a case, a result or a correction](https://github.com/Frank-ZY-Dou/awesome-ai-3d-modeling-robotics/blob/main/CONTRIBUTING.md) to the companion archive. Link the creator’s original work.
 
-The case archive shows the newest model first in each subsection. The evidence rank distinguishes public implementations (Rank 1, 264 cases), interactive demos (Rank 2, 287 cases) and recorded demonstrations (Rank 3, 542 cases). It measures what readers can inspect. Results may depend on the tools and test setup.
+The case archive shows the newest model first in each subsection. The evidence rank distinguishes public implementations (Rank 1, 265 cases), interactive demos (Rank 2, 287 cases) and recorded demonstrations (Rank 3, 542 cases). It measures what readers can inspect. Results may depend on the tools and test setup.
 
 ## Repository layout
 
 ```text
 .
-├── paper.pdf               # Full survey report PDF (360 pages, 3.9 MB)
+├── paper.pdf               # Full survey report PDF (361 pages, 3.9 MB)
 ├── paper.html              # Lightweight abstract and citation landing page
 ├── index.html              # Interactive survey portal (paper, benchmarks, case archive, PDF viewer)
 ├── sitemap.xml             # Search engine sitemap (portal, summary page, PDF)
