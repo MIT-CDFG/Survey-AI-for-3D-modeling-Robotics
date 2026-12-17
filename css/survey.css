@@ -396,3 +396,20 @@
   #lightbox-modal .modal-actions { gap: .5rem; margin-top: .75rem; }
   #lightbox-modal .modal-notes p { max-height: none; }
 }
+
+/* Avoid laying out the full source table and offscreen cards while reading. */
+.index-full-link { display: inline-block; padding: .6rem 1rem; color: var(--mit-red); }
+.post-index-frame { display: block; width: 100%; height: min(72vh, 54rem); border: 0; }
+#reading-progress { width: 100%; transform: scaleX(0); transform-origin: left; transition: none; }
+@media screen and (max-width: 1200px) {
+  .view-panel { animation: none; }
+  .top-nav-bar { background: #fff; }
+  .top-nav-bar, .tile-badge-id, .tile-badge-rank, .tile-badge-video, .model-dock {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+  .gallery-domain-section :is(.gallery-tile, .gallery-stack) {
+    content-visibility: auto;
+    contain-intrinsic-block-size: auto 340px;
+  }
+}

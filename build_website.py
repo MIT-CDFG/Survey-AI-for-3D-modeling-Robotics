@@ -654,6 +654,62 @@ def build_appendix_c_html(bib_urls, gallery_items=None, intro_html="", caption_h
         """)
 
     tbody = "\n".join(table_rows_html)
+    # Keep the full, linkable index available without making every reader lay
+    # out several thousand table rows before the archive controls respond.
+    index_doc = f"""<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Index of archived posts | MIT CSAIL Living Survey</title>
+  <link rel="stylesheet" href="css/style.css?v=20261213-model-dock">
+  <style>
+    html, body {{ max-width: none; overflow: visible; scroll-padding-top: 0; }}
+    body {{ margin: 0; padding: 0; background: white; }}
+    .academic-table-card {{ margin: 0; border: 0; box-shadow: none; overflow: visible; }}
+    .academic-table-card table.academic-table {{ min-width: 820px; table-layout: fixed; }}
+    @media (max-width: 760px) {{
+      .academic-table-card table.academic-table {{ display: block !important; min-width: 0; }}
+      .post-index-table thead {{ position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }}
+      .post-index-table tbody {{ display: block; }}
+      .post-index-table tbody tr {{
+        display: flex; align-items: center; gap: .4rem; flex-wrap: wrap; padding: .8rem;
+        border-bottom: 1px solid var(--border-line); content-visibility: auto; contain-intrinsic-block-size: auto 155px;
+      }}
+      .post-index-table tbody tr td {{ padding: 0; border: 0; font-size: .83rem; }}
+      .post-index-table tbody tr .post-desc {{ flex-basis: 100%; }}
+    }}
+    .post-index-table th {{ position: sticky; top: 0; z-index: 1; }}
+    .post-index-table td {{ overflow-wrap: anywhere; }}
+  </style>
+</head>
+<body>
+  <main class="academic-table-card" aria-label="Index of archived posts">
+          <table class="academic-table post-index-table">
+            <thead>
+              <tr>
+                <th style="width: 65px;">Case</th>
+                <th style="width: 116px;">Evidence Rank</th>
+                <th style="width: 55px;">Type</th>
+                <th>Post Description / Excerpt</th>
+                <th style="width: 120px;">Author</th>
+                <th style="width: 90px;">Platform</th>
+                <th style="width: 95px;">Date</th>
+                <th style="width: 110px;">Code / Link</th>
+              </tr>
+            </thead>
+            <tbody>
+              {tbody}
+            </tbody>
+          </table>
+  </main>
+</body>
+</html>
+"""
+    index_doc = re.sub(r"(?m)^[ \t]+$", "", index_doc)
+    index_src = "post-index.html?v=" + hashlib.sha256(index_doc.encode()).hexdigest()[:12]
+    with open(os.path.join(WEBSITE_DIR, "post-index.html"), "w", encoding="utf-8") as f:
+        f.write(index_doc)
 
     return f"""
     <section class="appendix-section" id="app:cases">
@@ -678,25 +734,8 @@ def build_appendix_c_html(bib_urls, gallery_items=None, intro_html="", caption_h
 
       <div class="academic-table-card" id="tab:index">
         <div class="table-caption"><strong>Table {LABEL_DATA.get("tab:index", ("Table", "7"))[1]}:</strong> {caption_html}</div>
-        <div class="table-scroll-container">
-          <table class="academic-table post-index-table">
-            <thead>
-              <tr>
-                <th style="width: 65px;">Case</th>
-                <th style="width: 135px;">Evidence Rank</th>
-                <th style="width: 55px;">Type</th>
-                <th>Post Description / Excerpt</th>
-                <th style="width: 150px;">Author</th>
-                <th style="width: 90px;">Platform</th>
-                <th style="width: 95px;">Date</th>
-                <th style="width: 110px;">Code / Link</th>
-              </tr>
-            </thead>
-            <tbody>
-              {tbody}
-            </tbody>
-          </table>
-        </div>
+        <a class="index-full-link" href="{index_src}" target="_blank" rel="noopener">Open all {len(table_rows_html):,} posts in a new tab ↗</a>
+        <iframe class="post-index-frame" title="Archived posts by case and source type" src="{index_src}" loading="lazy"></iframe>
       </div>
     </section>
     """
@@ -2432,7 +2471,7 @@ def render_tile_html(item, stack_id=""):
 
     if item['img_url']:
         media_wrap_html = f"""<div class="tile-img-wrap" role="button" tabindex="0" aria-label="Open preview of {item['id']}" onclick="{onclick_js}">
-        <img src="{item['img_url']}" alt="{item['id']}" loading="lazy"{onerror_attr}>
+        <img src="{item['img_url']}" alt="{item['id']}" loading="lazy" decoding="async"{onerror_attr}>
         <div class="tile-badges-overlay">
           <span class="tile-badge-id">{item['id']}</span>
           <span class="tile-badge-rank {item['rank']}">{item['rank_label']}</span>
@@ -2563,7 +2602,7 @@ def render_stack_html(stack_id, members, domain_title, subsection=None):
         stack_labels = [lab for lab in stack_labels if lab[0] != "Model not named"] or stack_labels
     label = html_escape(f"Open the {n} cases by {plain_author} in {sub_text}")
     return f"""
-    <div class="gallery-stack cat-{first['domain']}" data-stack-id="{stack_id}" data-domain="{first['domain']}" data-domain-title="{html_escape(domain_title)}" data-sub="{html_escape(sub_text)}" data-author-name="{html_escape(plain_author)}" data-author-url="{profile}" data-members="{ids}">
+    <div class="gallery-stack cat-{first['domain']}" data-stack-id="{stack_id}" data-domain="{first['domain']}" data-domain-title="{html_escape(domain_title)}" data-sub="{html_escape(sub_text)}" data-author-name="{html_escape(plain_author)}" data-author-url="{profile}" data-members="{ids}" data-painted="{ids}">
       <span class="stack-sheet stack-sheet-2" aria-hidden="true"></span>
       <span class="stack-sheet stack-sheet-1" aria-hidden="true"></span>
       <div class="stack-front">
@@ -3307,7 +3346,7 @@ def build_full_html():
   <link href="https://fonts.googleapis.com/css2?family=Inconsolata:wght@400;500;600;700&family=Libertinus+Sans:ital,wght@0,400;0,700;1,400&family=Libertinus+Serif:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="css/style.css?v=20261213-model-dock">
-  <link rel="stylesheet" href="css/survey.css?v=20261215b">
+  <link rel="stylesheet" href="css/survey.css?v=20261216a">
   <script src="js/benchmarks.js?v=20261214" defer></script>
   <script src="js/case-notes.js?v=20261215" defer></script>
 </head>
@@ -3670,9 +3709,9 @@ def build_full_html():
     }}
 
     var viewScroll = {{}};
+    var visiblePanel = document.querySelector('.view-panel.active');
     function currentViewId() {{
-      var p = document.querySelector('.view-panel.active');
-      return p ? p.id : 'view-html';
+      return visiblePanel.id;
     }}
 
     function switchView(viewId, updateHash, skipScrollTop) {{
@@ -3683,10 +3722,11 @@ def build_full_html():
       if (viewId === 'view-gallery' && activeDomain === 'games') nextHash = '#domain-games';
       if (updateHash !== false && location.hash !== nextHash) pushHistory(nextHash);
       if (prev !== viewId) viewScroll[prev] = window.pageYOffset;
-      document.querySelectorAll('.view-panel').forEach(function(el) {{
-        el.classList.remove('active');
-      }});
-      target.classList.add('active');
+      if (target !== visiblePanel) {{
+        visiblePanel.classList.remove('active');
+        target.classList.add('active');
+        visiblePanel = target;
+      }}
       if (viewId === 'view-pdf') {{
         var pdfFrame = document.getElementById('paper-pdf-iframe');
         if (pdfFrame && !pdfFrame.getAttribute('src') && pdfFrame.dataset.src) {{
@@ -3816,6 +3856,7 @@ def build_full_html():
         var stack = enabled ? card.slot.dataset.stack : card.stack;
         if (stack) card.tile.dataset.stack = stack;
         else delete card.tile.dataset.stack;
+        card.tile.style.display = card.tile.dataset.match === '0' ? 'none' : '';
         grid.appendChild(card.tile);
         grids.add(grid);
       }});
@@ -3976,8 +4017,10 @@ def build_full_html():
       return list.split('|').indexOf(isVendor ? activeModel.slice(7) : activeModel) !== -1;
     }}
 
+    var searchTimer;
     function searchGallery() {{
-      applyGalleryFilters();
+      clearTimeout(searchTimer);
+      searchTimer = setTimeout(applyGalleryFilters, 110);
     }}
 
     function sortGallery(grids) {{
@@ -4194,10 +4237,15 @@ def build_full_html():
       row.setAttribute('aria-label', 'Models: ' + labels.map(function(l) {{ return l[0]; }}).join(', '));
       row.setAttribute('data-labels', JSON.stringify(labels));
       row.removeAttribute('data-fit-w');
-      fitModelRow(row);
+      if (modelRowObserver) {{
+        modelRowObserver.unobserve(row);
+        if (labels.length > 1) modelRowObserver.observe(row);
+      }} else if (!('IntersectionObserver' in window)) fitModelRow(row);
     }}
     function observeModelRows(root) {{
+      // A single chip always fits or truncates in CSS. Only groups need measuring.
       var rows = (root || document).querySelectorAll('.tile-models');
+      rows = Array.from(rows).filter(function(row) {{ return row.childElementCount > 2; }});
       if (!('IntersectionObserver' in window)) {{
         Array.prototype.forEach.call(rows, fitModelRow);
         return;
@@ -4210,7 +4258,10 @@ def build_full_html():
       Array.prototype.forEach.call(rows, function(r) {{ modelRowObserver.observe(r); }});
     }}
     var modelRowResizeTimer = null;
+    var modelRowWidth = window.innerWidth;
     window.addEventListener('resize', function() {{
+      if (window.innerWidth === modelRowWidth) return;
+      modelRowWidth = window.innerWidth;
       clearTimeout(modelRowResizeTimer);
       modelRowResizeTimer = setTimeout(function() {{
         if (modelRowObserver) modelRowObserver.disconnect();
@@ -4331,7 +4382,9 @@ def build_full_html():
     }}
 
     function applyGalleryFilters() {{
+      clearTimeout(searchTimer);
       var q = (document.getElementById('gallery-search').value || '').toLowerCase().trim();
+      var terms = q ? q.split(/\\s+/) : [];
       var tiles = document.querySelectorAll('.gallery-domain-section .gallery-tile');
       var visibleCount = 0;
       var toolCount = 0;  // tools are not cases: counted apart
@@ -4343,17 +4396,15 @@ def build_full_html():
       var gameCounts = new Map();
 
       tiles.forEach(function(t) {{
-        var d = t.closest('.gallery-domain-section').dataset.domain;
+        var d = inGames && t.hasAttribute('data-game-category') ? 'games' : t.dataset.domain;
         var r = t.getAttribute('data-rank');
-        var haystack = (t.getAttribute('data-search') ||
-          [t.getAttribute('data-id'), t.getAttribute('data-author'), t.getAttribute('data-desc')].join(' ')).toLowerCase();
-
-        var matchesDomain = (activeDomain === 'all' || d === activeDomain);
-        var matchesRank = (activeRank === 'all' || r === activeRank);
-        var matchesSearch = (!q || q.split(/\\s+/).every(function(term) {{ return haystack.indexOf(term) !== -1; }}));
-        var matchesModel = tileMatchesModel(t);
-
-        var eligible = matchesRank && matchesSearch && matchesModel;
+        var matchesDomain = activeDomain === 'all' || d === activeDomain;
+        var eligible = (activeRank === 'all' || r === activeRank) && tileMatchesModel(t);
+        if (eligible && q) {{
+          var haystack = t.getAttribute('data-search') ||
+            [t.dataset.id, t.dataset.author, t.dataset.desc].join(' ').toLowerCase();
+          eligible = terms.every(function(term) {{ return haystack.includes(term); }});
+        }}
         var hasDemo = t.hasAttribute('data-has-demo');
         var matches = matchesDomain && eligible && (!demosOnly || hasDemo);
         if (eligible && t.hasAttribute('data-game-category')) {{
@@ -4364,9 +4415,12 @@ def build_full_html():
             gameCount++;
           }}
         }}
-        t.setAttribute('data-match', matches ? '1' : '0');
+        // A stack decides which one of its members (if any) needs a card.
+        if (matches !== (t.dataset.match !== '0')) {{
+          t.dataset.match = matches ? '1' : '0';
+          if (!t.hasAttribute('data-stack') || !matches) t.style.display = matches ? '' : 'none';
+        }}
         if (matches) {{
-          t.style.display = 'flex';
           if (r === 'tool') toolCount++; else visibleCount++;
           var parentBlock = t.closest('.gallery-subsection-block');
           if (parentBlock) {{
@@ -4374,8 +4428,6 @@ def build_full_html():
             subCounts[slug] = (subCounts[slug] || 0) + 1;
           }}
           domainCounts[d] = (domainCounts[d] || 0) + 1;
-        }} else {{
-          t.style.display = 'none';
         }}
       }});
       // stacked cases still count above; only their cards are folded into the stack
@@ -4502,10 +4554,7 @@ def build_full_html():
       if (location.hash.toLowerCase() !== hash) pushHistory(hash);
       switchView('view-gallery', false, true);
       resetGalleryFilters(domain, true);
-      var tile = null;
-      document.querySelectorAll('.gallery-domain-section .gallery-tile').forEach(function(t) {{
-        if (!tile && (t.getAttribute('data-id') || '').toUpperCase() === String(caseId).toUpperCase()) tile = t;
-      }});
+      var tile = document.querySelector('.gallery-domain-section .gallery-tile[data-id="' + CSS.escape(String(caseId).toUpperCase()) + '"]');
       if (!tile) {{
         openArchiveDomain(domain);
         return;
@@ -4805,21 +4854,14 @@ def build_full_html():
       var el = document.getElementById(targetId);
       if (!el) return;
 
-      var nav = document.querySelector('.top-nav-bar');
-      var navHeight = nav ? nav.offsetHeight : 54;
-      var rect = el.getBoundingClientRect();
-      var targetY = Math.round(rect.top + window.pageYOffset - navHeight - 12);
-      if (targetY < 0) targetY = 0;
-
+      if (location.hash !== '#' + targetId) pushHistory('#' + targetId);
       isManualJumping = true;
       highlightSidebarTarget(targetId);
 
-      window.scrollTo({{
-        top: targetY,
-        behavior: scrollBehavior(true)
-      }});
-
-      if (location.hash !== '#' + targetId) pushHistory('#' + targetId);
+      // A long animated jump can pass hundreds of offscreen cards. Re-align
+      // at the destination after the newly visible grid rows have their size.
+      if (drawerQuery.matches) settleOnAnchor(el);
+      else scrollToAnchor(el, true);
 
       setTimeout(function() {{
         isManualJumping = false;
@@ -4842,10 +4884,8 @@ def build_full_html():
       var ov = document.querySelector('.sidebar-overview-link');
       if (ov) ov.classList.add('active');
 
-      window.scrollTo({{
-        top: targetY,
-        behavior: scrollBehavior(true)
-      }});
+      if (drawerQuery.matches) jumpTo(targetY);
+      else window.scrollTo({{ top: targetY, behavior: scrollBehavior(true) }});
 
       var galleryHash = activeDomain === 'games' ? '#domain-games' : '#view-gallery';
       if (location.hash !== galleryHash) pushHistory(galleryHash);
@@ -4873,10 +4913,16 @@ def build_full_html():
       }}
     }}
 
-    function updateScrollspy() {{
+    var readingProgress = document.getElementById('reading-progress');
+    function updateScrollspy(mode) {{
       scrollspyTicking = false;
+      var distance = document.documentElement.scrollHeight - window.innerHeight;
+      var progress = distance > 0 ? Math.min(1, Math.max(0, window.scrollY / distance)) : 0;
+      readingProgress.style.transform = 'scaleX(' + progress + ')';
       updateContentsFab();
-      if (isManualJumping) return;
+      // On small screens the directory is hidden. Compute its active entry
+      // once when opening the drawer, instead of walking all sections per frame.
+      if (mode !== 'drawer' && (isManualJumping || drawerQuery.matches)) return;
 
       var nav = document.querySelector('.top-nav-bar');
       var navHeight = nav ? nav.offsetHeight : 54;
@@ -5084,11 +5130,16 @@ def build_full_html():
     ['wheel', 'touchstart', 'keydown', 'mousedown'].forEach(function(evt) {{
       window.addEventListener(evt, function() {{ userInteractedSinceRoute = true; }}, {{ passive: true }});
     }});
+    var anchorSequence = 0;
     function settleOnAnchor(el) {{
+      var sequence = ++anchorSequence;
+      var view = visiblePanel;
+      var targetHash = location.hash;
       userInteractedSinceRoute = false;
       [0, 250, 800, 1600].forEach(function(delay) {{
         setTimeout(function() {{
-          if (!userInteractedSinceRoute) scrollToAnchor(el, false);
+          if (!userInteractedSinceRoute && sequence === anchorSequence && view === visiblePanel &&
+              targetHash === location.hash && el.isConnected) scrollToAnchor(el, false);
         }}, delay);
       }});
     }}
@@ -5290,19 +5341,19 @@ def build_full_html():
       if (v === 'view-gallery') return document.getElementById('gallery-toc-sidebar');
       return null;
     }}
+    var contentsFab = document.getElementById('contents-fab');
+    var paperMenu = document.querySelector('#view-html .section-menu');
+    var archiveMenu = document.querySelector('#view-gallery .section-menu');
     function updateContentsFab() {{
-      var fab = document.getElementById('contents-fab');
-      if (!fab) return;
-      var side = activeSidebar();
-      var show = false;
-      if (side && drawerQuery.matches) {{
-        var r = side.getBoundingClientRect();
-        var top = document.querySelector('.view-panel.active .section-menu');
-        show = top && top.offsetWidth ? top.getBoundingClientRect().bottom < 0 : r.bottom < 0 || r.top > window.innerHeight;
-      }}
-      fab.hidden = !show;
+      if (!contentsFab) return;
+      var menu = visiblePanel.id === 'view-html' ? paperMenu :
+        visiblePanel.id === 'view-gallery' ? archiveMenu : null;
+      var show = drawerQuery.matches && menu && menu.getBoundingClientRect().bottom < 0;
+      if (contentsFab.hidden !== !show) contentsFab.hidden = !show;
       if (show) {{
-        fab.querySelector('.contents-fab-label').textContent = currentViewId() === 'view-gallery' ? 'Directory' : 'Contents';
+        var text = menu === paperMenu ? 'Contents' : 'Directory';
+        var label = contentsFab.querySelector('.contents-fab-label');
+        if (label.textContent !== text) label.textContent = text;
       }}
     }}
     var drawerOpener = null;
@@ -5310,6 +5361,7 @@ def build_full_html():
       var side = activeSidebar();
       var drawer = document.getElementById('contents-drawer');
       if (!side || !drawer) return;
+      updateScrollspy('drawer');
       var body = document.getElementById('contents-drawer-body');
       body.innerHTML = '';
       Array.from(side.children).forEach(function(child) {{
@@ -5411,16 +5463,11 @@ def build_full_html():
 
     // Reading progress bar and scrollspy throttle
     window.addEventListener('scroll', function() {{
-      var docH = document.documentElement.scrollHeight - window.innerHeight;
-      var scrolled = (window.scrollY / (docH || 1)) * 100;
-      var prog = document.getElementById('reading-progress');
-      if (prog) prog.style.width = scrolled + '%';
-
       if (!scrollspyTicking) {{
         window.requestAnimationFrame(updateScrollspy);
         scrollspyTicking = true;
       }}
-    }});
+    }}, {{ passive: true }});
   </script>
 </body>
 </html>
