@@ -662,7 +662,7 @@ def build_appendix_c_html(bib_urls, gallery_items=None, intro_html="", caption_h
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Index of archived posts | MIT CSAIL Living Survey</title>
-  <link rel="stylesheet" href="css/style.css?v=20261213-model-dock">
+  <link rel="stylesheet" href="css/style.css?v=20261219-phone">
   <style>
     html, body {{ max-width: none; overflow: visible; scroll-padding-top: 0; }}
     body {{ margin: 0; padding: 0; background: white; }}
@@ -2349,6 +2349,13 @@ def build_model_filter_html(gallery_items):
     return row_html, dock_html
 
 
+def rank_badge_html(item):
+    """A card's rank badge. Narrow phone cards show the rank and hide the words after it."""
+    head, sep, tail = item['rank_label'].partition(' · ')
+    words = f'{head}<span class="rank-detail"> · {tail}</span>' if sep else head
+    return f'<span class="tile-badge-rank {item["rank"]}">{words}</span>'
+
+
 def render_tile_html(item, stack_id=""):
     domain_class = f"cat-{item['domain']}"
     source_url = item.get("source_url", "#")
@@ -2380,7 +2387,9 @@ def render_tile_html(item, stack_id=""):
         author_html += f' and <a href="{co_url}" target="_blank" rel="noopener noreferrer" class="tile-author-link" title="Open original post on {item["platform"]}">{co_name}&nbsp;<span class="tile-platform">· {item["platform"]} ↗</span></a>'
 
     if sub_badge:
-        author_html = f'{author_html} <span class="tile-subcat-wrap"><span class="tile-subcat-sep">·</span> {sub_badge}</span>'
+        # Narrow phone cards keep this line only when it says what was tested.
+        wrap_class = "tile-subcat-wrap has-context" if context else "tile-subcat-wrap"
+        author_html = f'{author_html} <span class="{wrap_class}"><span class="tile-subcat-sep">·</span> {sub_badge}</span>'
 
     # A repository or a live demo may itself be the creator's original source.
     post_btn = (f'''<a href="{source_url}" target="_blank" rel="noopener noreferrer" class="tile-btn btn-post" title="Open source post on {item['platform']}">
@@ -2427,7 +2436,7 @@ def render_tile_html(item, stack_id=""):
         <div class="tile-action-btns">
           <a href="{demo_url or source_url}" target="_blank" rel="noopener noreferrer" class="tile-btn btn-interactive" title="Inspect interactive 3D web application / viewer">
             <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/><line x1="2" y1="12" x2="22" y2="12"/></svg>
-            <span>Interactive Demo</span> ↗
+            <span><span class="btn-long">Interactive </span>Demo</span> ↗
           </a>
           {post_btn}
         </div>
@@ -2436,7 +2445,7 @@ def render_tile_html(item, stack_id=""):
         actions_html = f'''
         <div class="tile-action-btns">
           <a href="{source_url}" target="_blank" rel="noopener noreferrer" class="tile-btn btn-post" title="View recorded demonstration on {item['platform']}">
-            <span>View Post</span> ↗
+            <span><span class="btn-long">View </span>Post</span> ↗
           </a>
         </div>
         '''
@@ -2474,7 +2483,7 @@ def render_tile_html(item, stack_id=""):
         <img src="{item['img_url']}" alt="{item['id']}" loading="lazy" decoding="async"{onerror_attr}>
         <div class="tile-badges-overlay">
           <span class="tile-badge-id">{item['id']}</span>
-          <span class="tile-badge-rank {item['rank']}">{item['rank_label']}</span>
+          {rank_badge_html(item)}
         </div>
         {video_badge}
       </div>"""
@@ -2486,7 +2495,7 @@ def render_tile_html(item, stack_id=""):
         </div>
         <div class="tile-badges-overlay">
           <span class="tile-badge-id">{item['id']}</span>
-          <span class="tile-badge-rank {item['rank']}">{item['rank_label']}</span>
+          {rank_badge_html(item)}
         </div>
       </div>"""
 
@@ -3345,8 +3354,8 @@ def build_full_html():
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inconsolata:wght@400;500;600;700&family=Libertinus+Sans:ital,wght@0,400;0,700;1,400&family=Libertinus+Serif:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="css/style.css?v=20261213-model-dock">
-  <link rel="stylesheet" href="css/survey.css?v=20261216a">
+  <link rel="stylesheet" href="css/style.css?v=20261219-phone">
+  <link rel="stylesheet" href="css/survey.css?v=20261219-phone">
   <script src="js/benchmarks.js?v=20261214" defer></script>
   <script src="js/case-notes.js?v=20261215" defer></script>
 </head>

@@ -414,12 +414,6 @@ code, pre, kbd, samp, tt {
   border: 1px solid var(--border-subtle);
 }
 
-@media (max-width: 600px) {
-  .nav-reads-badge .reads-label {
-    display: none;
-  }
-}
-
 .btn-nav-download {
   background: var(--bg-page);
   border: 1.5px solid var(--mit-red);
@@ -4444,11 +4438,6 @@ img.zoomable:focus-visible,
 }
 
 @media (max-width: 600px) {
-  /* a lone dash looks like a minus button once the "Reads" label is hidden */
-  .nav-reads-badge:not([data-reads-state="ready"]) {
-    display: none;
-  }
-
   /* justified narrow columns open wide gaps between words */
   .latex-content-body,
   .latex-content-body p {

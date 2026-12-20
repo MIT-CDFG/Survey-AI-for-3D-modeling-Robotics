@@ -254,7 +254,7 @@
   .bench-status { justify-content: space-between; }
 }
 
-/* Keep all the primary tabs in view, even after the read counter loads. */
+/* Keep all the primary tabs and the read count in view at every width. */
 @media (max-width: 1270px) {
   .top-nav-bar .brand-text-lockup, .top-nav-bar .brand-divider { display: none; }
 }
@@ -271,7 +271,26 @@
   .top-nav-bar .badge-count { display: none; }
 }
 @media (max-width: 610px) {
-  .top-nav-bar .nav-reads-badge { display: none; }
+  /* On narrow screens the count is a plain number above its label, so it needs little room. */
+  .top-nav-bar .nav-reads-badge {
+    flex-direction: column;
+    justify-content: center;
+    gap: 2px;
+    padding: 0 .1rem;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    line-height: 1;
+  }
+  .top-nav-bar .nav-reads-badge:hover { background: none; }
+  .top-nav-bar .nav-reads-badge .reads-num { font-size: .8rem; }
+  .top-nav-bar .nav-reads-badge .reads-label {
+    font-size: .55rem;
+    font-weight: 700;
+    letter-spacing: .07em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+  }
   .view-tab-btn { font-size: .84rem; }
   .view-tab-btn .btn-icon-svg { display: none; }
 
@@ -280,12 +299,16 @@
 }
 @media (max-width: 440px) {
   .top-nav-bar .btn-nav-download { display: none; }
-
 }
-@media (max-width: 370px) {
+@media (max-width: 400px) {
   .top-nav-bar .nav-inner { padding-inline: .32rem; gap: .22rem; }
   .view-switcher .view-tab-btn { font-size: .8rem; padding-inline: .29rem; }
-  .top-nav-bar .nav-right { display: none; }
+}
+@media (max-width: 370px) {
+  .top-nav-bar .btn-nav-github { display: none; }
+}
+@media (max-width: 319px) {
+  .top-nav-bar .nav-brand { display: none; }
 }
 .section-menu { display: none; }
 .survey-section-head a { white-space: nowrap; }
@@ -412,4 +435,93 @@
     content-visibility: auto;
     contain-intrinsic-block-size: auto 340px;
   }
+}
+
+/* Below desktop width a card can be too narrow for "Rank 2 · Interactive" beside the case number,
+   so the badge shows the rank and its colour, and long button labels keep their last word. */
+@media (max-width: 768px) {
+  :is(.gallery-domain-section, .stack-modal) :is(.rank-detail, .btn-long) { display: none; }
+  :is(.gallery-domain-section, .stack-modal) .tile-badges-overlay { gap: 4px; }
+  :is(.gallery-domain-section, .stack-modal) .tile-badge-id { flex-shrink: 0; }
+  :is(.gallery-domain-section, .stack-modal) .tile-badge-rank { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .tool-tile .tile-meta { overflow-wrap: anywhere; }
+  /* a long site name after the author is cut at the card's edge, not pushed out of it */
+  :is(.gallery-domain-section, .stack-modal) .tile-author { overflow: hidden; text-overflow: ellipsis; }
+}
+
+/* Phones show three cases in a row. A card keeps its picture, rank, model, author, title and links,
+   and leaves out the words that repeat the section heading or explain a button. */
+@media (max-width: 480px) {
+  .gallery-domain-section .gallery-tiles-grid,
+  .stack-modal-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .45rem; }
+  .gallery-domain-section :is(.gallery-tile, .gallery-stack) { contain-intrinsic-block-size: auto 230px; }
+
+  :is(.gallery-domain-section, .stack-modal) .tile-img-wrap { height: auto; aspect-ratio: 4 / 3; }
+  :is(.gallery-domain-section, .stack-modal) .tile-badges-overlay { top: 4px; left: 4px; right: 4px; gap: 3px; }
+  :is(.gallery-domain-section, .stack-modal) :is(.tile-badge-id, .tile-badge-rank, .stack-count-badge) {
+    font-size: 9.5px;
+    line-height: 1.25;
+    letter-spacing: .02em;
+    padding: .1rem .28rem;
+    white-space: nowrap;
+  }
+  :is(.gallery-domain-section, .stack-modal) .tool-kind-badge { display: none; }
+  :is(.gallery-domain-section, .stack-modal) .tile-badge-video { font-size: 9px; right: 4px; bottom: 4px; padding: .08rem .3rem; }
+
+  :is(.gallery-domain-section, .stack-modal) .tile-meta { padding: .45rem .45rem .5rem; }
+  :is(.gallery-domain-section, .stack-modal) .tile-models { height: 1.1rem; gap: 3px; margin-bottom: .3rem; }
+  :is(.gallery-domain-section, .stack-modal) .model-chip {
+    height: 1.1rem;
+    line-height: calc(1.1rem - 2px);
+    font-size: .62rem;
+    padding: 0 .35rem;
+  }
+  :is(.gallery-domain-section, .stack-modal) .tile-author { font-size: .74rem; line-height: 1.25; margin-bottom: .2rem; }
+  :is(.gallery-domain-section, .stack-modal) .tile-author-link {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
+  }
+  :is(.gallery-domain-section, .stack-modal) .tile-platform { display: none; }
+  .gallery-domain-section .tile-subcat-wrap:not(.has-context) { display: none; }
+  .gallery-domain-section .tile-subcat-badge { font-size: .64rem; }
+  :is(.gallery-domain-section, .stack-modal) .tile-desc { font-size: .76rem; line-height: 1.33; -webkit-line-clamp: 3; }
+
+  :is(.gallery-domain-section, .stack-modal) .tile-footer { padding-top: .4rem; }
+  :is(.gallery-domain-section, .stack-modal) .tile-action-btns { gap: .25rem; }
+  /* font-size 0 drops the arrow after the label; the label sets its own size */
+  :is(.gallery-domain-section, .stack-modal) .tile-btn {
+    flex: 1 1 auto;
+    justify-content: center;
+    min-width: 0;
+    min-height: 28px;
+    padding: 0 .28rem;
+    gap: 0;
+    font-size: 0;
+  }
+  :is(.gallery-domain-section, .stack-modal) .tile-btn > span { font-size: .7rem; white-space: nowrap; }
+  :is(.gallery-domain-section, .stack-modal) .tile-btn svg { display: none; }
+  /* Code and Demo fill the row; the author's name and the title still open the post. */
+  :is(.gallery-domain-section, .stack-modal) .gallery-tile:not(.tool-tile) .btn-post:nth-child(3) { display: none; }
+
+  /* a tool used in many cases lists them in a short box that scrolls */
+  .tool-tile .tool-cases { max-height: 4.9rem; overflow-y: auto; }
+  .tool-tile .tool-code-note { font-size: .64rem; }
+
+  .gallery-stack { margin: 0 5px 5px 0; }
+  .stack-sheet-1 { transform: translate(2.5px, 2.5px); }
+  .stack-sheet-2 { transform: translate(5px, 5px); }
+  .stack-strip { left: 4px; bottom: 4px; gap: 3px; }
+  .stack-cover .stack-thumb { width: 22px; height: 16px; }
+  .stack-more { font-size: .58rem; padding: .08rem .25rem; }
+  .stack-footer { gap: .25rem; }
+  .stack-rank-dots { gap: .15rem; }
+  .stack-rank-dot { min-width: 1.05rem; padding: .05rem .2rem; font-size: .6rem; }
+  .stack-modal-body { padding: .7rem .6rem 1.25rem; }
+}
+/* Three cards do not fit a screen this narrow. */
+@media (max-width: 339px) {
+  .gallery-domain-section .gallery-tiles-grid,
+  .stack-modal-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
