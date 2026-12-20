@@ -440,7 +440,7 @@
 /* Below desktop width a card can be too narrow for "Rank 2 · Interactive" beside the case number,
    so the badge shows the rank and its colour, and long button labels keep their last word. */
 @media (max-width: 768px) {
-  :is(.gallery-domain-section, .stack-modal) :is(.rank-detail, .btn-long) { display: none; }
+  :is(.gallery-domain-section, .stack-modal) :is(.rank-detail, .btn-long, .q-detail) { display: none; }
   :is(.gallery-domain-section, .stack-modal) .tile-badges-overlay { gap: 4px; }
   :is(.gallery-domain-section, .stack-modal) .tile-badge-id { flex-shrink: 0; }
   :is(.gallery-domain-section, .stack-modal) .tile-badge-rank { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -524,4 +524,44 @@
 @media (max-width: 339px) {
   .gallery-domain-section .gallery-tiles-grid,
   .stack-modal-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* A result challenged in public (README "Questioned:" line, 2026-12-19): a small amber label on the card,
+   bottom left of the picture, and a reminder in the case viewer. Narrow cards keep the question mark only. */
+.tile-badge-questioned {
+  position: absolute;
+  bottom: 6px;
+  left: 6px;
+  z-index: 2;
+  pointer-events: none;
+  background: #B45309;
+  color: #FFFFFF;
+  font-family: var(--font-sans);
+  font-size: 0.62rem;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  line-height: 1.35;
+  padding: 0.12rem 0.42rem;
+  border-radius: 3px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
+  white-space: nowrap;
+}
+.tile-badges-overlay .tile-badge-questioned { position: static; }
+.modal-questioned {
+  max-width: 46rem;
+  margin: 0.75rem auto 0;
+  padding: 0.6rem 0.85rem;
+  border: 1px solid #F59E0B;
+  border-radius: 6px;
+  background: #FFFBEB;
+  color: #78350F;
+  font-size: 0.9rem;
+  line-height: 1.55;
+  text-align: left;
+}
+.modal-questioned[hidden] { display: none; }
+.modal-questioned strong { color: #92400E; }
+.modal-questioned a { color: #92400E; text-decoration: underline; }
+@media (max-width: 768px) {
+  .tile-badge-questioned { font-size: 11px; padding: 0.1rem 0.4rem; }
 }

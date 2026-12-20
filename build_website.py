@@ -867,7 +867,7 @@ def get_gallery_items(cases, readme_text=None):
                 # 3. Description text (the commentary / notes before the field line)
                 desc = ""
                 for p in parts[2:]:
-                    if not any(k in p for k in ["Model:", "Code:", "Demo:", "Tools:", "Archived copy:", "Original video:", "Follow-up:", "Also shared by:", "Links:"]):
+                    if not any(k in p for k in ["Model:", "Code:", "Demo:", "Tools:", "Archived copy:", "Original video:", "Follow-up:", "Also shared by:", "Links:", "Questioned:"]):
                         desc = p
                         break
                 if not desc:
@@ -893,6 +893,11 @@ def get_gallery_items(cases, readme_text=None):
                         raw_val = re.sub(r"\s*·\s*$", "", raw_val).strip()
                         fields[k.rstrip(":")] = raw_val
                         
+                # A result challenged in public carries a "**Questioned:**" line under the author (maintainer request,
+                # 2026-12-19: "对于那些有质疑的贴一个小小的label", "要给人提醒：请注意质疑"). The card gets a label, the viewer a reminder.
+                q_part = next((p for p in parts if re.match(r"\s*(?:\*\*)?Questioned:", p)), "")
+                questioned = re.sub(r"^\s*(?:\*\*)?Questioned:(?:\*\*)?\s*", "", q_part).strip()
+
                 # Extract code url & label
                 code_url = ""
                 code_label = "Code"
@@ -992,7 +997,8 @@ def get_gallery_items(cases, readme_text=None):
                     "model": model_name,
                     "model_labels": model_labels(model_name, gid),
                     **{key.lower(): fields[key] for key in ("Setting", "Input") if fields.get(key)},
-                    "tools": tools_name
+                    "tools": tools_name,
+                    **({"questioned": questioned} if questioned else {})
                 })
 
     tag_game_cases(items)
@@ -2349,6 +2355,30 @@ def build_model_filter_html(gallery_items):
     return row_html, dock_html
 
 
+QUESTIONED_TITLE = "Please note: this result has been questioned. Open the case for the details."
+
+
+def questioned_html(text):
+    """A "Questioned:" line as HTML for the case viewer: Markdown links open in a new tab, the rest is escaped."""
+    out, pos = [], 0
+    for m in re.finditer(r"\[([^\]]+)\]\((https?://[^\s)]+)\)", text):
+        out.append(html_escape(text[pos:m.start()]))
+        out.append(f'<a href="{html_escape(m.group(2))}" target="_blank" rel="noopener noreferrer">{html_escape(m.group(1))}</a>')
+        pos = m.end()
+    out.append(html_escape(text[pos:]))
+    return re.sub(r"\[([^\]]+)\]\(#[^)]*\)", r"\1", "".join(out)).replace("**", "")
+
+
+def questioned_badge_html(n_questioned=0, n_total=0):
+    """The small label on a card ("? Questioned"); narrow phone cards keep the question mark only."""
+    if n_total:
+        title = f"Please note: {n_questioned} of the {n_total} cases in this stack have been questioned."
+        words = f" {n_questioned} questioned"
+    else:
+        title, words = QUESTIONED_TITLE, " Questioned"
+    return f'<span class="tile-badge-questioned" title="{html_escape(title)}">?<span class="q-detail">{words}</span></span>'
+
+
 def rank_badge_html(item):
     """A card's rank badge. Narrow phone cards show the rank and hide the words after it."""
     head, sep, tail = item['rank_label'].partition(' · ')
@@ -2467,6 +2497,9 @@ def render_tile_html(item, stack_id=""):
     safe_code2 = code_url2.replace("'", "\\'")
     safe_label2 = code_label2.replace("'", "\\'")
     video_badge = '<span class="tile-badge-video" title="Direct video playback available">▶ Video</span>' if video_url else ''
+    q_text = item.get('questioned', '')
+    q_badge = questioned_badge_html() if q_text else ''
+    q_attr = f' data-questioned="{html_escape(questioned_html(q_text))}"' if q_text else ''
     animation_url = item.get("animation_url")
     animation_arg = f", '{animation_url}'" if animation_url else ""
     if animation_url and not video_url:
@@ -2486,6 +2519,7 @@ def render_tile_html(item, stack_id=""):
           {rank_badge_html(item)}
         </div>
         {video_badge}
+        {q_badge}
       </div>"""
     else:
         media_wrap_html = f"""<div class="tile-img-wrap tile-img-text-only" role="button" tabindex="0" aria-label="Open preview of {item['id']}" onclick="{onclick_js}">
@@ -2497,12 +2531,13 @@ def render_tile_html(item, stack_id=""):
           <span class="tile-badge-id">{item['id']}</span>
           {rank_badge_html(item)}
         </div>
+        {q_badge}
       </div>"""
 
     search_blob = " ".join(str(v) for v in [
         item['id'], all_authors, item['platform'], sub_text, item['title'], item['desc'],
         'games ' + item['game_category'] if 'game_category' in item else '',
-        item.get('model', ''), item.get('tools', '')] if v).lower()
+        item.get('model', ''), item.get('tools', ''), 'questioned' if q_text else ''] if v).lower()
 
     game_attr = ""
     if "game_category" in item:
@@ -2517,7 +2552,7 @@ def render_tile_html(item, stack_id=""):
                    f' data-vendors="{"|".join(sorted({l[1] for l in labels}))}"'
                    + (' data-newest="1"' if any(l[0] == NEWEST_MODEL for l in labels) else ""))
     return f"""
-    <div class="gallery-tile {domain_class} {rank_class}{co_class}" data-domain="{item['domain']}" data-rank="{item['rank']}" data-rank-num="{item['rank_num']}" data-order="{item['order_index']}" data-id="{item['id']}" data-author="{html_escape(item['author'])}" data-desc="{html_escape(item['title'] + ' ' + item['desc'])}" data-search="{html_escape(search_blob)}"{models_attr}{stack_attr}{game_attr}>
+    <div class="gallery-tile {domain_class} {rank_class}{co_class}" data-domain="{item['domain']}" data-rank="{item['rank']}" data-rank-num="{item['rank_num']}" data-order="{item['order_index']}" data-id="{item['id']}" data-author="{html_escape(item['author'])}" data-desc="{html_escape(item['title'] + ' ' + item['desc'])}" data-search="{html_escape(search_blob)}"{q_attr}{models_attr}{stack_attr}{game_attr}>
       {media_wrap_html}
       <div class="tile-meta">
         {model_chips_html(labels)}
@@ -2610,6 +2645,7 @@ def render_stack_html(stack_id, members, domain_title, subsection=None):
     if len(stack_labels) > 1:  # "Model not named" only when no member names a model
         stack_labels = [lab for lab in stack_labels if lab[0] != "Model not named"] or stack_labels
     label = html_escape(f"Open the {n} cases by {plain_author} in {sub_text}")
+    n_q = sum(1 for it in members if it.get("questioned"))
     return f"""
     <div class="gallery-stack cat-{first['domain']}" data-stack-id="{stack_id}" data-domain="{first['domain']}" data-domain-title="{html_escape(domain_title)}" data-sub="{html_escape(sub_text)}" data-author-name="{html_escape(plain_author)}" data-author-url="{profile}" data-members="{ids}" data-painted="{ids}">
       <span class="stack-sheet stack-sheet-2" aria-hidden="true"></span>
@@ -2619,6 +2655,7 @@ def render_stack_html(stack_id, members, domain_title, subsection=None):
           {cover}
           <div class="tile-badges-overlay">
             <span class="stack-count-badge">{STACK_ICON}<span class="stack-count">{n} cases</span></span>
+            {questioned_badge_html(n_q, n) if n_q else ""}
           </div>
           <div class="stack-strip" aria-hidden="true">{thumbs}{more}</div>
         </div>
@@ -3355,7 +3392,7 @@ def build_full_html():
   <link href="https://fonts.googleapis.com/css2?family=Inconsolata:wght@400;500;600;700&family=Libertinus+Sans:ital,wght@0,400;0,700;1,400&family=Libertinus+Serif:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="css/style.css?v=20261219-phone">
-  <link rel="stylesheet" href="css/survey.css?v=20261219-phone">
+  <link rel="stylesheet" href="css/survey.css?v=20261219-questioned">
   <script src="js/benchmarks.js?v=20261214" defer></script>
   <script src="js/case-notes.js?v=20261215" defer></script>
 </head>
@@ -3656,6 +3693,7 @@ def build_full_html():
       </div>
       <div class="modal-caption" id="lightbox-caption" style="text-align: center; margin-top: 0.5rem;"></div>
       <div class="modal-meta" id="lightbox-meta"></div>
+      <div class="modal-questioned" id="lightbox-questioned" role="note" hidden></div>
       <div class="modal-actions" id="lightbox-actions">
         <a id="lightbox-code-link" href="#" target="_blank" rel="noopener noreferrer" class="btn-lightbox-code" style="display:none;" title="View Implementation Code on GitHub">
           <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"></path></svg>
@@ -4681,6 +4719,14 @@ def build_full_html():
       if (meta) {{
         meta.innerHTML = metaStr;
         meta.style.display = metaStr ? 'block' : 'none';
+      }}
+      // a result challenged in public: remind the reader before the links (see questioned_html in the build)
+      var qBox = document.getElementById('lightbox-questioned');
+      if (qBox) {{
+        var qTile = /^[A-Z]\\d+$/.test(id || '') ? document.querySelector('.gallery-domain-section .gallery-tile[data-id="' + id + '"]') : null;
+        var qHtml = qTile ? (qTile.getAttribute('data-questioned') || '') : '';
+        qBox.innerHTML = qHtml ? '<strong>Please note: this result has been questioned.</strong> ' + qHtml : '';
+        qBox.hidden = !qHtml;
       }}
 
       if (codeLink) {{
