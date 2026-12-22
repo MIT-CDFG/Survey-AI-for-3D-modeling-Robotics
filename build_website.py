@@ -2032,6 +2032,7 @@ def _qwen_suffix(x):
 
 _MODEL_PATTERNS = [
     # (pattern, builder, tier): tier 2 names a model, 1 only a model line, 0 only a harness
+    (r"\bGPT-Ada\b", lambda m: "GPT-Ada", 2),  # OpenAI, 2026-12-21; named, not numbered
     (r"\b(?:Chat)?GPT[- ]?" + _NUM + r"(?:[- ](Astra|Sol|Luna|Terra|Turbo))?(?: (Pro))?\b",
      lambda m: "GPT-" + m.group(1) + (" " + m.group(2) if m.group(2) else "") + (" Pro" if m.group(3) else ""), 2),
     (r"\b(?:Astra|ASTRA|astra)[- ]?" + _NUM + r"\b", lambda m: "GPT-" + m.group(1) + " Astra", 2),
