@@ -1,7 +1,7 @@
 # On the Opportunities and Risks of Frontier Models for 3D Modeling, Computational Design and Robotics
 
 - **Project page:** [https://mit-cdfg.github.io/Survey-AI-for-3D-modeling-Robotics/](https://mit-cdfg.github.io/Survey-AI-for-3D-modeling-Robotics/)
-- **Paper PDF (383 pages, 4.1 MB):** [https://mit-cdfg.github.io/Survey-AI-for-3D-modeling-Robotics/paper.pdf](https://mit-cdfg.github.io/Survey-AI-for-3D-modeling-Robotics/paper.pdf)
+- **Paper PDF (385 pages, 4.1 MB):** [https://mit-cdfg.github.io/Survey-AI-for-3D-modeling-Robotics/paper.pdf](https://mit-cdfg.github.io/Survey-AI-for-3D-modeling-Robotics/paper.pdf)
 - **Paper summary page:** [https://mit-cdfg.github.io/Survey-AI-for-3D-modeling-Robotics/paper.html](https://mit-cdfg.github.io/Survey-AI-for-3D-modeling-Robotics/paper.html)
 - **Case archive (GitHub):** [https://github.com/Frank-ZY-Dou/awesome-ai-3d-modeling-robotics](https://github.com/Frank-ZY-Dou/awesome-ai-3d-modeling-robotics)
 - **Research group:** [Computational Design and Fabrication Group (CDFG), MIT CSAIL](https://cdfg.csail.mit.edu/)
@@ -18,10 +18,10 @@ Recent frontier multimodal models, including GPT-6 Astra, GPT-6.2 Astra and GPT-
 
 ## Explore the survey
 
-- [Read the paper](https://mit-cdfg.github.io/Survey-AI-for-3D-modeling-Robotics/#view-html) online, open the [summary and citation](https://mit-cdfg.github.io/Survey-AI-for-3D-modeling-Robotics/paper.html) or download the [full PDF](https://mit-cdfg.github.io/Survey-AI-for-3D-modeling-Robotics/paper.pdf). The searchable 383-page report (4.1 MB) includes the complete post index in Appendix C.
+- [Read the paper](https://mit-cdfg.github.io/Survey-AI-for-3D-modeling-Robotics/#view-html) online, open the [summary and citation](https://mit-cdfg.github.io/Survey-AI-for-3D-modeling-Robotics/paper.html) or download the [full PDF](https://mit-cdfg.github.io/Survey-AI-for-3D-modeling-Robotics/paper.pdf). The searchable 385-page report (4.1 MB) includes the complete post index in Appendix C.
 - [Browse 1,150 cases](https://mit-cdfg.github.io/Survey-AI-for-3D-modeling-Robotics/#view-gallery) by domain, evidence, model or author. The six domains cover 3D modeling (620), design and CAD (67), robot control (171), animation (164), reverse engineering (13) and audio (115).
 - [Explore Games](https://mit-cdfg.github.io/Survey-AI-for-3D-modeling-Robotics/#domain-games) by genre or by the work involved, including animation, sound and reverse engineering. Select **Has a demo link** to find interactive projects, including those with public code. Each case keeps its original domain and counts once in the archive.
-- [Compare 181 evaluations](https://mit-cdfg.github.io/Survey-AI-for-3D-modeling-Robotics/#view-stats) across five areas. Search within reported scores, sources and test setups. The [GPT-6.3 filter](https://mit-cdfg.github.io/Survey-AI-for-3D-modeling-Robotics/#benchmarks?model=gpt-6.3) selects 66 entries with a reported outcome for the task. A filtered URL preserves the search and area when shared.
+- [Compare 182 evaluations](https://mit-cdfg.github.io/Survey-AI-for-3D-modeling-Robotics/#view-stats) across five areas. Search within reported scores, sources and test setups. The [GPT-6.3 filter](https://mit-cdfg.github.io/Survey-AI-for-3D-modeling-Robotics/#benchmarks?model=gpt-6.3) selects 66 entries with a reported outcome for the task. A filtered URL preserves the search and area when shared.
 - [Contribute a case, a result or a correction](https://github.com/Frank-ZY-Dou/awesome-ai-3d-modeling-robotics/blob/main/CONTRIBUTING.md) to the companion archive. Link the creator’s original work.
 
 The case archive shows the newest model first in each subsection. The evidence rank distinguishes public implementations (Rank 1, 284 cases), interactive demos (Rank 2, 299 cases) and recorded demonstrations (Rank 3, 567 cases). It measures what readers can inspect. Results may depend on the tools and test setup.
@@ -30,7 +30,7 @@ The case archive shows the newest model first in each subsection. The evidence r
 
 ```text
 .
-├── paper.pdf               # Full survey report PDF (383 pages, 4.1 MB)
+├── paper.pdf               # Full survey report PDF (385 pages, 4.1 MB)
 ├── paper.html              # Lightweight abstract and citation landing page
 ├── index.html              # Interactive survey portal (paper, benchmarks, case archive, PDF viewer)
 ├── sitemap.xml             # Search engine sitemap (portal, summary page, PDF)
