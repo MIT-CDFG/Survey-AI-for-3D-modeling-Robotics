@@ -721,7 +721,7 @@ def build_appendix_c_html(bib_urls, gallery_items=None, intro_html="", caption_h
           <span class="callout-tag">Interactive Archive Explorer</span>
           <h4>Explore All {len(gallery_items)} Cases Filtered by Evidence Rank</h4>
         </div>
-        <p>Alongside the table below, the Case Archive tab lets you filter all {len(gallery_items)} cases by Evidence Rank (Rank 1 Code, Rank 2 Interactive, Rank 3 Media Only), domain (3D, CAD, Robotics, Animation, Reverse Engineering, Audio), model, and keyword. Demo media, linked code, and benchmark tables are maintained at <a href="https://github.com/Frank-ZY-Dou/awesome-ai-3d-modeling-robotics" target="_blank" rel="noopener noreferrer" style="color: var(--mit-red); font-weight: 600; text-decoration: underline;">Frank-ZY-Dou/awesome-ai-3d-modeling-robotics ↗</a>.</p>
+        <p>Alongside the table below, the Case Archive tab lets you filter all {len(gallery_items)} cases by Evidence Rank (Rank 1 Code, Rank 2 Interactive, Rank 3 Media Only), domain (3D, CAD, Robotics, Animation, Reverse Engineering, Audio, Video), model, and keyword. Demo media, linked code, and benchmark tables are maintained at <a href="https://github.com/Frank-ZY-Dou/awesome-ai-3d-modeling-robotics" target="_blank" rel="noopener noreferrer" style="color: var(--mit-red); font-weight: 600; text-decoration: underline;">Frank-ZY-Dou/awesome-ai-3d-modeling-robotics ↗</a>.</p>
         <div style="display: flex; gap: 0.75rem; flex-wrap: wrap; margin-top: 0.75rem;">
           <button class="btn-callout-switch" onclick="switchView('view-gallery');">
             <span>Explore Cases in Interactive Gallery →</span>
@@ -810,6 +810,8 @@ def get_gallery_items(cases, readme_text=None):
             domain = "reverse"
         elif sec_title.strip() == "Audio":
             domain = "audio"
+        elif sec_title.strip() == "Video Generation":
+            domain = "video"
         if not domain:
             continue
 
@@ -1111,7 +1113,7 @@ def build_benchmarks_section_html(readme_text):
     domain_of = {}
     current = None
     domain_names = {'3D Modeling': '3d', 'Industrial Design and CAD': 'cad', 'Robot Control': 'robotics',
-                    'Animation': 'animation', 'Reverse Engineering': 'reverse', 'Audio': 'audio'}
+                    'Animation': 'animation', 'Reverse Engineering': 'reverse', 'Audio': 'audio', 'Video Generation': 'video'}
     for line in readme_text.splitlines():
         if line.startswith('## '):
             current = domain_names.get(line[3:].strip())
@@ -1179,7 +1181,7 @@ def build_benchmarks_section_html(readme_text):
 
 def archive_coverage_html(items):
     names = [('3d', '3D modeling'), ('cad', 'Industrial design & CAD'), ('robotics', 'Robot control'),
-             ('animation', 'Animation'), ('reverse', 'Reverse engineering'), ('audio', 'Audio')]
+             ('animation', 'Animation'), ('reverse', 'Reverse engineering'), ('audio', 'Audio'), ('video', 'Video generation')]
     rows = []
     for slug, label in names:
         by_rank = collections.Counter(x['rank_num'] for x in items if x['domain'] == slug)
@@ -1199,7 +1201,8 @@ def archive_coverage_html(items):
 def featured_cases_html(items):
     examples = (('M558', '3D modeling', 'A cloud forest'), ('I62', 'Design & CAD', 'A 3D typing test'),
                 ('R133', 'Robot control', 'Two arms, one cube'), ('A117', 'Animation', 'A paper courtyard'),
-                ('E03', 'Reverse engineering', 'From scan to CAD'), ('S114', 'Audio', 'A marble orchestra'))
+                ('E03', 'Reverse engineering', 'From scan to CAD'), ('S114', 'Audio', 'A marble orchestra'),
+                ('V03', 'Video generation', 'A walk into the garden'))
     archive = {item['id']: item for item in items}
     links = []
     for cid, name, caption in examples:
@@ -1336,7 +1339,7 @@ def build_latex_gallery_figure_html(fig_id, fig_num_str, caption_html, tex_file,
       </figcaption>
       <div class="gallery-figure-actions">
         <button class="btn-callout-switch" onclick="openArchiveDomain('{domain_key}')">
-          <span>Explore All {"REVERSE ENGINEERING" if domain_key == "reverse" else domain_key.upper()} Cases in Interactive Gallery →</span>
+          <span>Explore All {"REVERSE ENGINEERING" if domain_key == "reverse" else "VIDEO GENERATION" if domain_key == "video" else domain_key.upper()} Cases in Interactive Gallery →</span>
         </button>
       </div>
     </figure>
@@ -1646,6 +1649,7 @@ def convert_paper_html(bib_urls=None):
         ("galleryanim", "fig:gallery-anim", "figures/gallery_anim.tex", "animation"),
         ("galleryre", "fig:gallery-re", "figures/gallery_re.tex", "reverse"),
         ("galleryaudio", "fig:gallery-audio", "figures/gallery_audio.tex", "audio"),
+        ("galleryvideo", "fig:gallery-video", "figures/gallery_video.tex", "video"),
     ):
         figure_html[key] = build_latex_gallery_figure_html(
             fig_id, fig_number(fig_id), figcaption(key, fig_id), tex_file, domain, gallery_data_by_id)
@@ -1843,7 +1847,7 @@ def convert_paper_html(bib_urls=None):
     out = resolve_latex_refs(out)
     return out
 
-# Games is a collection across the paper's six domains. Each case gets one
+# Games is a collection across the paper's seven domains. Each case gets one
 # browsing category based on the work shown, regardless of its evidence rank.
 # Using a game engine or mentioning someone else's game is not enough.
 GAME_CATEGORIES = {
@@ -1957,8 +1961,7 @@ DOMAINS_CONFIG = [
         "sub_short_names": {
             "Rigging and character animation": "Rigging & Character Motion",
             "Procedural animation and motion graphics": "Procedural Motion Graphics",
-            "Interactive and shader animation": "Interactive Shaders",
-            "Previsualization and animation-to-video workflows": "Previs & Video Workflows"
+            "Interactive and shader animation": "Interactive Shaders"
         }
     },
     {
@@ -1986,6 +1989,18 @@ DOMAINS_CONFIG = [
             "Music and sound generation": "Music & Sound Generation",
             "Sound for animation, games and video": "Sound for Media"
         }
+    },
+    {
+        "id": "video",
+        "badge": "Domain 07",
+        "title": "Video generation",
+        "short_title": "Video",
+        "desc": "Watch films that agents built and rendered from code, and scenes an agent blocked out for a video model.",
+        "sub_short_names": {
+            "Agent-team film productions": "Agent-Team Films",
+            "Films rendered from code": "Films Rendered from Code",
+            "Previsualization and animation-to-video workflows": "Previs & Video Workflows"
+        }
     }
 ]
 
@@ -2007,7 +2022,8 @@ def slugify(text):
 # ---------------------------------------------------------------------------
 MODEL_LABEL_MAX = 3
 # Names an author used that the vendor had not announced: shown as written, with a dashed outline.
-UNANNOUNCED_MODEL_NAMES = {"Claude Fable 5.5": "Fable 5.5", "Claude Opus 5.6": "Opus 5.6", "Claude Sonnet 5.6": "Sonnet 5.6"}
+# Claude Opus 5.6 and Sonnet 5.6 were released on 2026-12-21, so they are no longer listed here.
+UNANNOUNCED_MODEL_NAMES = {"Claude Fable 5.5": "Fable 5.5"}
 # Model fields the general rules read wrongly.
 MODEL_LABEL_OVERRIDES = {
     "M98": ["GPT-6 Sol"],          # Astra is mentioned only in a usage comparison
@@ -2144,15 +2160,26 @@ def _scan_models(text):
 
 
 # On multi-model cards the newest frontier models come first; the rest keep the Model field's order.
-MODEL_LABEL_PRIORITY = ["GPT-6.3 Astra", "Claude Fable 5.2", "Claude Opus 5.5", "Gemini 4 Neon", "Gemini 4 Carbon", "GPT-6.2 Astra", "GPT-6.2 Sol"]
+MODEL_LABEL_PRIORITY = ["GPT-Ada", "Claude Opus 5.6", "Claude Sonnet 5.6", "GPT-6.3 Astra", "Claude Fable 5.2", "Claude Opus 5.5", "Gemini 4 Neon", "Gemini 4 Carbon", "GPT-6.2 Astra", "GPT-6.2 Sol"]
 
 
-# The gallery's default order puts the cases that name this model first in every category (maintainer request, 2026-12-13)
-NEWEST_MODEL = MODEL_LABEL_PRIORITY[0]
+# The gallery's default order puts the cases that name the newest models first in every category (maintainer requests,
+# 2026-12-13 for GPT-6.3 Astra and 2026-12-24 "Ada和5.6都加上"): tier 1 = models released on 2026-12-21, tier 2 = GPT-6.3 Astra.
+NEWEST_TIERS = [["GPT-Ada", "Claude Opus 5.6", "Claude Sonnet 5.6"], ["GPT-6.3 Astra"]]
+NEWEST_LABEL = "GPT-Ada, Claude Opus 5.6 and Sonnet 5.6, then GPT-6.3 Astra"
+
+
+def newest_tier(labels):
+    """1 or 2 for cases naming a model of the first or second tier, 0 otherwise."""
+    names = {l[0] for l in labels}
+    for k, tier in enumerate(NEWEST_TIERS, 1):
+        if names & set(tier):
+            return k
+    return 0
 
 
 def names_newest_model(item):
-    return any(l[0] == NEWEST_MODEL for l in item.get("model_labels") or model_labels(item.get("model", ""), item["id"]))
+    return newest_tier(item.get("model_labels") or model_labels(item.get("model", ""), item["id"]))
 
 
 def order_labels(labels):
@@ -2535,8 +2562,9 @@ def render_tile_html(item, stack_id=""):
         {q_badge}
       </div>"""
 
+    # Only what data-id, data-author and data-desc do not already carry (the filter joins them on first use).
     search_blob = " ".join(str(v) for v in [
-        item['id'], all_authors, item['platform'], sub_text, item['title'], item['desc'],
+        all_authors if all_authors != item['author'] else '', item['platform'], sub_text,
         'games ' + item['game_category'] if 'game_category' in item else '',
         item.get('model', ''), item.get('tools', ''), 'questioned' if q_text else ''] if v).lower()
 
@@ -2551,7 +2579,7 @@ def render_tile_html(item, stack_id=""):
     # for the Model filter: the card's model names and their vendors, "|"-separated
     models_attr = (f' data-models="{html_escape("|".join(dict.fromkeys(l[0] for l in labels)))}"'
                    f' data-vendors="{"|".join(sorted({l[1] for l in labels}))}"'
-                   + (' data-newest="1"' if any(l[0] == NEWEST_MODEL for l in labels) else ""))
+                   + (f' data-newest="{newest_tier(labels)}"' if newest_tier(labels) else ""))
     return f"""
     <div class="gallery-tile {domain_class} {rank_class}{co_class}" data-domain="{item['domain']}" data-rank="{item['rank']}" data-rank-num="{item['rank_num']}" data-order="{item['order_index']}" data-id="{item['id']}" data-author="{html_escape(item['author'])}" data-desc="{html_escape(item['title'] + ' ' + item['desc'])}" data-search="{html_escape(search_blob)}"{q_attr}{models_attr}{stack_attr}{game_attr}>
       {media_wrap_html}
@@ -2845,7 +2873,7 @@ def render_tool_tile_html(tool):
     if tool["announce_url"]:
         btns.append(f'<a href="{html_escape(tool["announce_url"])}" target="_blank" rel="noopener noreferrer" class="tile-btn btn-post" title="Open the vendor announcement"><span>Announcement</span> ↗</a>')
     note_html = f'<div class="tool-code-note">{tool["code_note_html"]}</div>' if tool["code_note_html"] else ""
-    search_blob = " ".join([tool["name"], tool["kind"], tool["group"], tool["desc_text"], " ".join(tool["cases"])]).lower()
+    search_blob = " ".join([tool["group"], " ".join(tool["cases"])]).lower()  # name, kind and text are in data-id, data-author, data-desc
     return f"""
     <div class="gallery-tile tool-tile cat-tools" data-domain="{tool['domain']}" data-rank="tool" data-rank-num="9" data-order="{tool['order_index']}" data-id="{html_escape(tool['name'])}" data-author="{html_escape(tool['kind'])}" data-desc="{html_escape(tool['name'] + ' ' + tool['desc_text'])}" data-search="{html_escape(search_blob)}">
       {media}
@@ -3092,7 +3120,7 @@ def build_case_sections_html(gallery_items, games=None):
         for sub_title, items in sub_dict.items():
             slug = ("games-" if games is not None else "") + slugify(sub_title)
             # default order: cases that name the newest model first, then archive order (rank 1, 2, 3)
-            items = sorted(items, key=lambda it: (0 if names_newest_model(it) else 1, it["order_index"]))
+            items = sorted(items, key=lambda it: (names_newest_model(it) or 9, it["order_index"]))
             # one stack per author with STACK_MIN or more cases here, placed where the
             # author's first case sits; the member tiles follow in the same order
             by_author = {}
@@ -3238,6 +3266,7 @@ def build_full_html():
     anim_count = len([x for x in gallery_items if x["domain"] == "animation"])
     re_count = len([x for x in gallery_items if x["domain"] == "reverse"])
     audio_count = len([x for x in gallery_items if x["domain"] == "audio"])
+    video_count = len([x for x in gallery_items if x["domain"] == "video"])
     model_filter_html, model_dock_html = build_model_filter_html(gallery_items)
 
     pdf_pages, pdf_size_str = read_pdf_info()
@@ -3255,7 +3284,7 @@ def build_full_html():
     meta_description = (
         f"A living survey from MIT CSAIL CDFG covering {int(CORPUS['posts']):,} public posts across "
         f"{total_count:,} cases and {n_suites} evaluations of frontier models in "
-        f"3D modeling, parametric CAD, robotics, animation, reverse engineering, and audio."
+        f"3D modeling, parametric CAD, robotics, animation, reverse engineering, audio, and video generation."
     )
 
     scholarly_json_ld = build_scholarly_json_ld(
@@ -3388,12 +3417,9 @@ def build_full_html():
   <link rel="preload" href="fonts/LibertinusSerif-Regular.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/LibertinusSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/LibertinusSans-Bold.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inconsolata:wght@400;500;600;700&family=Libertinus+Sans:ital,wght@0,400;0,700;1,400&family=Libertinus+Serif:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="css/style.css?v=20261219-phone">
-  <link rel="stylesheet" href="css/survey.css?v=20261219-questioned">
+  <link rel="stylesheet" href="css/survey.css?v=20261224-video">
   <script src="js/benchmarks.js?v=20261214" defer></script>
   <script src="js/case-notes.js?v=20261215" defer></script>
 </head>
@@ -3473,7 +3499,7 @@ def build_full_html():
           <button type="button" class="pill-btn" onclick="copyBibtex()">{ICON_BIBTEX}<span>Copy BibTeX</span></button>
           <button type="button" class="section-menu pill-btn" aria-controls="contents-drawer" aria-expanded="false" onclick="openContentsDrawer()">Contents</button>
         </div>
-        <section class="featured-work" aria-label="One case from each of the six domains">
+        <section class="featured-work" aria-label="One case from each of the seven domains">
           <div class="example-strip">{examples_html}</div>
           <div class="research-links">
             <div><a href="{PAPER_LANDING_FILENAME}">Paper summary</a><a href="{SURVEY_GITHUB_URL}" target="_blank" rel="noopener noreferrer">Site repository ↗</a></div>
@@ -3573,7 +3599,10 @@ def build_full_html():
               <button class="filter-pill domain-pill" aria-pressed="false" data-domain="audio" onclick="setDomainFilter('audio')">
                 Audio ({audio_count})
               </button>
-              <button type="button" class="filter-pill domain-pill" aria-pressed="false" data-domain="games" onclick="setDomainFilter('games')" title="Games across all six domains">
+              <button class="filter-pill domain-pill" aria-pressed="false" data-domain="video" onclick="setDomainFilter('video')">
+                Video generation ({video_count})
+              </button>
+              <button type="button" class="filter-pill domain-pill" aria-pressed="false" data-domain="games" onclick="setDomainFilter('games')" title="Games across all seven domains">
                 Games ({game_count})
               </button>
               <button class="filter-pill domain-pill tools-pill" aria-pressed="false" data-domain="design2d" onclick="setDomainFilter('design2d')" title="Applications, agent connectors and components for 2D image, video and design work; not cases">
@@ -3597,7 +3626,7 @@ def build_full_html():
             <div class="gallery-sort-wrap" style="display: flex; align-items: center; gap: 0.5rem; font-family: var(--font-sans); font-size: 0.85rem;">
               <label for="gallery-sort" style="color: var(--ink-secondary); font-weight: 600;">Sort:</label>
               <select id="gallery-sort" onchange="sortGallery()" style="padding: 0.35rem 0.65rem; border-radius: 4px; border: 1px solid var(--border-subtle); background: var(--bg-surface); color: var(--ink-primary); font-family: var(--font-sans); font-size: 0.85rem; cursor: pointer;">
-                <option value="newest">Newest model first ({NEWEST_MODEL})</option>
+                <option value="newest">Newest models first ({NEWEST_LABEL})</option>
                 <option value="default">Archive order</option>
                 <option value="rank">Evidence rank (1 → 2 → 3)</option>
                 <option value="id">Case ID (A–Z)</option>
@@ -4079,8 +4108,8 @@ def build_full_html():
 
         tiles.sort(function(a, b) {{
           if (sortBy === 'newest') {{
-            var nA = a.getAttribute('data-newest') === '1' ? 0 : 1;
-            var nB = b.getAttribute('data-newest') === '1' ? 0 : 1;
+            var nA = Number(a.getAttribute('data-newest') || 9);
+            var nB = Number(b.getAttribute('data-newest') || 9);
             if (nA !== nB) return nA - nB;
             if (isGameGrid) {{
               var rankDiff = Number(a.dataset.rankNum) - Number(b.dataset.rankNum);
@@ -4449,8 +4478,8 @@ def build_full_html():
         var matchesDomain = activeDomain === 'all' || d === activeDomain;
         var eligible = (activeRank === 'all' || r === activeRank) && tileMatchesModel(t);
         if (eligible && q) {{
-          var haystack = t.getAttribute('data-search') ||
-            [t.dataset.id, t.dataset.author, t.dataset.desc].join(' ').toLowerCase();
+          var haystack = t._haystack || (t._haystack =
+            [t.dataset.id, t.dataset.author, t.dataset.desc, t.getAttribute('data-search') || ''].join(' ').toLowerCase());
           eligible = terms.every(function(term) {{ return haystack.includes(term); }});
         }}
         var hasDemo = t.hasAttribute('data-has-demo');
@@ -5540,7 +5569,7 @@ def build_full_html():
         r1_count=r1_count,
         r2_count=r2_count,
         r3_count=r3_count,
-        domain_counts=(m_count, cad_count, robot_count, anim_count, re_count, audio_count),
+        domain_counts=(m_count, cad_count, robot_count, anim_count, re_count, audio_count, video_count),
         pdf_pages=pdf_pages,
         pdf_size_str=pdf_size_str,
         latest_date_iso=latest_date_iso,
@@ -5650,7 +5679,7 @@ def write_paper_landing_page(total_count, n_suites, r1_count, r2_count, r3_count
     citation_pdf_url rule) always parse the complete citation metadata and abstract."""
     if not ENABLE_PDF_DOWNLOAD:
         return
-    m_count, cad_count, robot_count, anim_count, re_count, audio_count = domain_counts
+    m_count, cad_count, robot_count, anim_count, re_count, audio_count, video_count = domain_counts
     abstract_html = read_abstract_html()
     latest_slash = latest_date_iso.replace("-", "/")
     month_year = format_month_year(latest_date_iso)
@@ -5868,7 +5897,7 @@ def write_paper_landing_page(total_count, n_suites, r1_count, r2_count, r3_count
 
     <section aria-labelledby="coverage-heading">
       <h2 id="coverage-heading">Explore the evidence</h2>
-      <p>We group {int(CORPUS['posts']):,} public posts into <a href="index.html#view-gallery">{total_count:,} cases</a>. The archive covers 3D modeling ({m_count}), industrial design and CAD ({cad_count}), robot control ({robot_count}), animation ({anim_count}), reverse engineering ({re_count}) and audio ({audio_count}).</p>
+      <p>We group {int(CORPUS['posts']):,} public posts into <a href="index.html#view-gallery">{total_count:,} cases</a>. The archive covers 3D modeling ({m_count}), industrial design and CAD ({cad_count}), robot control ({robot_count}), animation ({anim_count}), reverse engineering ({re_count}), audio ({audio_count}) and video generation ({video_count}).</p>
       <p>Readers can inspect code for {r1_count} cases, try {r2_count} interactive demos and view recordings or images for the other {r3_count}. The <a href="index.html#view-stats">{n_suites} evaluations</a> include benchmarks, live leaderboards and smaller studies.</p>
       <ul class="links-list">
         <li><a href="index.html#benchmarks?model=gpt-6.3">Browse evaluations with GPT-6.3 results</a></li>

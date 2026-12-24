@@ -23,7 +23,7 @@
 .featured-work, .survey-section-head, #benchmarks-section, .archive-coverage { font-family: var(--font-sans); }
 .example-strip {
   display: grid;
-  grid-template-columns: repeat(6,minmax(0,1fr));
+  grid-template-columns: repeat(7,minmax(0,1fr));
   gap: .78rem;
   text-align: left;
 }
@@ -213,7 +213,7 @@
   .gallery-page-layout > .gallery-toc-sidebar { order: 2; }
 }
 @media (max-width: 930px) {
-  .example-strip { grid-template-columns: repeat(3, minmax(0,1fr)); gap: 1rem; }
+  .example-strip { grid-template-columns: repeat(4, minmax(0,1fr)); gap: 1rem; }
   .research-links { justify-content: center; }
 }
 @media (max-width: 740px) {
@@ -243,6 +243,7 @@
 }
 @media (max-width: 550px) {
   .example-strip { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1rem .75rem; }
+  .example-strip > :last-child:nth-child(odd) { grid-column: 1 / -1; justify-self: center; width: calc(50% - .375rem); }
   .featured-work { padding-inline: .35rem; }
   .research-links { flex-direction: column-reverse; }
   .html-reader-layout > .academic-header { margin-bottom: 1.3rem; }
@@ -565,3 +566,6 @@
 @media (max-width: 768px) {
   .tile-badge-questioned { font-size: 11px; padding: 0.1rem 0.4rem; }
 }
+
+/* Performance (2026-12-24): lay out off-screen gallery sections only when they come near the viewport. */
+.gallery-domain-section { content-visibility: auto; contain-intrinsic-size: auto 2400px; }
