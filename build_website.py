@@ -2163,23 +2163,46 @@ def _scan_models(text):
 MODEL_LABEL_PRIORITY = ["GPT-Ada", "Claude Opus 5.6", "Claude Sonnet 5.6", "GPT-6.3 Astra", "Claude Fable 5.2", "Claude Opus 5.5", "Gemini 4 Neon", "Gemini 4 Carbon", "GPT-6.2 Astra", "GPT-6.2 Sol"]
 
 
-# The gallery's default order puts the cases that name the newest models first in every category (maintainer requests,
-# 2026-12-13 for GPT-6.3 Astra and 2026-12-24 "Ada和5.6都加上"): tier 1 = models released on 2026-12-21, tier 2 = GPT-6.3 Astra.
-NEWEST_TIERS = [["GPT-Ada", "Claude Opus 5.6", "Claude Sonnet 5.6"], ["GPT-6.3 Astra"]]
-NEWEST_LABEL = "GPT-Ada, Claude Opus 5.6 and Sonnet 5.6, then GPT-6.3 Astra"
+# The gallery's default order (maintainer request, 2026-12-28): Rank 1, then Rank 2, then Rank 3, and within a rank the
+# cases with the most recently released model first. A case that names several models counts as its newest one.
+# General-availability dates from the vendors' pages, checked against the models.dev and OpenRouter catalogues on
+# 2026-12-28. A name that gives only a version (GPT-6, Gemini 4) takes the date of that version's first model.
+# Names without a version (Claude, Codex, "Model not named") have no date and come last in their rank.
+MODEL_RELEASED = {
+    # OpenAI
+    "GPT-Ada": "2026-12-21", "GPT-6.3 Astra": "2026-12-11", "GPT-6.3": "2026-12-11", "GPT-6.2 Astra": "2026-11-17", "GPT-6.2 Sol": "2026-11-17",
+    "GPT-6.1 Terra": "2026-10-26", "GPT-6.1 Sol": "2026-09-29", "GPT-6 Sol": "2026-09-22", "GPT-6 Luna": "2026-09-22",
+    "GPT-6 Astra": "2026-09-03", "GPT-6 Astra Pro": "2026-09-03", "GPT-6": "2026-09-03",
+    "GPT-5.6 Sol": "2026-07-09", "GPT-5.6 Luna": "2026-07-09", "GPT-5.6": "2026-07-09", "GPT-5.5": "2026-04-23", "GPT-5.4": "2026-03-05", "GPT-4 Turbo": "2023-11-06",
+    # Anthropic
+    "Claude Opus 5.6": "2026-12-21", "Claude Sonnet 5.6": "2026-12-21", "Claude Fable 5.2": "2026-11-09", "Claude Haiku 5.5": "2026-10-07",
+    "Claude Sonnet 5.5": "2026-09-28", "Claude Opus 5.5": "2026-09-22", "Claude Fable 5.1": "2026-09-01", "Claude Opus 5": "2026-07-24",
+    "Claude Sonnet 5": "2026-06-30", "Claude Fable 5": "2026-06-09", "Claude Opus 4.8": "2026-05-28", "Claude Opus 4.7": "2026-04-16",
+    "Claude Opus 4.6": "2026-02-05", "Claude Haiku 4.5": "2025-10-15",
+    # Google
+    "Gemini 4 Neon": "2026-11-18", "Gemini 4 Hydrogen": "2026-11-12", "Gemini 4 Carbon": "2026-11-10", "Gemini 4 Argon": "2026-10-13",
+    "Gemini 4 Pro": "2026-10-13", "Gemini 4": "2026-10-13",  # "Gemini 4 Pro" is the authors' name; Google has no model called that
+    "Gemini 3.8 Flash": "2026-09-02", "Gemini 3.8": "2026-09-02", "Gemini 3.6 Flash": "2026-07-21", "Gemini 3.5 Flash": "2026-05-19",
+    "Gemini 3.1 Pro": "2026-02-19", "Gemini 2.5 Pro": "2025-06-17",
+    # others
+    "Qwen4 35B-A3B": "2026-12-04", "MiniMax M4": "2026-12-03", "StepFun Step 5": "2026-12-01", "Amazon Ergo 1.0": "2026-12-01", "GLM-5.4": "2026-11-23",
+    "Inkling 2 Mini": "2026-11-20", "Qwen4 Max": "2026-11-16", "Inkling 2 Small": "2026-11-05", "Hy4": "2026-11-04", "Kimi K3.1 Pro": "2026-10-23", "Kimi K3.1": "2026-10-23",
+    "MiniMax M3.1 Flash": "2026-10-19", "Meta Muse Wonder 1.0": "2026-10-12", "Meta Muse Wonder": "2026-10-12", "MiMo-V2.6-Pro": "2026-09-22", "MiMo 2.6": "2026-09-22",
+    "Grok 4.7": "2026-09-21", "Grok 4.7 Fast": "2026-09-21", "DeepSeek V4.1 Flash": "2026-09-10", "Meta Muse Spark 1.3": "2026-09-02",
+    "Qwen3.8 Flash Next": "2026-08-27", "GLM-5.3 Flash": "2026-08-26", "MiniMax H3 Max": "2026-08-26", "Qwen3.8 27B": "2026-08-14", "Grok 4.6": "2026-08-12",
+    "Qwen3.8 Max": "2026-08-03", "Qwen3.8": "2026-08-03", "Kimi K3": "2026-07-16", "Grok 4.5": "2026-07-08", "Seed 2.1 Pro": "2026-06-23", "GLM-5.2": "2026-06-16",
+    "DeepSeek V4 Flash": "2026-04-24", "DeepSeek V4 Pro": "2026-04-24",
+}
 
 
-def newest_tier(labels):
-    """1 or 2 for cases naming a model of the first or second tier, 0 otherwise."""
-    names = {l[0] for l in labels}
-    for k, tier in enumerate(NEWEST_TIERS, 1):
-        if names & set(tier):
-            return k
-    return 0
+def model_date(labels):
+    """Release date of the newest model a card names, as an integer such as 20261211; 0 if no name has a date."""
+    return max((int(MODEL_RELEASED[l[0]].replace("-", "")) for l in labels if l[0] in MODEL_RELEASED), default=0)
 
 
-def names_newest_model(item):
-    return newest_tier(item.get("model_labels") or model_labels(item.get("model", ""), item["id"]))
+def gallery_order_key(item):
+    labels = item.get("model_labels") or model_labels(item.get("model", ""), item["id"])
+    return (int(item["rank_num"]), -model_date(labels), item["order_index"])
 
 
 def order_labels(labels):
@@ -2579,7 +2602,7 @@ def render_tile_html(item, stack_id=""):
     # for the Model filter: the card's model names and their vendors, "|"-separated
     models_attr = (f' data-models="{html_escape("|".join(dict.fromkeys(l[0] for l in labels)))}"'
                    f' data-vendors="{"|".join(sorted({l[1] for l in labels}))}"'
-                   + (f' data-newest="{newest_tier(labels)}"' if newest_tier(labels) else ""))
+                   + (f' data-mdate="{model_date(labels)}"' if model_date(labels) else ""))
     return f"""
     <div class="gallery-tile {domain_class} {rank_class}{co_class}" data-domain="{item['domain']}" data-rank="{item['rank']}" data-rank-num="{item['rank_num']}" data-order="{item['order_index']}" data-id="{item['id']}" data-author="{html_escape(item['author'])}" data-desc="{html_escape(item['title'] + ' ' + item['desc'])}" data-search="{html_escape(search_blob)}"{q_attr}{models_attr}{stack_attr}{game_attr}>
       {media_wrap_html}
@@ -3119,8 +3142,8 @@ def build_case_sections_html(gallery_items, games=None):
             html.append(f'<nav class="games-jumps" aria-label="Game categories">{game_links(games)}</nav>')
         for sub_title, items in sub_dict.items():
             slug = ("games-" if games is not None else "") + slugify(sub_title)
-            # default order: cases that name the newest model first, then archive order (rank 1, 2, 3)
-            items = sorted(items, key=lambda it: (names_newest_model(it) or 9, it["order_index"]))
+            # default order: rank 1, 2, 3; within a rank the newest model first, then archive order
+            items = sorted(items, key=gallery_order_key)
             # one stack per author with STACK_MIN or more cases here, placed where the
             # author's first case sits; the member tiles follow in the same order
             by_author = {}
@@ -3626,9 +3649,9 @@ def build_full_html():
             <div class="gallery-sort-wrap" style="display: flex; align-items: center; gap: 0.5rem; font-family: var(--font-sans); font-size: 0.85rem;">
               <label for="gallery-sort" style="color: var(--ink-secondary); font-weight: 600;">Sort:</label>
               <select id="gallery-sort" onchange="sortGallery()" style="padding: 0.35rem 0.65rem; border-radius: 4px; border: 1px solid var(--border-subtle); background: var(--bg-surface); color: var(--ink-primary); font-family: var(--font-sans); font-size: 0.85rem; cursor: pointer;">
-                <option value="newest">Newest models first ({NEWEST_LABEL})</option>
+                <option value="rank">Rank 1 → 2 → 3, newest models first in each rank</option>
+                <option value="newest">Newest models first, any rank</option>
                 <option value="default">Archive order</option>
-                <option value="rank">Evidence rank (1 → 2 → 3)</option>
                 <option value="id">Case ID (A–Z)</option>
               </select>
             </div>
@@ -4107,24 +4130,17 @@ def build_full_html():
         var isGameGrid = gamesSection.contains(grid);
 
         tiles.sort(function(a, b) {{
-          if (sortBy === 'newest') {{
-            var nA = Number(a.getAttribute('data-newest') || 9);
-            var nB = Number(b.getAttribute('data-newest') || 9);
-            if (nA !== nB) return nA - nB;
+          if (sortBy === 'rank' || sortBy === 'newest') {{
+            // by evidence rank and by the release date of the newest model on the card; ties keep the archive order
+            var rankDiff = Number(a.dataset.rankNum || 3) - Number(b.dataset.rankNum || 3);
+            var dateDiff = Number(b.dataset.mdate || 0) - Number(a.dataset.mdate || 0);
+            var diff = sortBy === 'rank' ? (rankDiff || dateDiff) : (dateDiff || rankDiff);
+            if (diff) return diff;
             if (isGameGrid) {{
-              var rankDiff = Number(a.dataset.rankNum) - Number(b.dataset.rankNum);
-              if (rankDiff) return rankDiff;
               var demoDiff = Number(b.hasAttribute('data-has-demo')) - Number(a.hasAttribute('data-has-demo'));
               if (demoDiff) return demoDiff;
             }}
             return parseInt(a.getAttribute('data-order') || '0', 10) - parseInt(b.getAttribute('data-order') || '0', 10);
-          }} else if (sortBy === 'rank') {{
-            var rA = parseInt(a.getAttribute('data-rank-num') || '3', 10);
-            var rB = parseInt(b.getAttribute('data-rank-num') || '3', 10);
-            if (rA !== rB) return rA - rB;
-            var oA = parseInt(a.getAttribute('data-order') || '0', 10);
-            var oB = parseInt(b.getAttribute('data-order') || '0', 10);
-            return oA - oB;
           }} else if (sortBy === 'id') {{
             var idA = a.getAttribute('data-id') || '';
             var idB = b.getAttribute('data-id') || '';
