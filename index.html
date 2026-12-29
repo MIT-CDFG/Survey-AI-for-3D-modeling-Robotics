@@ -28,7 +28,7 @@
   <meta name="citation_author" content="Jones, Benjamin Tod">
   <meta name="citation_author" content="Matusik, Wojciech">
   <meta name="citation_publication_date" content="2026/09/22">
-  <meta name="citation_online_date" content="2026/12/28">
+  <meta name="citation_online_date" content="2026/12/29">
   <meta name="citation_technical_report_institution" content="MIT CSAIL, Computational Design and Fabrication Group">
   <meta name="citation_abstract_html_url" content="https://mit-cdfg.github.io/Survey-AI-for-3D-modeling-Robotics/paper.html">
   <meta name="citation_fulltext_html_url" content="https://mit-cdfg.github.io/Survey-AI-for-3D-modeling-Robotics/">
@@ -45,7 +45,7 @@
   "url": "https://mit-cdfg.github.io/Survey-AI-for-3D-modeling-Robotics/",
   "mainEntityOfPage": "https://mit-cdfg.github.io/Survey-AI-for-3D-modeling-Robotics/",
   "datePublished": "2026-09-22",
-  "dateModified": "2026-12-28",
+  "dateModified": "2026-12-29",
   "inLanguage": "en",
   "author": [
     {
@@ -211,7 +211,7 @@
 
       <!-- Paper Header Block (Scoped strictly to Full Paper View) -->
       <header class="academic-header">
-        <div class="header-pre-tag">Living survey <span aria-hidden="true">·</span> Updated <time datetime="2026-12-28">2026-12-28</time></div>
+        <div class="header-pre-tag">Living survey <span aria-hidden="true">·</span> Updated <time datetime="2026-12-29">2026-12-29</time></div>
         <h1 class="main-paper-title">On the Opportunities and Risks of Frontier Models for 3D Modeling, Computational Design and Robotics</h1>
         <div class="affiliation-row"><strong>Computational Design and Fabrication Group</strong> · MIT CSAIL</div>
         <p class="survey-intro">Since September 2026, we have tracked how people use frontier models to build, animate and control physical and virtual systems. Explore <strong>2,774 public posts</strong> grouped by project, then check the evidence behind each result.</p>
@@ -7938,10 +7938,10 @@ recovers 103 episodes; with five candidates and a check by the same
 model against geometry computed by code, it recovers 239, against 267
 for GPT-6 Astra at high effort. RoboVerify costs $1.09 per RoboDojo
 episode against $11.18 for GPT-6 Astra. A recovery completes the
-interrupted subgoal rather than the whole task, except on RoboCasa, and
-the released code defaults to a later release of the model than the one
-in the paper <span class="citation-group">(<a href="#ref-liu2026roboverify" class="citation-link" data-refs="ref-liu2026roboverify" title="[260] View in References">Y. Liu et al. 2026</a>;
-<a href="#ref-roboverify2026repo" class="citation-link" data-refs="ref-roboverify2026repo" title="[390] View in References">RoboVerify authors 2026</a>)</span>.</p>
+interrupted subgoal rather than the whole task, except on RoboCasa and
+in four of the six PolaRiS tasks, and the released code defaults to a
+later release of the model than the one in the paper <span class="citation-group">(<a href="#ref-liu2026roboverify" class="citation-link" data-refs="ref-liu2026roboverify" title="[260] View in References">Y.
+Liu et al. 2026</a>; <a href="#ref-roboverify2026repo" class="citation-link" data-refs="ref-roboverify2026repo" title="[390] View in References">RoboVerify authors 2026</a>)</span>.</p>
 <h4>Trajectory selection and
 structured retrieval.</h4>
 <p>Structured visual references, such as rendered trajectories or
@@ -8876,8 +8876,8 @@ Dec <a href="#ref-liu2026roboverify" class="citation-link" data-refs="ref-liu20
 <td style="text-align: left;">520 replayed <span
 class="math inline"><em>π</em><sub>0.5</sub></span> failures (RoboDojo
 220, RoboCasa 180, PolaRiS 120); same controller and step budget; five
-candidates and one check per round; recovery of the interrupted
-subgoal</td>
+candidates and one check per round; recovery of the interrupted subgoal
+(the whole task on RoboCasa and in four of six PolaRiS tasks)</td>
 <td style="text-align: left;">267/520 (51.4%) at high effort;
 $6.45–$13.76 per episode</td>
 <td style="text-align: left;">DeepSeek-V4.1-Flash: 103/520 with one
@@ -17740,7 +17740,7 @@ related research to the companion archive through pull requests.</p>
           </tr>
           <tr data-gpt63="0">
             <th scope="row"><div class="bench-name">TakeOver-520, recovery after π0.5 failures with RoboVerify (arXiv v3) (<a class="academic-link" href="#case-r166" onclick="openArchiveCase('R166', 'robotics'); return false;">case R166</a>)</div>
-              <details class="bench-method"><summary>Test setup</summary><div>520 replayed failures of the released π0.5 checkpoints on 35 tasks: RoboDojo-220 (two ARX X5 arms in Isaac Sim; 11 tasks, six from the original suite), RoboCasa-180 (a mobile Franka in MuJoCo kitchens) and PolaRiS-120 (a Franka with a Robotiq gripper in Gaussian-splat scenes, Isaac Sim). The agent sees calibrated RGB-D views and proprioception and returns end-effector targets; 300 control steps after the failure (400 on RoboCasa). Success means the interrupted subgoal is done (on RoboCasa, the whole atomic task). Cost is computed from logged tokens at list prices</div></details>
+              <details class="bench-method"><summary>Test setup</summary><div>520 replayed failures of the released π0.5 checkpoints on 35 tasks: RoboDojo-220 (two ARX X5 arms in Isaac Sim; 11 tasks, six from the original suite), RoboCasa-180 (a mobile Franka in MuJoCo kitchens) and PolaRiS-120 (a Franka with a Robotiq gripper in Gaussian-splat scenes, Isaac Sim). The agent sees calibrated RGB-D views and proprioception and returns end-effector targets; 300 control steps after the failure (400 on RoboCasa). Success means the interrupted subgoal is done on RoboDojo and on two of the six PolaRiS tasks (stacking blocks and bussing food); the other four PolaRiS tasks need the whole instruction, and RoboCasa the whole atomic task. Cost is computed from logged tokens at list prices</div></details>
             </th>
             <td class="bench-comparison"><div class="bench-results">DeepSeek-V4.1-Flash (snapshot 1017), one candidate per round: 103/520 (19.8%); RoboDojo 25.0%, RoboCasa 9.4%, PolaRiS 25.8%. RoboVerify (the same model, five candidates and one self-verification per round): 239/520 (46.0%); RoboDojo 50.5%, RoboCasa 33.3%, PolaRiS 56.7%; $1.09, $1.69 and $0.87 per episode. The control budget is matched, the inference is not. Real robot (two YAM arms, three whole tasks, 8 interleaved trials per task and method, low effort): 20.8%, 75.0% and 79.2% for one candidate, RoboVerify and Astra</div><div class="bench-original"><b>GPT-6 Astra</b> High effort, one candidate per round: 267/520 recovered (51.4%); RoboDojo 55.0%, RoboCasa 38.3%, PolaRiS 64.2%; $11.18, $13.76 and $6.45 per episode</div></td>
             <td class="benchmark-source-cell"><div class="bench-links"><a class="academic-link" href="https://arxiv.org/abs/2611.40769" target="_blank" rel="noopener noreferrer">paper<span aria-hidden="true">&nbsp;↗</span></a>; <a class="academic-link" href="https://roboverify.github.io/" target="_blank" rel="noopener noreferrer">project<span aria-hidden="true">&nbsp;↗</span></a>; <a class="academic-link" href="https://github.com/roboverify/roboverify" target="_blank" rel="noopener noreferrer">code<span aria-hidden="true">&nbsp;↗</span></a> (MIT); <a class="academic-link" href="https://huggingface.co/datasets/jackyk02/TakeOver-520" target="_blank" rel="noopener noreferrer">TakeOver-520<span aria-hidden="true">&nbsp;↗</span></a></div><div class="bench-by">Yize Liu, Jacky Kwok and colleagues (Stanford University, NVIDIA); arXiv 2611.40769 v1 2026-11-30, v3 2026-12-11; code 2026-12-10; read 2026-12-21</div></td>
@@ -40918,7 +40918,7 @@ related research to the companion archive through pull requests.</p>
       </div>
     </div>
 
-    <div class="gallery-tile cat-robotics rank-1" data-domain="robotics" data-rank="rank-1" data-rank-num="1" data-order="724" data-id="R166" data-author="Yize Liu, Jacky Kwok, Yining Hong, Luis Pabon, Jadelynn Dao, Zhi Cao, Chongkai Gao, Yejin Choi, Azalia Mirhoseini, Leonidas Guibas and Marco Pavone" data-desc="RoboVerify: a cheaper model samples five robot actions and checks them itself before one runs When a trained policy fails, a language-model agent takes over the robot. In each round RoboVerify asks the model for five candidate actions, each with its own tool calls and measurements. A fresh copy of the same model then picks one by checking the candidates against geometry computed by code; it sees what each candidate proposed and measured, not its reasoning. The authors built TakeOver-520 from recorded failures of π0.5: 220 episodes in RoboDojo (11 two-arm tasks, six from the original suite and five added), 180 in RoboCasa and 120 in PolaRiS, each starting where the policy failed. With DeepSeek-V4.1-Flash, one candidate per round recovers 103 of the 520 episodes and RoboVerify 239; GPT-6 Astra at high effort recovers 267 (see [Benchmarks](#robotics-and-embodied)). All methods share the controller and the limit on control steps, but not the inference: RoboVerify draws five candidates and makes one check per round, and it still costs $1.09 per RoboDojo episode against $11.18 for Astra. In RoboDojo and PolaRiS a recovery finishes the interrupted step, not the whole task. On two real YAM arms the three methods ran three whole tasks, eight interleaved trials each at low effort: one candidate succeeded in 5 of 24 trials, RoboVerify in 18 and Astra in 19. The clips show a RoboDojo takeover after a dropped block and RoboVerify folding a shirt on the real arms. The repository defaults to a later release of the model (1214) and, since 2026-12-15, caps tool calls; its quickstart covers 20 of the 520 episodes, so running it does not reproduce the paper&#x27;s numbers." data-search="arxiv manipulation evaluations deepseek-v4.1-flash (snapshot 1017 in the paper; the code defaults to release 1214); gpt-6 astra as the frontier comparison robodojo and polaris in isaac sim, robocasa in mujoco, a contact-graspnet grasp service, two i2rt yam arms" data-models="DeepSeek V4.1 Flash|GPT-6 Astra" data-vendors="openai|other" data-mdate="20260910">
+    <div class="gallery-tile cat-robotics rank-1" data-domain="robotics" data-rank="rank-1" data-rank-num="1" data-order="724" data-id="R166" data-author="Yize Liu, Jacky Kwok, Yining Hong, Luis Pabon, Jadelynn Dao, Zhi Cao, Chongkai Gao, Yejin Choi, Azalia Mirhoseini, Leonidas Guibas and Marco Pavone" data-desc="RoboVerify: a cheaper model samples five robot actions and checks them itself before one runs When a trained policy fails, a language-model agent takes over the robot. In each round RoboVerify asks the model for five candidate actions, each with its own tool calls and measurements. A fresh copy of the same model then picks one by checking the candidates against geometry computed by code; it sees what each candidate proposed and measured, not its reasoning. The authors built TakeOver-520 from recorded failures of π0.5: 220 episodes in RoboDojo (11 two-arm tasks, six from the original suite and five added), 180 in RoboCasa and 120 in PolaRiS, each starting where the policy failed. With DeepSeek-V4.1-Flash, one candidate per round recovers 103 of the 520 episodes and RoboVerify 239; GPT-6 Astra at high effort recovers 267 (see [Benchmarks](#robotics-and-embodied)). All methods share the controller and the limit on control steps, but not the inference: RoboVerify draws five candidates and makes one check per round, and it still costs $1.09 per RoboDojo episode against $11.18 for Astra. In RoboDojo a recovery finishes the interrupted step, not the whole task. In PolaRiS that holds for two of the six tasks (stacking blocks and bussing food); the other four, and all RoboCasa tasks, must be completed in full. On two real YAM arms the three methods ran three whole tasks, eight interleaved trials each at low effort: one candidate succeeded in 5 of 24 trials, RoboVerify in 18 and Astra in 19. The clips show a RoboDojo takeover after a dropped block and RoboVerify folding a shirt on the real arms. The repository defaults to a later release of the model (1214) and, since 2026-12-15, caps tool calls; its quickstart covers 20 of the 520 episodes, so running it does not reproduce the paper&#x27;s numbers." data-search="arxiv manipulation evaluations deepseek-v4.1-flash (snapshot 1017 in the paper; the code defaults to release 1214); gpt-6 astra as the frontier comparison robodojo and polaris in isaac sim, robocasa in mujoco, a contact-graspnet grasp service, two i2rt yam arms" data-models="DeepSeek V4.1 Flash|GPT-6 Astra" data-vendors="openai|other" data-mdate="20260910">
       <div class="tile-img-wrap" role="button" tabindex="0" aria-label="Open preview of R166" onclick="openShowcaseModal('https://frank-zy-dou.github.io/awesome-ai-3d-modeling-robotics/assets/images/r166-roboverify-tower-takeover.jpg', 'R166', 'RoboVerify: a cheaper model samples five robot actions and checks them itself before one runs', 'Yize Liu, Jacky Kwok, Yining Hong, Luis Pabon, Jadelynn Dao, Zhi Cao, Chongkai Gao, Yejin Choi, Azalia Mirhoseini, Leonidas Guibas and Marco Pavone', 'https://arxiv.org/abs/2611.40769', 'arXiv', 'RANK 1 · CODE', 'rank-1', 'https://github.com/roboverify/roboverify', '', 'https://huggingface.co/datasets/frankzydou/awesome-ai-3d-modeling-robotics-media/resolve/main/videos/r166-roboverify-tower-takeover.mp4', 'DeepSeek-V4.1-Flash (snapshot 1017 in the paper; the code defaults to release 1214); GPT-6 Astra as the frontier comparison', 'RoboDojo and PolaRiS in Isaac Sim, RoboCasa in MuJoCo, a Contact-GraspNet grasp service, two I2RT YAM arms', 'Manipulation evaluations', '', '')">
         <img src="https://frank-zy-dou.github.io/awesome-ai-3d-modeling-robotics/assets/images/r166-roboverify-tower-takeover.jpg" alt="R166" loading="lazy" decoding="async" onerror="this.onerror=null;if(this.src.indexOf('frank-zy-dou.github.io')===-1){this.src='https://frank-zy-dou.github.io/awesome-ai-3d-modeling-robotics/assets/images/r166-roboverify-tower-takeover.jpg';}">
         <div class="tile-badges-overlay">
