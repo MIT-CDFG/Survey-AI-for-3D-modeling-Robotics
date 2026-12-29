@@ -43821,6 +43821,76 @@
   },
   {
     "order_index": 1183,
+    "id": "V22",
+    "domain": "video",
+    "subsection": "Films rendered from code",
+    "rank_num": 1,
+    "rank": "rank-1",
+    "rank_label": "RANK 1 \u00b7 CODE",
+    "rank_title": "Rank 1 \u00b7 Public implementation",
+    "title": "The Dragon's Oath: an interactive film of a Japanese dojo that rises from an ink drawing, written in three.js by GPT-6.3 Astra",
+    "author": "Marcel (@marcthecreatorr)",
+    "coauthors": [],
+    "source_url": "https://x.com/marcthecreatorr/status/2132810431215325571",
+    "platform": "X",
+    "desc": "The author writes that the model \"built the entire scene from scratch using three.js and custom shaders\", in \"1h 40m with just two prompts\" and \"9,295 lines of code\". The prompt count and the time are the author's figures; the repository's 16 commits run from 2026-12-14 to 2026-12-15, and its source holds about 9,350 lines (counted on 2026-12-28). [A reply](https://x.com/marcthecreatorr/status/2132810448588156996) links the repository. Its README describes a silent film of 40 shots in 2 min 28 s: an ink drawing turns into a mountain sanctuary, carpenters raise the dojo beam by beam, and a jade dragon circles the valley at night. The drawing and the buildings share one site plan, and pressing E switches from the film to free exploration. The notes say the player was measured only on a software renderer without a GPU, and that the work \"remains visibly stylized\". The post's clip is shorter than the film, at 105 s, and its music is [a commercial song](https://x.com/marcthecreatorr/status/2132814127978717432), so the archived copy has no sound.",
+    "img_url": "https://frank-zy-dou.github.io/awesome-ai-3d-modeling-robotics/assets/images/v22-astra63-dragons-oath-marcel.jpg",
+    "remote_img": "https://frank-zy-dou.github.io/awesome-ai-3d-modeling-robotics/assets/images/v22-astra63-dragons-oath-marcel.jpg",
+    "rel_img": "assets/images/v22-astra63-dragons-oath-marcel.jpg",
+    "video_url": "https://huggingface.co/datasets/frankzydou/awesome-ai-3d-modeling-robotics-media/resolve/main/videos/v22-astra63-dragons-oath-marcel.mp4",
+    "code_url": "https://github.com/marcyxoxo/dojo-construct",
+    "code_label": "marcyxoxo/dojo-construct",
+    "code_url2": "",
+    "code_label2": "",
+    "demo_url": "https://github.com/marcyxoxo/dojo-construct/raw/refs/heads/main/The-Dragons-Oath.html",
+    "demo_label": "offline HTML player, a 13 MB download",
+    "model": "GPT-6.3 Astra (xhigh, per the author)",
+    "model_labels": [
+      [
+        "GPT-6.3 Astra",
+        "openai",
+        false
+      ]
+    ],
+    "tools": "three.js; TypeScript; GLSL"
+  },
+  {
+    "order_index": 1184,
+    "id": "V23",
+    "domain": "video",
+    "subsection": "Films rendered from code",
+    "rank_num": 1,
+    "rank": "rank-1",
+    "rank_label": "RANK 1 \u00b7 CODE",
+    "rank_title": "Rank 1 \u00b7 Public implementation",
+    "title": "The Last Christmas Delivery: a 41-shot Blender short in which Claude Opus 5.6 wrote every shot as a Python function",
+    "author": "Marcel (@marcthecreatorr)",
+    "coauthors": [],
+    "source_url": "https://x.com/marcthecreatorr/status/2136905911130046634",
+    "platform": "X",
+    "desc": "The author writes \"no video generation model was used, and every single shot is pure python code\", and reports a render on a laptop with an RTX 3060 and \"~313M tokens total (97% cached input)\". The two build times differ: the post says \"~6 hours to build, not counting render time\", and the README says \"about 27 hours from the first message to the final cut\". [A reply](https://x.com/marcthecreatorr/status/2136905918218653726) links the repository, with about 12,500 lines of Python and shell for 2,702 frames. The film follows an elf who takes a forgotten present by steam train, through an avalanche, under the ice and across the sky. A rigid-body simulation drives the train crash down to the ice, and the engine then closes into a submarine of 5,826 pieces. The README lists other people's work in the film: the base human meshes, the horses, scanned trees, rock and snow, the skies and clouds, and elevation data of real Swiss mountains. [The voices](https://x.com/marcthecreatorr/status/2136907519553372571) and some sound effects come from ElevenLabs. The author says the model \"[even did the script and everything](https://x.com/marcthecreatorr/status/2136909378091712652)\"; per the README, \"Claude cannot hear\", so a person judged the sound. The assets are not in the repository, which its notes call \"working production code that was never packaged as a tool\".",
+    "img_url": "https://frank-zy-dou.github.io/awesome-ai-3d-modeling-robotics/assets/images/v23-opus56-last-christmas-delivery-marcel.jpg",
+    "remote_img": "https://frank-zy-dou.github.io/awesome-ai-3d-modeling-robotics/assets/images/v23-opus56-last-christmas-delivery-marcel.jpg",
+    "rel_img": "assets/images/v23-opus56-last-christmas-delivery-marcel.jpg",
+    "video_url": "https://huggingface.co/datasets/frankzydou/awesome-ai-3d-modeling-robotics-media/resolve/main/videos/v23-opus56-last-christmas-delivery-marcel.mp4",
+    "code_url": "https://github.com/marcyxoxo/last-christmas-delivery",
+    "code_label": "marcyxoxo/last-christmas-delivery",
+    "code_url2": "",
+    "code_label2": "",
+    "demo_url": "",
+    "demo_label": "Interactive Demo",
+    "model": "Claude Opus 5.6 (per the author; both commits are co-authored by it)",
+    "model_labels": [
+      [
+        "Claude Opus 5.6",
+        "anthropic",
+        false
+      ]
+    ],
+    "tools": "Blender 5.2 (Cycles); Python; ffmpeg; ElevenLabs"
+  },
+  {
+    "order_index": 1185,
     "id": "V13",
     "domain": "video",
     "subsection": "Films rendered from code",
@@ -43855,7 +43925,7 @@
     "tools": "Blender, Meshy MCP"
   },
   {
-    "order_index": 1184,
+    "order_index": 1186,
     "id": "V14",
     "domain": "video",
     "subsection": "Films rendered from code",
@@ -43890,7 +43960,7 @@
     "tools": "Blender, Suno (music), Modal (rendering)"
   },
   {
-    "order_index": 1185,
+    "order_index": 1187,
     "id": "V15",
     "domain": "video",
     "subsection": "Films rendered from code",
@@ -43925,7 +43995,7 @@
     "tools": "Claude Code, Blender, PLATEAU (MLIT), OpenStreetMap, an image generator for the advertising photos"
   },
   {
-    "order_index": 1186,
+    "order_index": 1188,
     "id": "V16",
     "domain": "video",
     "subsection": "Films rendered from code",
@@ -43960,7 +44030,7 @@
     "tools": "Blender"
   },
   {
-    "order_index": 1187,
+    "order_index": 1189,
     "id": "V17",
     "domain": "video",
     "subsection": "Films rendered from code",
@@ -43995,7 +44065,7 @@
     "tools": "professional 3D tools and simulation code (not named on the page)"
   },
   {
-    "order_index": 1188,
+    "order_index": 1190,
     "id": "V18",
     "domain": "video",
     "subsection": "Films rendered from code",
@@ -44030,7 +44100,7 @@
     "tools": "Blender"
   },
   {
-    "order_index": 1189,
+    "order_index": 1191,
     "id": "M30",
     "domain": "video",
     "subsection": "Previsualization and animation-to-video workflows",
@@ -44065,7 +44135,7 @@
     "tools": "Higgsfield, Seedance 2.5"
   },
   {
-    "order_index": 1190,
+    "order_index": 1192,
     "id": "M40",
     "domain": "video",
     "subsection": "Previsualization and animation-to-video workflows",
@@ -44100,7 +44170,7 @@
     "tools": "Higgsfield; Blender; After Effects"
   },
   {
-    "order_index": 1191,
+    "order_index": 1193,
     "id": "M45",
     "domain": "video",
     "subsection": "Previsualization and animation-to-video workflows",
@@ -44135,7 +44205,7 @@
     "tools": "Blender; FLORA"
   },
   {
-    "order_index": 1192,
+    "order_index": 1194,
     "id": "M70",
     "domain": "video",
     "subsection": "Previsualization and animation-to-video workflows",
@@ -44170,7 +44240,7 @@
     "tools": "Blender; MCP; Magnific; MiniMax H3 named as an example"
   },
   {
-    "order_index": 1193,
+    "order_index": 1195,
     "id": "M76",
     "domain": "video",
     "subsection": "Previsualization and animation-to-video workflows",
@@ -44205,7 +44275,7 @@
     "tools": "Codex; Blender"
   },
   {
-    "order_index": 1194,
+    "order_index": 1196,
     "id": "M83",
     "domain": "video",
     "subsection": "Previsualization and animation-to-video workflows",
@@ -44240,7 +44310,7 @@
     "tools": "Blender, PixVerse, Seedance 2.5"
   },
   {
-    "order_index": 1195,
+    "order_index": 1197,
     "id": "A36",
     "domain": "video",
     "subsection": "Previsualization and animation-to-video workflows",
@@ -44275,7 +44345,7 @@
     "tools": "Blender MCP; Seedance 2.5; DaVinci Resolve Studio (Fusion)"
   },
   {
-    "order_index": 1196,
+    "order_index": 1198,
     "id": "A37",
     "domain": "video",
     "subsection": "Previsualization and animation-to-video workflows",
@@ -44310,7 +44380,7 @@
     "tools": "Codex; Blender MCP; Seedance 2.5; FLORA; Nano Banana Pro"
   },
   {
-    "order_index": 1197,
+    "order_index": 1199,
     "id": "A38",
     "domain": "video",
     "subsection": "Previsualization and animation-to-video workflows",
@@ -44345,7 +44415,7 @@
     "tools": "Seedance 2.5 (through Atlas Cloud)"
   },
   {
-    "order_index": 1198,
+    "order_index": 1200,
     "id": "A39",
     "domain": "video",
     "subsection": "Previsualization and animation-to-video workflows",
@@ -44380,7 +44450,7 @@
     "tools": "Blender MCP; Seedance 2.0"
   },
   {
-    "order_index": 1199,
+    "order_index": 1201,
     "id": "A40",
     "domain": "video",
     "subsection": "Previsualization and animation-to-video workflows",
@@ -44415,7 +44485,7 @@
     "tools": "Blender MCP; Seedance 2; Midjourney; ChatGPT"
   },
   {
-    "order_index": 1200,
+    "order_index": 1202,
     "id": "A41",
     "domain": "video",
     "subsection": "Previsualization and animation-to-video workflows",
@@ -44450,7 +44520,7 @@
     "tools": "Seedream 5 Pro; Blender; Seedance 2.0"
   },
   {
-    "order_index": 1201,
+    "order_index": 1203,
     "id": "A42",
     "domain": "video",
     "subsection": "Previsualization and animation-to-video workflows",
@@ -44485,7 +44555,7 @@
     "tools": "Blender MCP; Three.js; ChatGPT; Seedance"
   },
   {
-    "order_index": 1202,
+    "order_index": 1204,
     "id": "A100",
     "domain": "video",
     "subsection": "Previsualization and animation-to-video workflows",
@@ -44520,7 +44590,7 @@
     "tools": "Codex; Denkocut, the author's video editor (Denkocut/denkocut, AGPL-3.0; a general tool, not this clip's code)"
   },
   {
-    "order_index": 1203,
+    "order_index": 1205,
     "id": "A113",
     "domain": "video",
     "subsection": "Previsualization and animation-to-video workflows",
