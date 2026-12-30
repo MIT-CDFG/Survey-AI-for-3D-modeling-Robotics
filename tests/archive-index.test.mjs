@@ -33,3 +33,14 @@ test('Appendix rank counts match the case archive', () => {
   const counts = [...intro.replace(/\s+/g, ' ').matchAll(/\((\d+) cases\)/g)].map(m => Number(m[1]));
   assert.deepEqual(counts, [1, 2, 3].map(rank => cases.filter(c => c.rank_num === rank).length));
 });
+
+test('README and benchmark controls match the full table and the GPT-6.3 subset', async () => {
+  const readme = await read('README.md');
+  const evaluations = [...home.matchAll(/<tr data-gpt63="([01])">/g)];
+  const reported = evaluations.filter(row => row[1] === '1').length;
+  assert.ok(reported > 0 && reported < evaluations.length);
+  assert.ok(readme.includes('[Compare ' + evaluations.length + ' evaluations]'));
+  assert.ok(readme.includes('shows ' + reported + ' entries with reported results for GPT-6.3 Astra'));
+  assert.ok(home.includes('GPT-6.3 results <b>' + reported + '</b>'));
+  assert.ok(home.includes('id="bench-status" aria-live="polite">' + evaluations.length + ' evaluations'));
+});
