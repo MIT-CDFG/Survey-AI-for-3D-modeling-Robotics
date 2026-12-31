@@ -30009,6 +30009,42 @@
   },
   {
     "order_index": 810,
+    "id": "R173",
+    "domain": "robotics",
+    "subsection": "Learning from demonstration and real-to-sim",
+    "rank_num": 1,
+    "rank": "rank-1",
+    "rank_label": "RANK 1 \u00b7 CODE",
+    "rank_title": "Rank 1 \u00b7 Public implementation",
+    "title": "A Unitree G1 with two Wuji hands replays a dishwashing video in MuJoCo",
+    "author": "Zhiyang (Frank) Dou (@frankzydou)",
+    "coauthors": [],
+    "source_url": "https://x.com/frankzydou/status/2138355072912527860",
+    "platform": "X",
+    "desc": "Dou, a coauthor of this survey, used GPT-6.3 Astra to write the simulation and tuned the motion offline against an [11.67-second clip shared by Zhengzhong Tu](https://x.com/_vztu/status/2135278593303629870). The right hand scrubs each plate with a sponge. The left hand grips the rim and tosses the plate into the rear basin. In [one recorded run](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/blob/main/PlayGround_Reconstruction/dishwashing/results/plates.csv), the robot moved 19 of 26 plates. The base was fixed, the left thumb had a passive pick and the right hand started with the sponge. The run tests simulated contact and motion. Neither cleaning performance nor hardware transfer was tested on a real robot. Alternate views show the [hands](https://huggingface.co/datasets/frankzydou/awesome-ai-3d-modeling-robotics-media/resolve/main/videos/r173-astra63-g1-wuji-dishwashing-frankzydou-2.mp4), the [first grip at one-tenth speed](https://huggingface.co/datasets/frankzydou/awesome-ai-3d-modeling-robotics-media/resolve/main/videos/r173-astra63-g1-wuji-dishwashing-frankzydou-3.mp4) and the [full simulation](https://huggingface.co/datasets/frankzydou/awesome-ai-3d-modeling-robotics-media/resolve/main/videos/r173-astra63-g1-wuji-dishwashing-frankzydou-4.mp4).",
+    "img_url": "https://frank-zy-dou.github.io/awesome-ai-3d-modeling-robotics/assets/images/r173-astra63-g1-wuji-dishwashing-frankzydou.jpg",
+    "remote_img": "https://frank-zy-dou.github.io/awesome-ai-3d-modeling-robotics/assets/images/r173-astra63-g1-wuji-dishwashing-frankzydou.jpg",
+    "rel_img": "assets/images/r173-astra63-g1-wuji-dishwashing-frankzydou.jpg",
+    "video_url": "https://huggingface.co/datasets/frankzydou/awesome-ai-3d-modeling-robotics-media/resolve/main/videos/r173-astra63-g1-wuji-dishwashing-frankzydou.mp4",
+    "code_url": "https://github.com/Frank-ZY-Dou/Dynamics-Modeling/tree/main/PlayGround_Reconstruction",
+    "code_label": "Dynamics-Modeling/PlayGround_Reconstruction",
+    "code_url2": "",
+    "code_label2": "",
+    "demo_url": "",
+    "demo_label": "Interactive Demo",
+    "model": "GPT-6.3 Astra",
+    "model_labels": [
+      [
+        "GPT-6.3 Astra",
+        "openai",
+        false
+      ]
+    ],
+    "setting": "Simulation",
+    "tools": "MuJoCo 3.3.1, Unitree G1, Wuji Hand 2.2, Blender"
+  },
+  {
+    "order_index": 811,
     "id": "R11",
     "domain": "robotics",
     "subsection": "Learning from demonstration and real-to-sim",
@@ -30043,7 +30079,7 @@
     "tools": "MuJoCo"
   },
   {
-    "order_index": 811,
+    "order_index": 812,
     "id": "R15",
     "domain": "robotics",
     "subsection": "Learning from demonstration and real-to-sim",
@@ -30078,7 +30114,7 @@
     "tools": "MuJoCo, Blender"
   },
   {
-    "order_index": 812,
+    "order_index": 813,
     "id": "R24",
     "domain": "robotics",
     "subsection": "Learning from demonstration and real-to-sim",
@@ -30113,7 +30149,7 @@
     "tools": "Blender, Newton, Unitree G1 (simulation)"
   },
   {
-    "order_index": 813,
+    "order_index": 814,
     "id": "R35",
     "domain": "robotics",
     "subsection": "Learning from demonstration and real-to-sim",
@@ -30148,7 +30184,7 @@
     "tools": "MuJoCo; Blender"
   },
   {
-    "order_index": 814,
+    "order_index": 815,
     "id": "R58",
     "domain": "robotics",
     "subsection": "Learning from demonstration and real-to-sim",
@@ -30183,7 +30219,7 @@
     "tools": "two YAM robot arms (as named in the post) with wrist and overhead cameras"
   },
   {
-    "order_index": 815,
+    "order_index": 816,
     "id": "R106",
     "domain": "robotics",
     "subsection": "Learning from demonstration and real-to-sim",
@@ -30218,7 +30254,7 @@
     "tools": "MuJoCo; Blender"
   },
   {
-    "order_index": 816,
+    "order_index": 817,
     "id": "R112",
     "domain": "robotics",
     "subsection": "Learning from demonstration and real-to-sim",
@@ -30258,7 +30294,7 @@
     "tools": "Isaac Sim; OpenUSD; Diffusion Policy; a real robot arm"
   },
   {
-    "order_index": 817,
+    "order_index": 818,
     "id": "R139",
     "domain": "robotics",
     "subsection": "Learning from demonstration and real-to-sim",
@@ -30293,7 +30329,7 @@
     "tools": "MuJoCo; simulated Unitree H2 and Shadow hand"
   },
   {
-    "order_index": 818,
+    "order_index": 819,
     "id": "R140",
     "domain": "robotics",
     "subsection": "Learning from demonstration and real-to-sim",
@@ -30328,7 +30364,7 @@
     "tools": "Codex, MuJoCo and Isaac Sim"
   },
   {
-    "order_index": 819,
+    "order_index": 820,
     "id": "R141",
     "domain": "robotics",
     "subsection": "Learning from demonstration and real-to-sim",
@@ -30363,7 +30399,7 @@
     "tools": "Blender and MuJoCo (per the post)"
   },
   {
-    "order_index": 820,
+    "order_index": 821,
     "id": "R16",
     "domain": "robotics",
     "subsection": "Drawing and painting",
@@ -30398,7 +30434,7 @@
     "tools": "MuJoCo (simulation)"
   },
   {
-    "order_index": 821,
+    "order_index": 822,
     "id": "R119",
     "domain": "robotics",
     "subsection": "Drawing and painting",
@@ -30433,7 +30469,7 @@
     "tools": "Claude Code; Seeed Studio SO-ARM101 Pro follower arm with LeRobot; MuJoCo 3.3.7; four Crayola broad-line markers and painter's tape (per the README)"
   },
   {
-    "order_index": 822,
+    "order_index": 823,
     "id": "R02",
     "domain": "robotics",
     "subsection": "Drawing and painting",
@@ -30468,7 +30504,7 @@
     "tools": "SO-ARM101 (as identified in the AIToolHub.co share)"
   },
   {
-    "order_index": 823,
+    "order_index": 824,
     "id": "R32",
     "domain": "robotics",
     "subsection": "Drawing and painting",
@@ -30508,7 +30544,7 @@
     "tools": "MuJoCo (simulation); humanoid robot and whiteboard (simulation)"
   },
   {
-    "order_index": 824,
+    "order_index": 825,
     "id": "R41",
     "domain": "robotics",
     "subsection": "Drawing and painting",
@@ -30548,7 +30584,7 @@
     "tools": "Claude Code; robot arm and whiteboard; MuJoCo (simulation); humanoid robot and whiteboard (simulation)"
   },
   {
-    "order_index": 825,
+    "order_index": 826,
     "id": "R62",
     "domain": "robotics",
     "subsection": "Drawing and painting",
@@ -30583,7 +30619,7 @@
     "tools": "SO-101 arm and two webcams (real); MuJoCo (simulation)"
   },
   {
-    "order_index": 826,
+    "order_index": 827,
     "id": "R170",
     "domain": "robotics",
     "subsection": "Drawing and painting",
@@ -30618,7 +30654,7 @@
     "tools": ""
   },
   {
-    "order_index": 827,
+    "order_index": 828,
     "id": "R42",
     "domain": "robotics",
     "subsection": "Work cells, assembly and lab automation",
@@ -30653,7 +30689,7 @@
     "tools": "botrail"
   },
   {
-    "order_index": 828,
+    "order_index": 829,
     "id": "R43",
     "domain": "robotics",
     "subsection": "Work cells, assembly and lab automation",
@@ -30693,7 +30729,7 @@
     "tools": "botrail"
   },
   {
-    "order_index": 829,
+    "order_index": 830,
     "id": "R86",
     "domain": "robotics",
     "subsection": "Work cells, assembly and lab automation",
@@ -30728,7 +30764,7 @@
     "tools": "botrail"
   },
   {
-    "order_index": 830,
+    "order_index": 831,
     "id": "R91",
     "domain": "robotics",
     "subsection": "Work cells, assembly and lab automation",
@@ -30763,7 +30799,7 @@
     "tools": "botrail"
   },
   {
-    "order_index": 831,
+    "order_index": 832,
     "id": "R92",
     "domain": "robotics",
     "subsection": "Work cells, assembly and lab automation",
@@ -30798,7 +30834,7 @@
     "tools": "botrail"
   },
   {
-    "order_index": 832,
+    "order_index": 833,
     "id": "R122",
     "domain": "robotics",
     "subsection": "Work cells, assembly and lab automation",
@@ -30834,7 +30870,7 @@
     "game_category": "Strategy and simulation"
   },
   {
-    "order_index": 833,
+    "order_index": 834,
     "id": "R142",
     "domain": "robotics",
     "subsection": "Work cells, assembly and lab automation",
@@ -30874,7 +30910,7 @@
     "tools": "MuJoCo; I2RT YAM arms (simulation)"
   },
   {
-    "order_index": 834,
+    "order_index": 835,
     "id": "R36",
     "domain": "robotics",
     "subsection": "Work cells, assembly and lab automation",
@@ -30909,7 +30945,7 @@
     "tools": "simulator not named; two robot arms (simulation)"
   },
   {
-    "order_index": 835,
+    "order_index": 836,
     "id": "R38",
     "domain": "robotics",
     "subsection": "Work cells, assembly and lab automation",
@@ -30944,7 +30980,7 @@
     "tools": "C5R facility harness; Opentrons Flex; LC-MS"
   },
   {
-    "order_index": 836,
+    "order_index": 837,
     "id": "R53",
     "domain": "robotics",
     "subsection": "Work cells, assembly and lab automation",
@@ -30979,7 +31015,7 @@
     "tools": "not stated in the post"
   },
   {
-    "order_index": 837,
+    "order_index": 838,
     "id": "R54",
     "domain": "robotics",
     "subsection": "Work cells, assembly and lab automation",
@@ -31014,7 +31050,7 @@
     "tools": "Google Speech Recognition; Meshy.ai; UR10 arm; 10 cm cuboctahedral modules with embedded magnets"
   },
   {
-    "order_index": 838,
+    "order_index": 839,
     "id": "R55",
     "domain": "robotics",
     "subsection": "Work cells, assembly and lab automation",
@@ -31049,7 +31085,7 @@
     "tools": "Autodesk Project Bernini; robotic assembly cell (the paper names a UR20 with Robotiq grippers)"
   },
   {
-    "order_index": 839,
+    "order_index": 840,
     "id": "R85",
     "domain": "robotics",
     "subsection": "Work cells, assembly and lab automation",
@@ -31084,7 +31120,7 @@
     "tools": "PTC Onshape; NVIDIA Isaac Sim; OpenUSD"
   },
   {
-    "order_index": 840,
+    "order_index": 841,
     "id": "R95",
     "domain": "robotics",
     "subsection": "Work cells, assembly and lab automation",
@@ -31119,7 +31155,7 @@
     "tools": "VS Code; Codex; NVIDIA Skills plugin; ovphysx; ovstage; ovrtx; OpenUSD"
   },
   {
-    "order_index": 841,
+    "order_index": 842,
     "id": "R109",
     "domain": "robotics",
     "subsection": "Work cells, assembly and lab automation",
@@ -31159,7 +31195,7 @@
     "tools": "two robot arms on an optical table; MicroFactory cell"
   },
   {
-    "order_index": 842,
+    "order_index": 843,
     "id": "R165",
     "domain": "robotics",
     "subsection": "Work cells, assembly and lab automation",
@@ -31194,7 +31230,7 @@
     "tools": "Claude Code (named in the first author's submission), Kinova Gen3, laboratory balance, hot plate, potentiostat"
   },
   {
-    "order_index": 843,
+    "order_index": 844,
     "id": "R167",
     "domain": "robotics",
     "subsection": "Work cells, assembly and lab automation",
@@ -31229,7 +31265,7 @@
     "tools": ""
   },
   {
-    "order_index": 844,
+    "order_index": 845,
     "id": "R14",
     "domain": "robotics",
     "subsection": "Simulation control and training",
@@ -31264,7 +31300,7 @@
     "tools": "MolmoAct2 sim_eval (simulation)"
   },
   {
-    "order_index": 845,
+    "order_index": 846,
     "id": "R63",
     "domain": "robotics",
     "subsection": "Simulation control and training",
@@ -31319,7 +31355,7 @@
     "tools": "LIBERO and robosuite (simulation); MCP; Hello Robot Stretch 4 (v2)"
   },
   {
-    "order_index": 846,
+    "order_index": 847,
     "id": "R79",
     "domain": "robotics",
     "subsection": "Simulation control and training",
@@ -31354,7 +31390,7 @@
     "tools": "MuJoCo; ALOHA 2 (simulation)"
   },
   {
-    "order_index": 847,
+    "order_index": 848,
     "id": "R120",
     "domain": "robotics",
     "subsection": "Simulation control and training",
@@ -31389,7 +31425,7 @@
     "tools": "FlashSAC; mjlab on MuJoCo Warp (training, per the blog); MuJoCo 4.0.1 compiled to WebAssembly and three.js (the browser simulator); ONNX on the robot (per the blog)"
   },
   {
-    "order_index": 848,
+    "order_index": 849,
     "id": "R125",
     "domain": "robotics",
     "subsection": "Simulation control and training",
@@ -31424,7 +31460,7 @@
     "tools": "ScaleBFM (medium checkpoint); MuJoCo with Warp; World Labs Atlas; Unitree G1 with Dex3 hands (simulation)"
   },
   {
-    "order_index": 849,
+    "order_index": 850,
     "id": "R126",
     "domain": "robotics",
     "subsection": "Simulation control and training",
@@ -31459,7 +31495,7 @@
     "tools": "MuJoCo; the Omni humanoid model with Revo2 hands (simulation)"
   },
   {
-    "order_index": 850,
+    "order_index": 851,
     "id": "R143",
     "domain": "robotics",
     "subsection": "Simulation control and training",
@@ -31515,7 +31551,7 @@
     "game_category": "Strategy and simulation"
   },
   {
-    "order_index": 851,
+    "order_index": 852,
     "id": "R144",
     "domain": "robotics",
     "subsection": "Simulation control and training",
@@ -31555,7 +31591,7 @@
     "tools": "MuJoCo; the Rainbow Robotics RB-Y1 (simulation); Codex CLI"
   },
   {
-    "order_index": 852,
+    "order_index": 853,
     "id": "R151",
     "domain": "robotics",
     "subsection": "Simulation control and training",
@@ -31590,7 +31626,7 @@
     "tools": "SAPIEN, Franka Research 3, fixed and wrist RGB-D cameras"
   },
   {
-    "order_index": 853,
+    "order_index": 854,
     "id": "R27",
     "domain": "robotics",
     "subsection": "Simulation control and training",
@@ -31625,7 +31661,7 @@
     "tools": "Dual-ALOHA (setting per the linked demo page)"
   },
   {
-    "order_index": 854,
+    "order_index": 855,
     "id": "R145",
     "domain": "robotics",
     "subsection": "Simulation control and training",
@@ -31690,7 +31726,7 @@
     "tools": "MuJoCo"
   },
   {
-    "order_index": 855,
+    "order_index": 856,
     "id": "R26",
     "domain": "robotics",
     "subsection": "Simulation control and training",
@@ -31725,7 +31761,7 @@
     "tools": "Isaac Sim, Unitree G1"
   },
   {
-    "order_index": 856,
+    "order_index": 857,
     "id": "R28",
     "domain": "robotics",
     "subsection": "Simulation control and training",
@@ -31760,7 +31796,7 @@
     "tools": "Kitchen simulation; revised harness and hardware setup (software not named)"
   },
   {
-    "order_index": 857,
+    "order_index": 858,
     "id": "R48",
     "domain": "robotics",
     "subsection": "Simulation control and training",
@@ -31795,7 +31831,7 @@
     "tools": "MuJoCo"
   },
   {
-    "order_index": 858,
+    "order_index": 859,
     "id": "R52",
     "domain": "robotics",
     "subsection": "Simulation control and training",
@@ -31830,7 +31866,7 @@
     "tools": "Codex CLI; a robot MCP server; the simulator is not named"
   },
   {
-    "order_index": 859,
+    "order_index": 860,
     "id": "R78",
     "domain": "robotics",
     "subsection": "Simulation control and training",
@@ -31865,7 +31901,7 @@
     "tools": "RoboDojo (simulation)"
   },
   {
-    "order_index": 860,
+    "order_index": 861,
     "id": "R87",
     "domain": "robotics",
     "subsection": "Simulation control and training",
@@ -31900,7 +31936,7 @@
     "tools": "Unitree Go1 (simulation); simulator not named"
   },
   {
-    "order_index": 861,
+    "order_index": 862,
     "id": "R88",
     "domain": "robotics",
     "subsection": "Simulation control and training",
@@ -31935,7 +31971,7 @@
     "tools": "MuJoCo; Unitree G1 (simulation)"
   },
   {
-    "order_index": 862,
+    "order_index": 863,
     "id": "R89",
     "domain": "robotics",
     "subsection": "Simulation control and training",
@@ -31970,7 +32006,7 @@
     "tools": "MuJoCo; Unitree G1 (simulation)"
   },
   {
-    "order_index": 863,
+    "order_index": 864,
     "id": "R90",
     "domain": "robotics",
     "subsection": "Simulation control and training",
@@ -32005,7 +32041,7 @@
     "tools": "MuJoCo; Unitree G1 (simulation)"
   },
   {
-    "order_index": 864,
+    "order_index": 865,
     "id": "R93",
     "domain": "robotics",
     "subsection": "Simulation control and training",
@@ -32050,7 +32086,7 @@
     "tools": "MuJoCo"
   },
   {
-    "order_index": 865,
+    "order_index": 866,
     "id": "R94",
     "domain": "robotics",
     "subsection": "Simulation control and training",
@@ -32085,7 +32121,7 @@
     "tools": "Codex; Kimodo; SOMA Retargeter; SONIC; Newton; NVIDIA Warp; OpenUSD; ovrtx"
   },
   {
-    "order_index": 866,
+    "order_index": 867,
     "id": "R96",
     "domain": "robotics",
     "subsection": "Simulation control and training",
@@ -32130,7 +32166,7 @@
     "tools": "simulator not named"
   },
   {
-    "order_index": 867,
+    "order_index": 868,
     "id": "R99",
     "domain": "robotics",
     "subsection": "Simulation control and training",
@@ -32165,7 +32201,7 @@
     "tools": "Codex; MuJoCo"
   },
   {
-    "order_index": 868,
+    "order_index": 869,
     "id": "X59",
     "domain": "robotics",
     "subsection": "Simulation control and training",
@@ -32215,7 +32251,7 @@
     "tools": "Codex CLI and a python-fcl geometry fixture for the Astra run (per the RemakeBench result page); not stated for the Argon run"
   },
   {
-    "order_index": 869,
+    "order_index": 870,
     "id": "R146",
     "domain": "robotics",
     "subsection": "Simulation control and training",
@@ -32250,7 +32286,7 @@
     "tools": "RoboCasa365; Franka PandaOmron (simulation); Codex"
   },
   {
-    "order_index": 870,
+    "order_index": 871,
     "id": "R147",
     "domain": "robotics",
     "subsection": "Simulation control and training",
@@ -32290,7 +32326,7 @@
     "tools": "SurRoL"
   },
   {
-    "order_index": 871,
+    "order_index": 872,
     "id": "R148",
     "domain": "robotics",
     "subsection": "Simulation control and training",
@@ -32325,7 +32361,7 @@
     "tools": "MuJoCo; XLeRobot (model of the ordered robot)"
   },
   {
-    "order_index": 872,
+    "order_index": 873,
     "id": "R149",
     "domain": "robotics",
     "subsection": "Simulation control and training",
@@ -32361,7 +32397,7 @@
     "game_category": "Racing and sports"
   },
   {
-    "order_index": 873,
+    "order_index": 874,
     "id": "R150",
     "domain": "robotics",
     "subsection": "Simulation control and training",
@@ -32396,7 +32432,7 @@
     "tools": "Codex; a simulated bench with two arms"
   },
   {
-    "order_index": 874,
+    "order_index": 875,
     "id": "R50",
     "domain": "robotics",
     "subsection": "Navigation and mobile robots",
@@ -32451,7 +32487,7 @@
     "tools": "Habitat-Sim with HSSD homes; Pi coding-agent harness"
   },
   {
-    "order_index": 875,
+    "order_index": 876,
     "id": "R121",
     "domain": "robotics",
     "subsection": "Navigation and mobile robots",
@@ -32486,7 +32522,7 @@
     "tools": ""
   },
   {
-    "order_index": 876,
+    "order_index": 877,
     "id": "R40",
     "domain": "robotics",
     "subsection": "Navigation and mobile robots",
@@ -32521,7 +32557,7 @@
     "tools": "Unitree G1; Isaac Sim; AMO; RTX 4090 laptop"
   },
   {
-    "order_index": 877,
+    "order_index": 878,
     "id": "R113",
     "domain": "robotics",
     "subsection": "Navigation and mobile robots",
@@ -32556,7 +32592,7 @@
     "tools": "Three.js"
   },
   {
-    "order_index": 878,
+    "order_index": 879,
     "id": "R21",
     "domain": "robotics",
     "subsection": "Navigation and mobile robots",
@@ -32591,7 +32627,7 @@
     "tools": "Unitree G1 (simulation)"
   },
   {
-    "order_index": 879,
+    "order_index": 880,
     "id": "R06",
     "domain": "robotics",
     "subsection": "Navigation and mobile robots",
@@ -32626,7 +32662,7 @@
     "tools": "Drone-Bench"
   },
   {
-    "order_index": 880,
+    "order_index": 881,
     "id": "R98",
     "domain": "robotics",
     "subsection": "Navigation and mobile robots",
@@ -32661,7 +32697,7 @@
     "tools": "Blender MCP (per the clip); Omniverse RTX sensor simulation; Alpamayo; Cosmos3-Nano"
   },
   {
-    "order_index": 881,
+    "order_index": 882,
     "id": "R13",
     "domain": "robotics",
     "subsection": "Safety evaluations and claims",
@@ -32726,7 +32762,7 @@
     "tools": "I2RT YAM bimanual arms, Inspect Robots"
   },
   {
-    "order_index": 882,
+    "order_index": 883,
     "id": "R30",
     "domain": "robotics",
     "subsection": "Safety evaluations and claims",
@@ -32776,7 +32812,7 @@
     "tools": "Discrete-action simulation; native APIs and a separate Claude Code follow-up"
   },
   {
-    "order_index": 883,
+    "order_index": 884,
     "id": "X08",
     "domain": "robotics",
     "subsection": "Safety evaluations and claims",
@@ -32811,7 +32847,7 @@
     "tools": "none"
   },
   {
-    "order_index": 884,
+    "order_index": 885,
     "id": "A18",
     "domain": "animation",
     "subsection": "Rigging and character animation",
@@ -32857,7 +32893,7 @@
     "game_category": "Game assets and animation"
   },
   {
-    "order_index": 885,
+    "order_index": 886,
     "id": "A85",
     "domain": "animation",
     "subsection": "Rigging and character animation",
@@ -32897,7 +32933,7 @@
     "tools": "Claude Code; Blender 5; fal for MiniMax H3 Max, FLUX 3 and Tripo; an NVIDIA GPU to train each joint reader (per the README)"
   },
   {
-    "order_index": 886,
+    "order_index": 887,
     "id": "A96",
     "domain": "animation",
     "subsection": "Rigging and character animation",
@@ -32937,7 +32973,7 @@
     "tools": "C++20 and Metal; Python for sound and tools; FFmpeg (per the README)"
   },
   {
-    "order_index": 887,
+    "order_index": 888,
     "id": "A102",
     "domain": "animation",
     "subsection": "Rigging and character animation",
@@ -32972,7 +33008,7 @@
     "tools": "MediaPipe pose models, three.js, and Blender for custom characters (per the README)"
   },
   {
-    "order_index": 888,
+    "order_index": 889,
     "id": "A131",
     "domain": "animation",
     "subsection": "Rigging and character animation",
@@ -33007,7 +33043,7 @@
     "tools": "three.js, Blender, Unreal Engine 5.9"
   },
   {
-    "order_index": 889,
+    "order_index": 890,
     "id": "A132",
     "domain": "animation",
     "subsection": "Rigging and character animation",
@@ -33042,7 +33078,7 @@
     "tools": "three.js, Blender, fal (Nano Banana 3, Muse Video 2 for the prototypes)"
   },
   {
-    "order_index": 890,
+    "order_index": 891,
     "id": "A133",
     "domain": "animation",
     "subsection": "Rigging and character animation",
@@ -33077,7 +33113,7 @@
     "tools": "three.js, Blender, Unreal Engine"
   },
   {
-    "order_index": 891,
+    "order_index": 892,
     "id": "A21",
     "domain": "animation",
     "subsection": "Rigging and character animation",
@@ -33112,7 +33148,7 @@
     "tools": "Three.js"
   },
   {
-    "order_index": 892,
+    "order_index": 893,
     "id": "A114",
     "domain": "animation",
     "subsection": "Rigging and character animation",
@@ -33147,7 +33183,7 @@
     "tools": "Codex"
   },
   {
-    "order_index": 893,
+    "order_index": 894,
     "id": "A137",
     "domain": "animation",
     "subsection": "Rigging and character animation",
@@ -33182,7 +33218,7 @@
     "tools": "Blender; GPT-Image; Codex sound generation"
   },
   {
-    "order_index": 894,
+    "order_index": 895,
     "id": "M21",
     "domain": "animation",
     "subsection": "Rigging and character animation",
@@ -33217,7 +33253,7 @@
     "tools": "Tripo, Blender"
   },
   {
-    "order_index": 895,
+    "order_index": 896,
     "id": "M22",
     "domain": "animation",
     "subsection": "Rigging and character animation",
@@ -33252,7 +33288,7 @@
     "tools": "not stated"
   },
   {
-    "order_index": 896,
+    "order_index": 897,
     "id": "M46",
     "domain": "animation",
     "subsection": "Rigging and character animation",
@@ -33287,7 +33323,7 @@
     "tools": "Higgsfield; Blender"
   },
   {
-    "order_index": 897,
+    "order_index": 898,
     "id": "M47",
     "domain": "animation",
     "subsection": "Rigging and character animation",
@@ -33322,7 +33358,7 @@
     "tools": "No tool named"
   },
   {
-    "order_index": 898,
+    "order_index": 899,
     "id": "M89",
     "domain": "animation",
     "subsection": "Rigging and character animation",
@@ -33357,7 +33393,7 @@
     "tools": "Blender; claude.ai"
   },
   {
-    "order_index": 899,
+    "order_index": 900,
     "id": "A09",
     "domain": "animation",
     "subsection": "Rigging and character animation",
@@ -33392,7 +33428,7 @@
     "tools": "Blender; Higgsfield"
   },
   {
-    "order_index": 900,
+    "order_index": 901,
     "id": "A11",
     "domain": "animation",
     "subsection": "Rigging and character animation",
@@ -33432,7 +33468,7 @@
     "tools": "not stated in the post"
   },
   {
-    "order_index": 901,
+    "order_index": 902,
     "id": "A12",
     "domain": "animation",
     "subsection": "Rigging and character animation",
@@ -33467,7 +33503,7 @@
     "tools": "Blender"
   },
   {
-    "order_index": 902,
+    "order_index": 903,
     "id": "A25",
     "domain": "animation",
     "subsection": "Rigging and character animation",
@@ -33502,7 +33538,7 @@
     "tools": "ImageGen (as named by the author)"
   },
   {
-    "order_index": 903,
+    "order_index": 904,
     "id": "A27",
     "domain": "animation",
     "subsection": "Rigging and character animation",
@@ -33537,7 +33573,7 @@
     "tools": "Krea2; Tripo; Blender; Rigify"
   },
   {
-    "order_index": 904,
+    "order_index": 905,
     "id": "A28",
     "domain": "animation",
     "subsection": "Rigging and character animation",
@@ -33572,7 +33608,7 @@
     "tools": "Tripo P2; Blender; JEV; Seedance (left panel)"
   },
   {
-    "order_index": 905,
+    "order_index": 906,
     "id": "A29",
     "domain": "animation",
     "subsection": "Rigging and character animation",
@@ -33607,7 +33643,7 @@
     "tools": "Blender MCP; Tripo P2.0; Blender"
   },
   {
-    "order_index": 906,
+    "order_index": 907,
     "id": "A30",
     "domain": "animation",
     "subsection": "Rigging and character animation",
@@ -33642,7 +33678,7 @@
     "tools": "Tripo; Blender MCP; Rigify"
   },
   {
-    "order_index": 907,
+    "order_index": 908,
     "id": "A31",
     "domain": "animation",
     "subsection": "Rigging and character animation",
@@ -33677,7 +33713,7 @@
     "tools": "Blender"
   },
   {
-    "order_index": 908,
+    "order_index": 909,
     "id": "A32",
     "domain": "animation",
     "subsection": "Rigging and character animation",
@@ -33713,7 +33749,7 @@
     "game_category": "Game assets and animation"
   },
   {
-    "order_index": 909,
+    "order_index": 910,
     "id": "A33",
     "domain": "animation",
     "subsection": "Rigging and character animation",
@@ -33748,7 +33784,7 @@
     "tools": "Codex; Blender MCP; HY-Motion"
   },
   {
-    "order_index": 910,
+    "order_index": 911,
     "id": "A34",
     "domain": "animation",
     "subsection": "Rigging and character animation",
@@ -33783,7 +33819,7 @@
     "tools": "Blender MCP; ARDY"
   },
   {
-    "order_index": 911,
+    "order_index": 912,
     "id": "A35",
     "domain": "animation",
     "subsection": "Rigging and character animation",
@@ -33818,7 +33854,7 @@
     "tools": "Blender MCP; Tripo P2; Blender"
   },
   {
-    "order_index": 912,
+    "order_index": 913,
     "id": "X29",
     "domain": "animation",
     "subsection": "Rigging and character animation",
@@ -33863,7 +33899,7 @@
     "tools": "Meshy; Blender MCP; Blender"
   },
   {
-    "order_index": 913,
+    "order_index": 914,
     "id": "X30",
     "domain": "animation",
     "subsection": "Rigging and character animation",
@@ -33904,7 +33940,7 @@
     "game_category": "Game assets and animation"
   },
   {
-    "order_index": 914,
+    "order_index": 915,
     "id": "A46",
     "domain": "animation",
     "subsection": "Rigging and character animation",
@@ -33939,7 +33975,7 @@
     "tools": "Blender; Higgsfield; ChatGPT (its prompt box is shown in the clip); Seedance (comparison panels); SOUL 2.0 (named in the YouTube description)"
   },
   {
-    "order_index": 915,
+    "order_index": 916,
     "id": "A49",
     "domain": "animation",
     "subsection": "Rigging and character animation",
@@ -33974,7 +34010,7 @@
     "tools": "not stated in the post"
   },
   {
-    "order_index": 916,
+    "order_index": 917,
     "id": "A51",
     "domain": "animation",
     "subsection": "Rigging and character animation",
@@ -34010,7 +34046,7 @@
     "game_category": "Game assets and animation"
   },
   {
-    "order_index": 917,
+    "order_index": 918,
     "id": "X42",
     "domain": "animation",
     "subsection": "Rigging and character animation",
@@ -34050,7 +34086,7 @@
     "tools": "Blender (shown in the clip)"
   },
   {
-    "order_index": 918,
+    "order_index": 919,
     "id": "A103",
     "domain": "animation",
     "subsection": "Rigging and character animation",
@@ -34090,7 +34126,7 @@
     "tools": "Blender (per the post)"
   },
   {
-    "order_index": 919,
+    "order_index": 920,
     "id": "A15",
     "domain": "animation",
     "subsection": "Procedural animation and motion graphics",
@@ -34125,7 +34161,7 @@
     "tools": "Canvas 2D; Web Audio; Claude Code"
   },
   {
-    "order_index": 920,
+    "order_index": 921,
     "id": "A26",
     "domain": "animation",
     "subsection": "Procedural animation and motion graphics",
@@ -34160,7 +34196,7 @@
     "tools": "Claude Code; p5.js; p5.brush; headless Chrome; ffmpeg"
   },
   {
-    "order_index": 921,
+    "order_index": 922,
     "id": "A53",
     "domain": "animation",
     "subsection": "Procedural animation and motion graphics",
@@ -34195,7 +34231,7 @@
     "tools": "Claude Code; p5.js; p5.brush; headless Chrome; ffmpeg; Suno v6"
   },
   {
-    "order_index": 922,
+    "order_index": 923,
     "id": "A57",
     "domain": "animation",
     "subsection": "Procedural animation and motion graphics",
@@ -34230,7 +34266,7 @@
     "tools": "Three.js"
   },
   {
-    "order_index": 923,
+    "order_index": 924,
     "id": "A68",
     "domain": "animation",
     "subsection": "Procedural animation and motion graphics",
@@ -34265,7 +34301,7 @@
     "tools": "Antigravity (per a reply); Three.js (per the repository)"
   },
   {
-    "order_index": 924,
+    "order_index": 925,
     "id": "A81",
     "domain": "animation",
     "subsection": "Procedural animation and motion graphics",
@@ -34310,7 +34346,7 @@
     "tools": "Claude Code; canvas and WebGL pages, free sample libraries and text-to-speech (per the README)"
   },
   {
-    "order_index": 925,
+    "order_index": 926,
     "id": "A82",
     "domain": "animation",
     "subsection": "Procedural animation and motion graphics",
@@ -34345,7 +34381,7 @@
     "tools": "Claude Code; Python; GLSL and GPU compute shaders (per the README)"
   },
   {
-    "order_index": 926,
+    "order_index": 927,
     "id": "A83",
     "domain": "animation",
     "subsection": "Procedural animation and motion graphics",
@@ -34380,7 +34416,7 @@
     "tools": "WebGL2; Canvas2D; Node, headless Chrome and ffmpeg (per the README)"
   },
   {
-    "order_index": 927,
+    "order_index": 928,
     "id": "A87",
     "domain": "animation",
     "subsection": "Procedural animation and motion graphics",
@@ -34415,7 +34451,7 @@
     "tools": "Claude Code; three.js with @remotion/three; Remotion; ffmpeg; Python 3 (per the README)"
   },
   {
-    "order_index": 928,
+    "order_index": 929,
     "id": "A88",
     "domain": "animation",
     "subsection": "Procedural animation and motion graphics",
@@ -34455,7 +34491,7 @@
     "tools": "Codex; Blender 5.2 with Cycles; FFmpeg and Pillow; Claude Code for the reviews (per the README)"
   },
   {
-    "order_index": 929,
+    "order_index": 930,
     "id": "A89",
     "domain": "animation",
     "subsection": "Procedural animation and motion graphics",
@@ -34495,7 +34531,7 @@
     "tools": "C++ and Metal on Apple Silicon; Open Image Denoise; FFmpeg; Python with NumPy for the audio (per the README)"
   },
   {
-    "order_index": 930,
+    "order_index": 931,
     "id": "A90",
     "domain": "animation",
     "subsection": "Procedural animation and motion graphics",
@@ -34530,7 +34566,7 @@
     "tools": "Claude Code; an Objective-C++ host and a Metal compute kernel; numpy for the sound; edge-tts for the narration; ffmpeg for encoding (per the README)"
   },
   {
-    "order_index": 931,
+    "order_index": 932,
     "id": "X65",
     "domain": "animation",
     "subsection": "Procedural animation and motion graphics",
@@ -34585,7 +34621,7 @@
     "tools": "claude.ai (the shared transcript); three.js r128 from cdnjs; OpenStreetMap coastlines and boundaries embedded in the page (per the page source)"
   },
   {
-    "order_index": 932,
+    "order_index": 933,
     "id": "A91",
     "domain": "animation",
     "subsection": "Procedural animation and motion graphics",
@@ -34620,7 +34656,7 @@
     "tools": "C++20 and FFmpeg; Python for the style lookup; Metal ray tracing on Apple Silicon for the short film (per the repository)"
   },
   {
-    "order_index": 933,
+    "order_index": 934,
     "id": "A92",
     "domain": "animation",
     "subsection": "Procedural animation and motion graphics",
@@ -34660,7 +34696,7 @@
     "tools": "Codex CLI 0.177.1 through T3 Code; JavaScript, Three.js and WebGL2; one RTX 3090 (per the post and generation.json)"
   },
   {
-    "order_index": 934,
+    "order_index": 935,
     "id": "X71",
     "domain": "animation",
     "subsection": "Procedural animation and motion graphics",
@@ -34700,7 +34736,7 @@
     "tools": "Codex; Claude Code for the Sonnet version; three.js; FFmpeg; Modal cloud GPUs (per the READMEs)"
   },
   {
-    "order_index": 935,
+    "order_index": 936,
     "id": "A97",
     "domain": "animation",
     "subsection": "Procedural animation and motion graphics",
@@ -34740,7 +34776,7 @@
     "tools": ""
   },
   {
-    "order_index": 936,
+    "order_index": 937,
     "id": "A98",
     "domain": "animation",
     "subsection": "Procedural animation and motion graphics",
@@ -34780,7 +34816,7 @@
     "tools": ""
   },
   {
-    "order_index": 937,
+    "order_index": 938,
     "id": "X72",
     "domain": "animation",
     "subsection": "Procedural animation and motion graphics",
@@ -34820,7 +34856,7 @@
     "tools": "Devin (per the README)"
   },
   {
-    "order_index": 938,
+    "order_index": 939,
     "id": "A101",
     "domain": "animation",
     "subsection": "Procedural animation and motion graphics",
@@ -34855,7 +34891,7 @@
     "tools": "Blender 5.2.3 LTS with Cycles on Metal, Python with NumPy, FFmpeg (per the README)"
   },
   {
-    "order_index": 939,
+    "order_index": 940,
     "id": "A115",
     "domain": "animation",
     "subsection": "Procedural animation and motion graphics",
@@ -34890,7 +34926,7 @@
     "tools": "DemoBench DB32 assembly"
   },
   {
-    "order_index": 940,
+    "order_index": 941,
     "id": "A116",
     "domain": "animation",
     "subsection": "Procedural animation and motion graphics",
@@ -34925,7 +34961,7 @@
     "tools": "WebGL 2"
   },
   {
-    "order_index": 941,
+    "order_index": 942,
     "id": "A123",
     "domain": "animation",
     "subsection": "Procedural animation and motion graphics",
@@ -34960,7 +34996,7 @@
     "tools": "Blender 5.2 with Cycles; Python 3; FFmpeg (per the README)"
   },
   {
-    "order_index": 942,
+    "order_index": 943,
     "id": "A124",
     "domain": "animation",
     "subsection": "Procedural animation and motion graphics",
@@ -34995,7 +35031,7 @@
     "tools": "Python 3.13; ModernGL; GLSL; FFmpeg (per the README)"
   },
   {
-    "order_index": 943,
+    "order_index": 944,
     "id": "A125",
     "domain": "animation",
     "subsection": "Procedural animation and motion graphics",
@@ -35030,7 +35066,7 @@
     "tools": "Blender 5.3.1 with Cycles; C++17; three.js 0.187; Python with NumPy; FFmpeg (per the README and the credits)"
   },
   {
-    "order_index": 944,
+    "order_index": 945,
     "id": "X57",
     "domain": "animation",
     "subsection": "Procedural animation and motion graphics",
@@ -35090,7 +35126,7 @@
     "tools": "WebGL and Three.js (in the post's hashtags); the Argon build bundles Three.js r170 and makes its sound with Web Audio (per its script)"
   },
   {
-    "order_index": 945,
+    "order_index": 946,
     "id": "A70",
     "domain": "animation",
     "subsection": "Procedural animation and motion graphics",
@@ -35126,7 +35162,7 @@
     "game_category": "Game assets and animation"
   },
   {
-    "order_index": 946,
+    "order_index": 947,
     "id": "A73",
     "domain": "animation",
     "subsection": "Procedural animation and motion graphics",
@@ -35161,7 +35197,7 @@
     "tools": "the Gemini app's canvas (shown in the clip)"
   },
   {
-    "order_index": 947,
+    "order_index": 948,
     "id": "A76",
     "domain": "animation",
     "subsection": "Procedural animation and motion graphics",
@@ -35196,7 +35232,7 @@
     "tools": "the Gemini app's canvas (named in the post, \u300c\u30c1\u30e3\u30c3\u30c8\u30d9\u30fc\u30b9\u306ecanvas\u300d)"
   },
   {
-    "order_index": 948,
+    "order_index": 949,
     "id": "A117",
     "domain": "animation",
     "subsection": "Procedural animation and motion graphics",
@@ -35231,7 +35267,7 @@
     "tools": ""
   },
   {
-    "order_index": 949,
+    "order_index": 950,
     "id": "X11",
     "domain": "animation",
     "subsection": "Procedural animation and motion graphics",
@@ -35271,7 +35307,7 @@
     "tools": "Blender"
   },
   {
-    "order_index": 950,
+    "order_index": 951,
     "id": "M90",
     "domain": "animation",
     "subsection": "Procedural animation and motion graphics",
@@ -35306,7 +35342,7 @@
     "tools": "Blender; Higgsfield"
   },
   {
-    "order_index": 951,
+    "order_index": 952,
     "id": "M20",
     "domain": "animation",
     "subsection": "Procedural animation and motion graphics",
@@ -35341,7 +35377,7 @@
     "tools": "TouchDesigner"
   },
   {
-    "order_index": 952,
+    "order_index": 953,
     "id": "M52",
     "domain": "animation",
     "subsection": "Procedural animation and motion graphics",
@@ -35376,7 +35412,7 @@
     "tools": "Houdini"
   },
   {
-    "order_index": 953,
+    "order_index": 954,
     "id": "M03",
     "domain": "animation",
     "subsection": "Procedural animation and motion graphics",
@@ -35411,7 +35447,7 @@
     "tools": "Miomoto"
   },
   {
-    "order_index": 954,
+    "order_index": 955,
     "id": "A02",
     "domain": "animation",
     "subsection": "Procedural animation and motion graphics",
@@ -35446,7 +35482,7 @@
     "tools": "Blender; Scenario for Blender; M5 Max MacBook Pro"
   },
   {
-    "order_index": 955,
+    "order_index": 956,
     "id": "A08",
     "domain": "animation",
     "subsection": "Procedural animation and motion graphics",
@@ -35486,7 +35522,7 @@
     "tools": "not stated in the post"
   },
   {
-    "order_index": 956,
+    "order_index": 957,
     "id": "A14",
     "domain": "animation",
     "subsection": "Procedural animation and motion graphics",
@@ -35521,7 +35557,7 @@
     "tools": "Blender; Scenario for Blender"
   },
   {
-    "order_index": 957,
+    "order_index": 958,
     "id": "A16",
     "domain": "animation",
     "subsection": "Procedural animation and motion graphics",
@@ -35556,7 +35592,7 @@
     "tools": "Blender; Higgsfield"
   },
   {
-    "order_index": 958,
+    "order_index": 959,
     "id": "A20",
     "domain": "animation",
     "subsection": "Procedural animation and motion graphics",
@@ -35591,7 +35627,7 @@
     "tools": "Three.js"
   },
   {
-    "order_index": 959,
+    "order_index": 960,
     "id": "A22",
     "domain": "animation",
     "subsection": "Procedural animation and motion graphics",
@@ -35632,7 +35668,7 @@
     "game_category": "Game assets and animation"
   },
   {
-    "order_index": 960,
+    "order_index": 961,
     "id": "X31",
     "domain": "animation",
     "subsection": "Procedural animation and motion graphics",
@@ -35677,7 +35713,7 @@
     "tools": "not stated in the posts"
   },
   {
-    "order_index": 961,
+    "order_index": 962,
     "id": "A43",
     "domain": "animation",
     "subsection": "Procedural animation and motion graphics",
@@ -35712,7 +35748,7 @@
     "tools": "Codex; hairline (an MIT library of isometric line figures, named in the author's later reply)"
   },
   {
-    "order_index": 962,
+    "order_index": 963,
     "id": "A44",
     "domain": "animation",
     "subsection": "Procedural animation and motion graphics",
@@ -35747,7 +35783,7 @@
     "tools": "not stated"
   },
   {
-    "order_index": 963,
+    "order_index": 964,
     "id": "X40",
     "domain": "animation",
     "subsection": "Procedural animation and motion graphics",
@@ -35787,7 +35823,7 @@
     "tools": "Blender (visible in the clip)"
   },
   {
-    "order_index": 964,
+    "order_index": 965,
     "id": "A48",
     "domain": "animation",
     "subsection": "Procedural animation and motion graphics",
@@ -35822,7 +35858,7 @@
     "tools": "Three.js (named for the later versions; the first post names no tool)"
   },
   {
-    "order_index": 965,
+    "order_index": 966,
     "id": "A50",
     "domain": "animation",
     "subsection": "Procedural animation and motion graphics",
@@ -35857,7 +35893,7 @@
     "tools": "not stated in the post"
   },
   {
-    "order_index": 966,
+    "order_index": 967,
     "id": "A56",
     "domain": "animation",
     "subsection": "Procedural animation and motion graphics",
@@ -35892,7 +35928,7 @@
     "tools": "Three.js (named in a reply)"
   },
   {
-    "order_index": 967,
+    "order_index": 968,
     "id": "A58",
     "domain": "animation",
     "subsection": "Procedural animation and motion graphics",
@@ -35927,7 +35963,7 @@
     "tools": "Suno for the audio; free assets (not named)"
   },
   {
-    "order_index": 968,
+    "order_index": 969,
     "id": "A59",
     "domain": "animation",
     "subsection": "Procedural animation and motion graphics",
@@ -35962,7 +35998,7 @@
     "tools": "Three.js; Rapier"
   },
   {
-    "order_index": 969,
+    "order_index": 970,
     "id": "A60",
     "domain": "animation",
     "subsection": "Procedural animation and motion graphics",
@@ -35997,7 +36033,7 @@
     "tools": "Three.js"
   },
   {
-    "order_index": 970,
+    "order_index": 971,
     "id": "A61",
     "domain": "animation",
     "subsection": "Procedural animation and motion graphics",
@@ -36032,7 +36068,7 @@
     "tools": "Suno for the audio; a few free assets from the internet (not named)"
   },
   {
-    "order_index": 971,
+    "order_index": 972,
     "id": "A63",
     "domain": "animation",
     "subsection": "Procedural animation and motion graphics",
@@ -36067,7 +36103,7 @@
     "tools": "JavaScript (per a reply)"
   },
   {
-    "order_index": 972,
+    "order_index": 973,
     "id": "A64",
     "domain": "animation",
     "subsection": "Procedural animation and motion graphics",
@@ -36102,7 +36138,7 @@
     "tools": "Suno for the audio; free media assets (not named)"
   },
   {
-    "order_index": 973,
+    "order_index": 974,
     "id": "A104",
     "domain": "animation",
     "subsection": "Procedural animation and motion graphics",
@@ -36137,7 +36173,7 @@
     "tools": "Codex, Blender (per the replies)"
   },
   {
-    "order_index": 974,
+    "order_index": 975,
     "id": "A105",
     "domain": "animation",
     "subsection": "Procedural animation and motion graphics",
@@ -36172,7 +36208,7 @@
     "tools": "Blender (per the post)"
   },
   {
-    "order_index": 975,
+    "order_index": 976,
     "id": "A106",
     "domain": "animation",
     "subsection": "Procedural animation and motion graphics",
@@ -36207,7 +36243,7 @@
     "tools": "Blender without its interface (per the first prompt and a reply)"
   },
   {
-    "order_index": 976,
+    "order_index": 977,
     "id": "A107",
     "domain": "animation",
     "subsection": "Procedural animation and motion graphics",
@@ -36242,7 +36278,7 @@
     "tools": "Blender Cycles (per the clip)"
   },
   {
-    "order_index": 977,
+    "order_index": 978,
     "id": "A108",
     "domain": "animation",
     "subsection": "Procedural animation and motion graphics",
@@ -36277,7 +36313,7 @@
     "tools": "Blender and Python, persistent mode (per the post)"
   },
   {
-    "order_index": 978,
+    "order_index": 979,
     "id": "A109",
     "domain": "animation",
     "subsection": "Procedural animation and motion graphics",
@@ -36312,7 +36348,7 @@
     "tools": "Blender and Codex, 18 GoPro cameras (per the posts)"
   },
   {
-    "order_index": 979,
+    "order_index": 980,
     "id": "A110",
     "domain": "animation",
     "subsection": "Procedural animation and motion graphics",
@@ -36347,7 +36383,7 @@
     "tools": "Blender with Cycles, Python (per the post)"
   },
   {
-    "order_index": 980,
+    "order_index": 981,
     "id": "A111",
     "domain": "animation",
     "subsection": "Procedural animation and motion graphics",
@@ -36382,7 +36418,7 @@
     "tools": "Blender"
   },
   {
-    "order_index": 981,
+    "order_index": 982,
     "id": "A112",
     "domain": "animation",
     "subsection": "Procedural animation and motion graphics",
@@ -36417,7 +36453,7 @@
     "tools": "Blender (per the post and the clip)"
   },
   {
-    "order_index": 982,
+    "order_index": 983,
     "id": "A126",
     "domain": "animation",
     "subsection": "Procedural animation and motion graphics",
@@ -36452,7 +36488,7 @@
     "tools": ""
   },
   {
-    "order_index": 983,
+    "order_index": 984,
     "id": "A127",
     "domain": "animation",
     "subsection": "Procedural animation and motion graphics",
@@ -36487,7 +36523,7 @@
     "tools": "Blender"
   },
   {
-    "order_index": 984,
+    "order_index": 985,
     "id": "A128",
     "domain": "animation",
     "subsection": "Procedural animation and motion graphics",
@@ -36522,7 +36558,7 @@
     "tools": ""
   },
   {
-    "order_index": 985,
+    "order_index": 986,
     "id": "A129",
     "domain": "animation",
     "subsection": "Procedural animation and motion graphics",
@@ -36557,7 +36593,7 @@
     "tools": ""
   },
   {
-    "order_index": 986,
+    "order_index": 987,
     "id": "A130",
     "domain": "animation",
     "subsection": "Procedural animation and motion graphics",
@@ -36592,7 +36628,7 @@
     "tools": ""
   },
   {
-    "order_index": 987,
+    "order_index": 988,
     "id": "A136",
     "domain": "animation",
     "subsection": "Procedural animation and motion graphics",
@@ -36627,7 +36663,7 @@
     "tools": ""
   },
   {
-    "order_index": 988,
+    "order_index": 989,
     "id": "A138",
     "domain": "animation",
     "subsection": "Procedural animation and motion graphics",
@@ -36662,7 +36698,7 @@
     "tools": ""
   },
   {
-    "order_index": 989,
+    "order_index": 990,
     "id": "M28",
     "domain": "animation",
     "subsection": "Interactive and shader animation",
@@ -36697,7 +36733,7 @@
     "tools": "three.js, WebGL"
   },
   {
-    "order_index": 990,
+    "order_index": 991,
     "id": "M29",
     "domain": "animation",
     "subsection": "Interactive and shader animation",
@@ -36737,7 +36773,7 @@
     "tools": "twigl.app (WebGL)"
   },
   {
-    "order_index": 991,
+    "order_index": 992,
     "id": "A01",
     "domain": "animation",
     "subsection": "Interactive and shader animation",
@@ -36772,7 +36808,7 @@
     "tools": "Three.js; WebGL"
   },
   {
-    "order_index": 992,
+    "order_index": 993,
     "id": "A17",
     "domain": "animation",
     "subsection": "Interactive and shader animation",
@@ -36808,7 +36844,7 @@
     "game_category": "Puzzles and arcade"
   },
   {
-    "order_index": 993,
+    "order_index": 994,
     "id": "A19",
     "domain": "animation",
     "subsection": "Interactive and shader animation",
@@ -36843,7 +36879,7 @@
     "tools": "Three.js"
   },
   {
-    "order_index": 994,
+    "order_index": 995,
     "id": "A24",
     "domain": "animation",
     "subsection": "Interactive and shader animation",
@@ -36878,7 +36914,7 @@
     "tools": "Three.js"
   },
   {
-    "order_index": 995,
+    "order_index": 996,
     "id": "A47",
     "domain": "animation",
     "subsection": "Interactive and shader animation",
@@ -36913,7 +36949,7 @@
     "tools": "WebGPU (per the repository); Blender (for the creature, shown in the 2026-10-11 image)"
   },
   {
-    "order_index": 996,
+    "order_index": 997,
     "id": "A52",
     "domain": "animation",
     "subsection": "Interactive and shader animation",
@@ -36949,7 +36985,7 @@
     "game_category": "Game assets and animation"
   },
   {
-    "order_index": 997,
+    "order_index": 998,
     "id": "A62",
     "domain": "animation",
     "subsection": "Interactive and shader animation",
@@ -36984,7 +37020,7 @@
     "tools": "Three.js; GLSL; Rough.js; Simplex Noise; Tone.js; Web Audio; Salamander piano samples"
   },
   {
-    "order_index": 998,
+    "order_index": 999,
     "id": "A67",
     "domain": "animation",
     "subsection": "Interactive and shader animation",
@@ -37020,7 +37056,7 @@
     "game_category": "Game assets and animation"
   },
   {
-    "order_index": 999,
+    "order_index": 1000,
     "id": "A69",
     "domain": "animation",
     "subsection": "Interactive and shader animation",
@@ -37055,7 +37091,7 @@
     "tools": "Cursor with computer use (named in the posts); WebGL 2 (per the README)"
   },
   {
-    "order_index": 1000,
+    "order_index": 1001,
     "id": "A71",
     "domain": "animation",
     "subsection": "Interactive and shader animation",
@@ -37090,7 +37126,7 @@
     "tools": "Cursor (named in the post); Three.js (loaded by the page)"
   },
   {
-    "order_index": 1001,
+    "order_index": 1002,
     "id": "A72",
     "domain": "animation",
     "subsection": "Interactive and shader animation",
@@ -37125,7 +37161,7 @@
     "tools": "Cursor (shown in the clip); Three.js (named in the post)"
   },
   {
-    "order_index": 1002,
+    "order_index": 1003,
     "id": "A74",
     "domain": "animation",
     "subsection": "Interactive and shader animation",
@@ -37165,7 +37201,7 @@
     "tools": "Three.js r128 (loaded by the page); the Gemini app (in the earlier reply's screenshot)"
   },
   {
-    "order_index": 1003,
+    "order_index": 1004,
     "id": "A84",
     "domain": "animation",
     "subsection": "Interactive and shader animation",
@@ -37200,7 +37236,7 @@
     "tools": "Claude Code; JavaScript canvas effects; sprite-sheet export (per the README)"
   },
   {
-    "order_index": 1004,
+    "order_index": 1005,
     "id": "A86",
     "domain": "animation",
     "subsection": "Interactive and shader animation",
@@ -37240,7 +37276,7 @@
     "tools": "Claude Code; Three.js; esbuild; a WebGL 2 browser (per the README)"
   },
   {
-    "order_index": 1005,
+    "order_index": 1006,
     "id": "A93",
     "domain": "animation",
     "subsection": "Interactive and shader animation",
@@ -37275,7 +37311,7 @@
     "tools": "Swift, AppKit, MetalKit and Metal shaders; C++ for the score; FFmpeg for video export (per the README); an Apple M5 Max (per the post)"
   },
   {
-    "order_index": 1006,
+    "order_index": 1007,
     "id": "A99",
     "domain": "animation",
     "subsection": "Interactive and shader animation",
@@ -37310,7 +37346,7 @@
     "tools": ""
   },
   {
-    "order_index": 1007,
+    "order_index": 1008,
     "id": "A118",
     "domain": "animation",
     "subsection": "Interactive and shader animation",
@@ -37345,7 +37381,7 @@
     "tools": "Three.js, Codex"
   },
   {
-    "order_index": 1008,
+    "order_index": 1009,
     "id": "A119",
     "domain": "animation",
     "subsection": "Interactive and shader animation",
@@ -37380,7 +37416,7 @@
     "tools": "Blender, WebGL 2"
   },
   {
-    "order_index": 1009,
+    "order_index": 1010,
     "id": "A120",
     "domain": "animation",
     "subsection": "Interactive and shader animation",
@@ -37415,7 +37451,7 @@
     "tools": "WebGL 2"
   },
   {
-    "order_index": 1010,
+    "order_index": 1011,
     "id": "A134",
     "domain": "animation",
     "subsection": "Interactive and shader animation",
@@ -37450,7 +37486,7 @@
     "tools": "WebGL 2, GLSL, fal (Nano Banana 3, Muse Video 2 for the prototypes)"
   },
   {
-    "order_index": 1011,
+    "order_index": 1012,
     "id": "A135",
     "domain": "animation",
     "subsection": "Interactive and shader animation",
@@ -37485,7 +37521,7 @@
     "tools": "WebGL 2, GLSL, fal (sound)"
   },
   {
-    "order_index": 1012,
+    "order_index": 1013,
     "id": "A03",
     "domain": "animation",
     "subsection": "Interactive and shader animation",
@@ -37520,7 +37556,7 @@
     "tools": "Three.js"
   },
   {
-    "order_index": 1013,
+    "order_index": 1014,
     "id": "A07",
     "domain": "animation",
     "subsection": "Interactive and shader animation",
@@ -37555,7 +37591,7 @@
     "tools": "Three.js; Airsup"
   },
   {
-    "order_index": 1014,
+    "order_index": 1015,
     "id": "A04",
     "domain": "animation",
     "subsection": "Interactive and shader animation",
@@ -37595,7 +37631,7 @@
     "tools": "not stated in the post"
   },
   {
-    "order_index": 1015,
+    "order_index": 1016,
     "id": "A13",
     "domain": "animation",
     "subsection": "Interactive and shader animation",
@@ -37640,7 +37676,7 @@
     "tools": "not stated in the post"
   },
   {
-    "order_index": 1016,
+    "order_index": 1017,
     "id": "A23",
     "domain": "animation",
     "subsection": "Interactive and shader animation",
@@ -37695,7 +37731,7 @@
     "tools": "Three.js and WebGL for the Opus slice and WebGPU for the Astra slice (named in the 2026-09-24 post)"
   },
   {
-    "order_index": 1017,
+    "order_index": 1018,
     "id": "A54",
     "domain": "animation",
     "subsection": "Interactive and shader animation",
@@ -37745,7 +37781,7 @@
     "tools": "WebGPU (named in the posts); Three.js for the tropical cove (named in its prompt)"
   },
   {
-    "order_index": 1018,
+    "order_index": 1019,
     "id": "A55",
     "domain": "animation",
     "subsection": "Interactive and shader animation",
@@ -37795,7 +37831,7 @@
     "tools": "WebGPU (named in the posts)"
   },
   {
-    "order_index": 1019,
+    "order_index": 1020,
     "id": "A65",
     "domain": "animation",
     "subsection": "Interactive and shader animation",
@@ -37830,7 +37866,7 @@
     "tools": "Three.js; TSL; Web Audio API (named in the post)"
   },
   {
-    "order_index": 1020,
+    "order_index": 1021,
     "id": "A66",
     "domain": "animation",
     "subsection": "Interactive and shader animation",
@@ -37865,7 +37901,7 @@
     "tools": "Three.js; WebGPU with a WebGL2 fallback; TSL (named in the post)"
   },
   {
-    "order_index": 1021,
+    "order_index": 1022,
     "id": "X44",
     "domain": "animation",
     "subsection": "Interactive and shader animation",
@@ -37910,7 +37946,7 @@
     "tools": "Three.js; WebGL (named in the post and the prompt); Web Audio (named in the prompt)"
   },
   {
-    "order_index": 1022,
+    "order_index": 1023,
     "id": "X53",
     "domain": "animation",
     "subsection": "Interactive and shader animation",
@@ -38056,7 +38092,7 @@
     "game_category": "Puzzles and arcade"
   },
   {
-    "order_index": 1023,
+    "order_index": 1024,
     "id": "X54",
     "domain": "animation",
     "subsection": "Interactive and shader animation",
@@ -38106,7 +38142,7 @@
     "tools": "Canvas 2D (named in the brief); the Claude Code, Codex, Gemini and Muse agents (named on the page)"
   },
   {
-    "order_index": 1024,
+    "order_index": 1025,
     "id": "X55",
     "domain": "animation",
     "subsection": "Interactive and shader animation",
@@ -38146,7 +38182,7 @@
     "tools": "WebGL in a single HTML file (named in the prompt)"
   },
   {
-    "order_index": 1025,
+    "order_index": 1026,
     "id": "X56",
     "domain": "animation",
     "subsection": "Interactive and shader animation",
@@ -38186,7 +38222,7 @@
     "tools": "Three.js r170 with WebGPU (named in the prompt on the page)"
   },
   {
-    "order_index": 1026,
+    "order_index": 1027,
     "id": "X58",
     "domain": "animation",
     "subsection": "Interactive and shader animation",
@@ -38226,7 +38262,7 @@
     "tools": "Three.js in one standalone HTML file (named in the prompt)"
   },
   {
-    "order_index": 1027,
+    "order_index": 1028,
     "id": "A75",
     "domain": "animation",
     "subsection": "Interactive and shader animation",
@@ -38261,7 +38297,7 @@
     "tools": "Antigravity and Google AI Studio; Three.js (WebGL2), MediaPipe Tasks Vision and the Web Audio API (all named in the post)"
   },
   {
-    "order_index": 1028,
+    "order_index": 1029,
     "id": "A77",
     "domain": "animation",
     "subsection": "Interactive and shader animation",
@@ -38296,7 +38332,7 @@
     "tools": "the Gemini app (the work is a Gemini share link)"
   },
   {
-    "order_index": 1029,
+    "order_index": 1030,
     "id": "A78",
     "domain": "animation",
     "subsection": "Interactive and shader animation",
@@ -38336,7 +38372,7 @@
     "tools": "Three.js (named in the prompt; the page loads r128); ChatGPT Sites for hosting (named in the post)"
   },
   {
-    "order_index": 1030,
+    "order_index": 1031,
     "id": "A79",
     "domain": "animation",
     "subsection": "Interactive and shader animation",
@@ -38371,7 +38407,7 @@
     "tools": "the Gemini app's canvas (shown in the post image); Three.js r128 (per the page)"
   },
   {
-    "order_index": 1031,
+    "order_index": 1032,
     "id": "A80",
     "domain": "animation",
     "subsection": "Interactive and shader animation",
@@ -38406,7 +38442,7 @@
     "tools": "the Gemini app's canvas (shown in the post image); Three.js r128 (per the page)"
   },
   {
-    "order_index": 1032,
+    "order_index": 1033,
     "id": "A94",
     "domain": "animation",
     "subsection": "Interactive and shader animation",
@@ -38441,7 +38477,7 @@
     "tools": "Rust, WebAssembly and WebGPU, with Rapier for the rigid bodies (per the post)"
   },
   {
-    "order_index": 1033,
+    "order_index": 1034,
     "id": "A95",
     "domain": "animation",
     "subsection": "Interactive and shader animation",
@@ -38476,7 +38512,7 @@
     "tools": "WebAssembly written by hand, without Rust (per the post)"
   },
   {
-    "order_index": 1034,
+    "order_index": 1035,
     "id": "A121",
     "domain": "animation",
     "subsection": "Interactive and shader animation",
@@ -38511,7 +38547,7 @@
     "tools": "Three.js"
   },
   {
-    "order_index": 1035,
+    "order_index": 1036,
     "id": "A122",
     "domain": "animation",
     "subsection": "Interactive and shader animation",
@@ -38546,7 +38582,7 @@
     "tools": "Rust"
   },
   {
-    "order_index": 1036,
+    "order_index": 1037,
     "id": "A05",
     "domain": "animation",
     "subsection": "Interactive and shader animation",
@@ -38581,7 +38617,7 @@
     "tools": "Cowork"
   },
   {
-    "order_index": 1037,
+    "order_index": 1038,
     "id": "A06",
     "domain": "animation",
     "subsection": "Interactive and shader animation",
@@ -38621,7 +38657,7 @@
     "tools": "not stated in the post"
   },
   {
-    "order_index": 1038,
+    "order_index": 1039,
     "id": "A10",
     "domain": "animation",
     "subsection": "Interactive and shader animation",
@@ -38656,7 +38692,7 @@
     "tools": "Three.js; TSL"
   },
   {
-    "order_index": 1039,
+    "order_index": 1040,
     "id": "M244",
     "domain": "animation",
     "subsection": "Interactive and shader animation",
@@ -38691,7 +38727,7 @@
     "tools": "the Anatomy skill"
   },
   {
-    "order_index": 1040,
+    "order_index": 1041,
     "id": "A45",
     "domain": "animation",
     "subsection": "Interactive and shader animation",
@@ -38726,7 +38762,7 @@
     "tools": "not stated in the post"
   },
   {
-    "order_index": 1041,
+    "order_index": 1042,
     "id": "E01",
     "domain": "reverse",
     "subsection": "Tools and agent workflows",
@@ -38762,7 +38798,7 @@
     "game_category": "Reverse engineering"
   },
   {
-    "order_index": 1042,
+    "order_index": 1043,
     "id": "E11",
     "domain": "reverse",
     "subsection": "Tools and agent workflows",
@@ -38798,7 +38834,7 @@
     "game_category": "Reverse engineering"
   },
   {
-    "order_index": 1043,
+    "order_index": 1044,
     "id": "E02",
     "domain": "reverse",
     "subsection": "CAD software, formats and scanned parts",
@@ -38838,7 +38874,7 @@
     "tools": "REA; Frida and gdb; FreeCAD 0.20.2"
   },
   {
-    "order_index": 1044,
+    "order_index": 1045,
     "id": "E03",
     "domain": "reverse",
     "subsection": "CAD software, formats and scanned parts",
@@ -38878,7 +38914,7 @@
     "tools": "ScanRuler; OCCT 8.0.1 through occt-wasm"
   },
   {
-    "order_index": 1045,
+    "order_index": 1046,
     "id": "E04",
     "domain": "reverse",
     "subsection": "CAD software, formats and scanned parts",
@@ -38918,7 +38954,7 @@
     "tools": "Claude Code; Rust"
   },
   {
-    "order_index": 1046,
+    "order_index": 1047,
     "id": "E05",
     "domain": "reverse",
     "subsection": "Robots, vehicles and devices",
@@ -38958,7 +38994,7 @@
     "tools": "Arduino Nano; ChryslerScanner's parameter tables"
   },
   {
-    "order_index": 1047,
+    "order_index": 1048,
     "id": "E06",
     "domain": "reverse",
     "subsection": "Robots, vehicles and devices",
@@ -38993,7 +39029,7 @@
     "tools": "Claude Code; AK Base Kit with an nRF24L01+; ESP32-S3"
   },
   {
-    "order_index": 1048,
+    "order_index": 1049,
     "id": "E07",
     "domain": "reverse",
     "subsection": "Robots, vehicles and devices",
@@ -39028,7 +39064,7 @@
     "tools": "Claude Code; dexdump; Kotlin"
   },
   {
-    "order_index": 1049,
+    "order_index": 1050,
     "id": "E14",
     "domain": "reverse",
     "subsection": "Robots, vehicles and devices",
@@ -39063,7 +39099,7 @@
     "tools": "Swift, C, Objective-C and Metal on macOS (per the repository)"
   },
   {
-    "order_index": 1050,
+    "order_index": 1051,
     "id": "E08",
     "domain": "reverse",
     "subsection": "3D games and engines",
@@ -39114,7 +39150,7 @@
     "game_category": "Reverse engineering"
   },
   {
-    "order_index": 1051,
+    "order_index": 1052,
     "id": "E09",
     "domain": "reverse",
     "subsection": "3D games and engines",
@@ -39150,7 +39186,7 @@
     "game_category": "Reverse engineering"
   },
   {
-    "order_index": 1052,
+    "order_index": 1053,
     "id": "E10",
     "domain": "reverse",
     "subsection": "3D games and engines",
@@ -39186,7 +39222,7 @@
     "game_category": "Reverse engineering"
   },
   {
-    "order_index": 1053,
+    "order_index": 1054,
     "id": "E13",
     "domain": "reverse",
     "subsection": "3D games and engines",
@@ -39232,7 +39268,7 @@
     "game_category": "Reverse engineering"
   },
   {
-    "order_index": 1054,
+    "order_index": 1055,
     "id": "S59",
     "domain": "audio",
     "subsection": "Audio and video understanding",
@@ -39267,7 +39303,7 @@
     "tools": "OpenAI Responses and Files APIs (per the article)"
   },
   {
-    "order_index": 1055,
+    "order_index": 1056,
     "id": "S01",
     "domain": "audio",
     "subsection": "Audio and video understanding",
@@ -39302,7 +39338,7 @@
     "tools": ""
   },
   {
-    "order_index": 1056,
+    "order_index": 1057,
     "id": "S02",
     "domain": "audio",
     "subsection": "Audio and video understanding",
@@ -39337,7 +39373,7 @@
     "tools": ""
   },
   {
-    "order_index": 1057,
+    "order_index": 1058,
     "id": "S116",
     "domain": "audio",
     "subsection": "Audio and video understanding",
@@ -39373,7 +39409,7 @@
     "tools": "Audio analysis, interactive 3D visualization"
   },
   {
-    "order_index": 1058,
+    "order_index": 1059,
     "id": "S03",
     "domain": "audio",
     "subsection": "Audio and video understanding",
@@ -39408,7 +39444,7 @@
     "tools": ""
   },
   {
-    "order_index": 1059,
+    "order_index": 1060,
     "id": "S04",
     "domain": "audio",
     "subsection": "Audio and video understanding",
@@ -39443,7 +39479,7 @@
     "tools": ""
   },
   {
-    "order_index": 1060,
+    "order_index": 1061,
     "id": "S05",
     "domain": "audio",
     "subsection": "Audio and video understanding",
@@ -39478,7 +39514,7 @@
     "tools": "Gemini 3.8 TTS and Antigravity for the redone narration of the Santa Fe test (per a reply)"
   },
   {
-    "order_index": 1061,
+    "order_index": 1062,
     "id": "S06",
     "domain": "audio",
     "subsection": "Audio and video understanding",
@@ -39513,7 +39549,7 @@
     "tools": ""
   },
   {
-    "order_index": 1062,
+    "order_index": 1063,
     "id": "S07",
     "domain": "audio",
     "subsection": "Audio and video understanding",
@@ -39548,7 +39584,7 @@
     "tools": "Codex (seen in the post's image)"
   },
   {
-    "order_index": 1063,
+    "order_index": 1064,
     "id": "S08",
     "domain": "audio",
     "subsection": "Audio and video understanding",
@@ -39583,7 +39619,7 @@
     "tools": ""
   },
   {
-    "order_index": 1064,
+    "order_index": 1065,
     "id": "S09",
     "domain": "audio",
     "subsection": "Audio and video understanding",
@@ -39618,7 +39654,7 @@
     "tools": ""
   },
   {
-    "order_index": 1065,
+    "order_index": 1066,
     "id": "S10",
     "domain": "audio",
     "subsection": "Audio and video understanding",
@@ -39653,7 +39689,7 @@
     "tools": ""
   },
   {
-    "order_index": 1066,
+    "order_index": 1067,
     "id": "S11",
     "domain": "audio",
     "subsection": "Audio and video understanding",
@@ -39688,7 +39724,7 @@
     "tools": ""
   },
   {
-    "order_index": 1067,
+    "order_index": 1068,
     "id": "S60",
     "domain": "audio",
     "subsection": "Audio and video understanding",
@@ -39723,7 +39759,7 @@
     "tools": ""
   },
   {
-    "order_index": 1068,
+    "order_index": 1069,
     "id": "S61",
     "domain": "audio",
     "subsection": "Audio and video understanding",
@@ -39758,7 +39794,7 @@
     "tools": ""
   },
   {
-    "order_index": 1069,
+    "order_index": 1070,
     "id": "S62",
     "domain": "audio",
     "subsection": "Audio and video understanding",
@@ -39793,7 +39829,7 @@
     "tools": ""
   },
   {
-    "order_index": 1070,
+    "order_index": 1071,
     "id": "S63",
     "domain": "audio",
     "subsection": "Audio and video understanding",
@@ -39828,7 +39864,7 @@
     "tools": ""
   },
   {
-    "order_index": 1071,
+    "order_index": 1072,
     "id": "S64",
     "domain": "audio",
     "subsection": "Audio and video understanding",
@@ -39873,7 +39909,7 @@
     "tools": ""
   },
   {
-    "order_index": 1072,
+    "order_index": 1073,
     "id": "S65",
     "domain": "audio",
     "subsection": "Audio and video understanding",
@@ -39913,7 +39949,7 @@
     "tools": ""
   },
   {
-    "order_index": 1073,
+    "order_index": 1074,
     "id": "S100",
     "domain": "audio",
     "subsection": "Audio and video understanding",
@@ -39949,7 +39985,7 @@
     "questioned": "At first two friends given only the audio could not repeat the result, and the author wrote that the model [may have cheated](https://x.com/op7418/status/2132026916198871121). The model later said it had [drawn on the project folder name](https://x.com/op7418/status/2132059144991764873), and [a reply by Fries](https://x.com/RJasonHA/status/2132115265186107902) passes on a blogger's suspicion that it read local records. Repeats with a suggested prompt or a hint recovered part of the text, or all but one character."
   },
   {
-    "order_index": 1074,
+    "order_index": 1075,
     "id": "S101",
     "domain": "audio",
     "subsection": "Audio and video understanding",
@@ -39984,7 +40020,7 @@
     "tools": "Codex, with a video-understanding skill (per the clip)"
   },
   {
-    "order_index": 1075,
+    "order_index": 1076,
     "id": "S102",
     "domain": "audio",
     "subsection": "Audio and video understanding",
@@ -40019,7 +40055,7 @@
     "tools": "ElevenLabs for the voice (per the clip)"
   },
   {
-    "order_index": 1076,
+    "order_index": 1077,
     "id": "S103",
     "domain": "audio",
     "subsection": "Audio and video understanding",
@@ -40054,7 +40090,7 @@
     "tools": ""
   },
   {
-    "order_index": 1077,
+    "order_index": 1078,
     "id": "S104",
     "domain": "audio",
     "subsection": "Audio and video understanding",
@@ -40089,7 +40125,7 @@
     "tools": ""
   },
   {
-    "order_index": 1078,
+    "order_index": 1079,
     "id": "S105",
     "domain": "audio",
     "subsection": "Audio and video understanding",
@@ -40125,7 +40161,7 @@
     "questioned": "The first result used a near-silent sound track that the model amplified, and the second used a lip-reading model that the agent found online and ran. Neither shows GPT-6.3 Astra reading lips on its own, as [a reader](https://x.com/seantxp/status/2132022370579972575) pointed out."
   },
   {
-    "order_index": 1079,
+    "order_index": 1080,
     "id": "S106",
     "domain": "audio",
     "subsection": "Audio and video understanding",
@@ -40160,7 +40196,7 @@
     "tools": "VOICEVOX for the voice (per the clip)"
   },
   {
-    "order_index": 1080,
+    "order_index": 1081,
     "id": "S107",
     "domain": "audio",
     "subsection": "Audio and video understanding",
@@ -40195,7 +40231,7 @@
     "tools": ""
   },
   {
-    "order_index": 1081,
+    "order_index": 1082,
     "id": "S115",
     "domain": "audio",
     "subsection": "Audio and video understanding",
@@ -40232,7 +40268,7 @@
     "questioned": "[\u5dee\u8bc4X.PIN](https://mp.weixin.qq.com/s/3uUBpdJmHhcSz__cN8fnQA) (WeChat, 2026-12-17; written by \u4e0d\u5495) ran the test 31 times with GPT-6.3 Astra in persistent mode. The model named the right face 4 times (12.9%), no better than a blind guess at one in six. The article, in Chinese, concludes that a video like this one is either fake or a lucky guess: a phone recording says too little about the die, the cup and the shake to predict a chaotic roll. The TVBS and Balloon Conan tests below also missed."
   },
   {
-    "order_index": 1082,
+    "order_index": 1083,
     "id": "S108",
     "domain": "audio",
     "subsection": "Music transcription and analysis",
@@ -40272,7 +40308,7 @@
     "tools": "GAPS and Basic Pitch (per the README)"
   },
   {
-    "order_index": 1083,
+    "order_index": 1084,
     "id": "S109",
     "domain": "audio",
     "subsection": "Music transcription and analysis",
@@ -40307,7 +40343,7 @@
     "tools": ""
   },
   {
-    "order_index": 1084,
+    "order_index": 1085,
     "id": "S12",
     "domain": "audio",
     "subsection": "Music transcription and analysis",
@@ -40342,7 +40378,7 @@
     "tools": "Codex; Blender; Ableton Live, Python, librosa and Ozone; Z-Anatomy and BodyParts3D anatomy (per the article)"
   },
   {
-    "order_index": 1085,
+    "order_index": 1086,
     "id": "S13",
     "domain": "audio",
     "subsection": "Music transcription and analysis",
@@ -40377,7 +40413,7 @@
     "tools": "LilyPond (named in the post)"
   },
   {
-    "order_index": 1086,
+    "order_index": 1087,
     "id": "S14",
     "domain": "audio",
     "subsection": "Music transcription and analysis",
@@ -40412,7 +40448,7 @@
     "tools": ""
   },
   {
-    "order_index": 1087,
+    "order_index": 1088,
     "id": "S15",
     "domain": "audio",
     "subsection": "Music transcription and analysis",
@@ -40447,7 +40483,7 @@
     "tools": "the author's stem separator in djbooth (per a reply)"
   },
   {
-    "order_index": 1088,
+    "order_index": 1089,
     "id": "S16",
     "domain": "audio",
     "subsection": "Music transcription and analysis",
@@ -40482,7 +40518,7 @@
     "tools": ""
   },
   {
-    "order_index": 1089,
+    "order_index": 1090,
     "id": "S17",
     "domain": "audio",
     "subsection": "Music transcription and analysis",
@@ -40517,7 +40553,7 @@
     "tools": "Demucs, PyTorch, NumPy, SciPy, SoundFile, FFmpeg, Node.js with napi-rs/canvas and the Web Audio API (per a reply)"
   },
   {
-    "order_index": 1090,
+    "order_index": 1091,
     "id": "S18",
     "domain": "audio",
     "subsection": "Music transcription and analysis",
@@ -40552,7 +40588,7 @@
     "tools": ""
   },
   {
-    "order_index": 1091,
+    "order_index": 1092,
     "id": "S19",
     "domain": "audio",
     "subsection": "Music transcription and analysis",
@@ -40587,7 +40623,7 @@
     "tools": ""
   },
   {
-    "order_index": 1092,
+    "order_index": 1093,
     "id": "S55",
     "domain": "audio",
     "subsection": "Music transcription and analysis",
@@ -40622,7 +40658,7 @@
     "tools": ""
   },
   {
-    "order_index": 1093,
+    "order_index": 1094,
     "id": "S66",
     "domain": "audio",
     "subsection": "Music transcription and analysis",
@@ -40657,7 +40693,7 @@
     "tools": ""
   },
   {
-    "order_index": 1094,
+    "order_index": 1095,
     "id": "S67",
     "domain": "audio",
     "subsection": "Music transcription and analysis",
@@ -40692,7 +40728,7 @@
     "tools": ""
   },
   {
-    "order_index": 1095,
+    "order_index": 1096,
     "id": "S68",
     "domain": "audio",
     "subsection": "Music transcription and analysis",
@@ -40727,7 +40763,7 @@
     "tools": ""
   },
   {
-    "order_index": 1096,
+    "order_index": 1097,
     "id": "S69",
     "domain": "audio",
     "subsection": "Music transcription and analysis",
@@ -40762,7 +40798,7 @@
     "tools": ""
   },
   {
-    "order_index": 1097,
+    "order_index": 1098,
     "id": "S110",
     "domain": "audio",
     "subsection": "Music transcription and analysis",
@@ -40797,7 +40833,7 @@
     "tools": "PICO headset and a MIDI keyboard (per the post)"
   },
   {
-    "order_index": 1098,
+    "order_index": 1099,
     "id": "S111",
     "domain": "audio",
     "subsection": "Music transcription and analysis",
@@ -40833,7 +40869,7 @@
     "game_category": "Music and sound"
   },
   {
-    "order_index": 1099,
+    "order_index": 1100,
     "id": "S70",
     "domain": "audio",
     "subsection": "Music and sound generation",
@@ -40873,7 +40909,7 @@
     "tools": "Ableton Live 12 (per the video)"
   },
   {
-    "order_index": 1100,
+    "order_index": 1101,
     "id": "S71",
     "domain": "audio",
     "subsection": "Music and sound generation",
@@ -40908,7 +40944,7 @@
     "tools": "Blender 5.2.1 with Cycles and samples from VCSL and VSCO 2 Community Edition (per the notes)"
   },
   {
-    "order_index": 1101,
+    "order_index": 1102,
     "id": "S20",
     "domain": "audio",
     "subsection": "Music and sound generation",
@@ -40943,7 +40979,7 @@
     "tools": "ChatGPT Sites (per the screenshots)"
   },
   {
-    "order_index": 1102,
+    "order_index": 1103,
     "id": "S21",
     "domain": "audio",
     "subsection": "Music and sound generation",
@@ -40978,7 +41014,7 @@
     "tools": ""
   },
   {
-    "order_index": 1103,
+    "order_index": 1104,
     "id": "S22",
     "domain": "audio",
     "subsection": "Music and sound generation",
@@ -41013,7 +41049,7 @@
     "tools": "Web Audio with recorded instrument samples (per the page credits)"
   },
   {
-    "order_index": 1104,
+    "order_index": 1105,
     "id": "S72",
     "domain": "audio",
     "subsection": "Music and sound generation",
@@ -41048,7 +41084,7 @@
     "tools": "Three.js (per the page title)"
   },
   {
-    "order_index": 1105,
+    "order_index": 1106,
     "id": "S112",
     "domain": "audio",
     "subsection": "Music and sound generation",
@@ -41083,7 +41119,7 @@
     "tools": "Rust compiled to WebAssembly (per the thread)"
   },
   {
-    "order_index": 1106,
+    "order_index": 1107,
     "id": "S23",
     "domain": "audio",
     "subsection": "Music and sound generation",
@@ -41118,7 +41154,7 @@
     "tools": "Codex (per a reply); Suno through Suno MCP (per the prompt)"
   },
   {
-    "order_index": 1107,
+    "order_index": 1108,
     "id": "S24",
     "domain": "audio",
     "subsection": "Music and sound generation",
@@ -41153,7 +41189,7 @@
     "tools": "numpy (per the post)"
   },
   {
-    "order_index": 1108,
+    "order_index": 1109,
     "id": "S25",
     "domain": "audio",
     "subsection": "Music and sound generation",
@@ -41188,7 +41224,7 @@
     "tools": "Blender (per the post)"
   },
   {
-    "order_index": 1109,
+    "order_index": 1110,
     "id": "S26",
     "domain": "audio",
     "subsection": "Music and sound generation",
@@ -41223,7 +41259,7 @@
     "tools": ""
   },
   {
-    "order_index": 1110,
+    "order_index": 1111,
     "id": "S27",
     "domain": "audio",
     "subsection": "Music and sound generation",
@@ -41258,7 +41294,7 @@
     "tools": "a Versilian solo violin and NotePerformer for the rendering (per the model's message in a screenshot)"
   },
   {
-    "order_index": 1111,
+    "order_index": 1112,
     "id": "S28",
     "domain": "audio",
     "subsection": "Music and sound generation",
@@ -41293,7 +41329,7 @@
     "tools": ""
   },
   {
-    "order_index": 1112,
+    "order_index": 1113,
     "id": "S29",
     "domain": "audio",
     "subsection": "Music and sound generation",
@@ -41328,7 +41364,7 @@
     "tools": "Codex app; ACE Music v1 Flash; yt-dlp (per the prompt)"
   },
   {
-    "order_index": 1113,
+    "order_index": 1114,
     "id": "S30",
     "domain": "audio",
     "subsection": "Music and sound generation",
@@ -41363,7 +41399,7 @@
     "tools": "Suno; Codex; an FL Studio MCP server (per the replies); FL Studio (seen in the clip)"
   },
   {
-    "order_index": 1114,
+    "order_index": 1115,
     "id": "S31",
     "domain": "audio",
     "subsection": "Music and sound generation",
@@ -41398,7 +41434,7 @@
     "tools": ""
   },
   {
-    "order_index": 1115,
+    "order_index": 1116,
     "id": "S32",
     "domain": "audio",
     "subsection": "Music and sound generation",
@@ -41433,7 +41469,7 @@
     "tools": "Codex (per a reply)"
   },
   {
-    "order_index": 1116,
+    "order_index": 1117,
     "id": "S33",
     "domain": "audio",
     "subsection": "Music and sound generation",
@@ -41473,7 +41509,7 @@
     "tools": ""
   },
   {
-    "order_index": 1117,
+    "order_index": 1118,
     "id": "S34",
     "domain": "audio",
     "subsection": "Music and sound generation",
@@ -41508,7 +41544,7 @@
     "tools": ""
   },
   {
-    "order_index": 1118,
+    "order_index": 1119,
     "id": "S35",
     "domain": "audio",
     "subsection": "Music and sound generation",
@@ -41543,7 +41579,7 @@
     "tools": "Suno v6 (per the post)"
   },
   {
-    "order_index": 1119,
+    "order_index": 1120,
     "id": "S36",
     "domain": "audio",
     "subsection": "Music and sound generation",
@@ -41578,7 +41614,7 @@
     "tools": ""
   },
   {
-    "order_index": 1120,
+    "order_index": 1121,
     "id": "S56",
     "domain": "audio",
     "subsection": "Music and sound generation",
@@ -41613,7 +41649,7 @@
     "tools": "Suno through Suno MCP (per the prompt)"
   },
   {
-    "order_index": 1121,
+    "order_index": 1122,
     "id": "S57",
     "domain": "audio",
     "subsection": "Music and sound generation",
@@ -41648,7 +41684,7 @@
     "tools": ""
   },
   {
-    "order_index": 1122,
+    "order_index": 1123,
     "id": "S58",
     "domain": "audio",
     "subsection": "Music and sound generation",
@@ -41683,7 +41719,7 @@
     "tools": ""
   },
   {
-    "order_index": 1123,
+    "order_index": 1124,
     "id": "S73",
     "domain": "audio",
     "subsection": "Music and sound generation",
@@ -41718,7 +41754,7 @@
     "tools": ""
   },
   {
-    "order_index": 1124,
+    "order_index": 1125,
     "id": "S74",
     "domain": "audio",
     "subsection": "Music and sound generation",
@@ -41753,7 +41789,7 @@
     "tools": "Three.js (per the post)"
   },
   {
-    "order_index": 1125,
+    "order_index": 1126,
     "id": "S75",
     "domain": "audio",
     "subsection": "Music and sound generation",
@@ -41788,7 +41824,7 @@
     "tools": ""
   },
   {
-    "order_index": 1126,
+    "order_index": 1127,
     "id": "S76",
     "domain": "audio",
     "subsection": "Music and sound generation",
@@ -41828,7 +41864,7 @@
     "tools": ""
   },
   {
-    "order_index": 1127,
+    "order_index": 1128,
     "id": "S77",
     "domain": "audio",
     "subsection": "Music and sound generation",
@@ -41863,7 +41899,7 @@
     "tools": ""
   },
   {
-    "order_index": 1128,
+    "order_index": 1129,
     "id": "S78",
     "domain": "audio",
     "subsection": "Music and sound generation",
@@ -41898,7 +41934,7 @@
     "tools": "LilyPond 2.24 (per the prompt)"
   },
   {
-    "order_index": 1129,
+    "order_index": 1130,
     "id": "S79",
     "domain": "audio",
     "subsection": "Music and sound generation",
@@ -41933,7 +41969,7 @@
     "tools": "irodori (per a reply)"
   },
   {
-    "order_index": 1130,
+    "order_index": 1131,
     "id": "S80",
     "domain": "audio",
     "subsection": "Music and sound generation",
@@ -41968,7 +42004,7 @@
     "tools": ""
   },
   {
-    "order_index": 1131,
+    "order_index": 1132,
     "id": "S81",
     "domain": "audio",
     "subsection": "Music and sound generation",
@@ -42004,7 +42040,7 @@
     "game_category": "Music and sound"
   },
   {
-    "order_index": 1132,
+    "order_index": 1133,
     "id": "S82",
     "domain": "audio",
     "subsection": "Music and sound generation",
@@ -42039,7 +42075,7 @@
     "tools": "Suno v6 through Suno MCP, Apple Metal for rendering, ffmpeg and ffprobe (per the post)"
   },
   {
-    "order_index": 1133,
+    "order_index": 1134,
     "id": "S83",
     "domain": "audio",
     "subsection": "Music and sound generation",
@@ -42074,7 +42110,7 @@
     "tools": ""
   },
   {
-    "order_index": 1134,
+    "order_index": 1135,
     "id": "S37",
     "domain": "audio",
     "subsection": "Sound for animation, games and video",
@@ -42109,7 +42145,7 @@
     "tools": "React, TypeScript, React Three Fiber, Three.js and Web Audio (per the README); GitHub and Vercel (per the prompt)"
   },
   {
-    "order_index": 1135,
+    "order_index": 1136,
     "id": "S84",
     "domain": "audio",
     "subsection": "Sound for animation, games and video",
@@ -42144,7 +42180,7 @@
     "tools": "Python, OpenGL and FFmpeg (per the README)"
   },
   {
-    "order_index": 1136,
+    "order_index": 1137,
     "id": "S85",
     "domain": "audio",
     "subsection": "Sound for animation, games and video",
@@ -42179,7 +42215,7 @@
     "tools": "CapyAI (per the post and the README); Python with NumPy, OpenCV, pycairo, SciPy and Pillow, and FFmpeg (per the README)"
   },
   {
-    "order_index": 1137,
+    "order_index": 1138,
     "id": "S38",
     "domain": "audio",
     "subsection": "Sound for animation, games and video",
@@ -42215,7 +42251,7 @@
     "game_category": "Music and sound"
   },
   {
-    "order_index": 1138,
+    "order_index": 1139,
     "id": "S39",
     "domain": "audio",
     "subsection": "Sound for animation, games and video",
@@ -42250,7 +42286,7 @@
     "tools": ""
   },
   {
-    "order_index": 1139,
+    "order_index": 1140,
     "id": "S40",
     "domain": "audio",
     "subsection": "Sound for animation, games and video",
@@ -42285,7 +42321,7 @@
     "tools": "Codex (per the post)"
   },
   {
-    "order_index": 1140,
+    "order_index": 1141,
     "id": "S113",
     "domain": "audio",
     "subsection": "Sound for animation, games and video",
@@ -42320,7 +42356,7 @@
     "tools": "three.js and Web Audio (per the notes page)"
   },
   {
-    "order_index": 1141,
+    "order_index": 1142,
     "id": "S114",
     "domain": "audio",
     "subsection": "Sound for animation, games and video",
@@ -42355,7 +42391,7 @@
     "tools": ""
   },
   {
-    "order_index": 1142,
+    "order_index": 1143,
     "id": "S41",
     "domain": "audio",
     "subsection": "Sound for animation, games and video",
@@ -42390,7 +42426,7 @@
     "tools": ""
   },
   {
-    "order_index": 1143,
+    "order_index": 1144,
     "id": "S42",
     "domain": "audio",
     "subsection": "Sound for animation, games and video",
@@ -42425,7 +42461,7 @@
     "tools": ""
   },
   {
-    "order_index": 1144,
+    "order_index": 1145,
     "id": "S43",
     "domain": "audio",
     "subsection": "Sound for animation, games and video",
@@ -42460,7 +42496,7 @@
     "tools": "Blender; Blender MCP (per the post)"
   },
   {
-    "order_index": 1145,
+    "order_index": 1146,
     "id": "S44",
     "domain": "audio",
     "subsection": "Sound for animation, games and video",
@@ -42495,7 +42531,7 @@
     "tools": "Suno (for the song); Fal (guessed by the author)"
   },
   {
-    "order_index": 1146,
+    "order_index": 1147,
     "id": "S45",
     "domain": "audio",
     "subsection": "Sound for animation, games and video",
@@ -42530,7 +42566,7 @@
     "tools": ""
   },
   {
-    "order_index": 1147,
+    "order_index": 1148,
     "id": "S46",
     "domain": "audio",
     "subsection": "Sound for animation, games and video",
@@ -42565,7 +42601,7 @@
     "tools": ""
   },
   {
-    "order_index": 1148,
+    "order_index": 1149,
     "id": "S47",
     "domain": "audio",
     "subsection": "Sound for animation, games and video",
@@ -42600,7 +42636,7 @@
     "tools": ""
   },
   {
-    "order_index": 1149,
+    "order_index": 1150,
     "id": "S48",
     "domain": "audio",
     "subsection": "Sound for animation, games and video",
@@ -42635,7 +42671,7 @@
     "tools": ""
   },
   {
-    "order_index": 1150,
+    "order_index": 1151,
     "id": "S49",
     "domain": "audio",
     "subsection": "Sound for animation, games and video",
@@ -42670,7 +42706,7 @@
     "tools": ""
   },
   {
-    "order_index": 1151,
+    "order_index": 1152,
     "id": "S50",
     "domain": "audio",
     "subsection": "Sound for animation, games and video",
@@ -42705,7 +42741,7 @@
     "tools": "Python; GLSL with OpenGL 4.3 and ModernGL (per the second post)"
   },
   {
-    "order_index": 1152,
+    "order_index": 1153,
     "id": "S52",
     "domain": "audio",
     "subsection": "Sound for animation, games and video",
@@ -42740,7 +42776,7 @@
     "tools": ""
   },
   {
-    "order_index": 1153,
+    "order_index": 1154,
     "id": "S53",
     "domain": "audio",
     "subsection": "Sound for animation, games and video",
@@ -42775,7 +42811,7 @@
     "tools": "Three.js and GLSL (per the post)"
   },
   {
-    "order_index": 1154,
+    "order_index": 1155,
     "id": "S54",
     "domain": "audio",
     "subsection": "Sound for animation, games and video",
@@ -42810,7 +42846,7 @@
     "tools": ""
   },
   {
-    "order_index": 1155,
+    "order_index": 1156,
     "id": "S86",
     "domain": "audio",
     "subsection": "Sound for animation, games and video",
@@ -42850,7 +42886,7 @@
     "tools": ""
   },
   {
-    "order_index": 1156,
+    "order_index": 1157,
     "id": "S87",
     "domain": "audio",
     "subsection": "Sound for animation, games and video",
@@ -42885,7 +42921,7 @@
     "tools": "Blender and a custom renderer (per a reply)"
   },
   {
-    "order_index": 1157,
+    "order_index": 1158,
     "id": "S88",
     "domain": "audio",
     "subsection": "Sound for animation, games and video",
@@ -42920,7 +42956,7 @@
     "tools": "Python with NumPy and SciPy for the music, FFmpeg (per the model's answer in the screenshot)"
   },
   {
-    "order_index": 1158,
+    "order_index": 1159,
     "id": "S89",
     "domain": "audio",
     "subsection": "Sound for animation, games and video",
@@ -42955,7 +42991,7 @@
     "tools": "Rust, Metal shaders and FFmpeg (per the model's account in a reply)"
   },
   {
-    "order_index": 1159,
+    "order_index": 1160,
     "id": "S90",
     "domain": "audio",
     "subsection": "Sound for animation, games and video",
@@ -42990,7 +43026,7 @@
     "tools": ""
   },
   {
-    "order_index": 1160,
+    "order_index": 1161,
     "id": "S91",
     "domain": "audio",
     "subsection": "Sound for animation, games and video",
@@ -43025,7 +43061,7 @@
     "tools": "ffmpeg, Python, Node, Chromium and sox in the sandbox (per the prompt)"
   },
   {
-    "order_index": 1161,
+    "order_index": 1162,
     "id": "S92",
     "domain": "audio",
     "subsection": "Sound for animation, games and video",
@@ -43060,7 +43096,7 @@
     "tools": ""
   },
   {
-    "order_index": 1162,
+    "order_index": 1163,
     "id": "S93",
     "domain": "audio",
     "subsection": "Sound for animation, games and video",
@@ -43095,7 +43131,7 @@
     "tools": ""
   },
   {
-    "order_index": 1163,
+    "order_index": 1164,
     "id": "S94",
     "domain": "audio",
     "subsection": "Sound for animation, games and video",
@@ -43130,7 +43166,7 @@
     "tools": "Blender on an RTX 5060 Ti (per the post)"
   },
   {
-    "order_index": 1164,
+    "order_index": 1165,
     "id": "S95",
     "domain": "audio",
     "subsection": "Sound for animation, games and video",
@@ -43165,7 +43201,7 @@
     "tools": "ffmpeg, Python, Node, Chromium and sox in the sandbox (per the prompt)"
   },
   {
-    "order_index": 1165,
+    "order_index": 1166,
     "id": "S96",
     "domain": "audio",
     "subsection": "Sound for animation, games and video",
@@ -43200,7 +43236,7 @@
     "tools": ""
   },
   {
-    "order_index": 1166,
+    "order_index": 1167,
     "id": "S97",
     "domain": "audio",
     "subsection": "Sound for animation, games and video",
@@ -43235,7 +43271,7 @@
     "tools": ""
   },
   {
-    "order_index": 1167,
+    "order_index": 1168,
     "id": "S98",
     "domain": "audio",
     "subsection": "Sound for animation, games and video",
@@ -43270,7 +43306,7 @@
     "tools": ""
   },
   {
-    "order_index": 1168,
+    "order_index": 1169,
     "id": "S99",
     "domain": "audio",
     "subsection": "Sound for animation, games and video",
@@ -43305,7 +43341,7 @@
     "tools": ""
   },
   {
-    "order_index": 1169,
+    "order_index": 1170,
     "id": "S117",
     "domain": "audio",
     "subsection": "Sound for animation, games and video",
@@ -43340,7 +43376,7 @@
     "tools": ""
   },
   {
-    "order_index": 1170,
+    "order_index": 1171,
     "id": "V01",
     "domain": "video",
     "subsection": "Agent-team film productions",
@@ -43375,7 +43411,7 @@
     "tools": "Blender Cycles 4.5, nano-code2video harness"
   },
   {
-    "order_index": 1171,
+    "order_index": 1172,
     "id": "V02",
     "domain": "video",
     "subsection": "Agent-team film productions",
@@ -43415,7 +43451,7 @@
     "tools": "Blender Cycles"
   },
   {
-    "order_index": 1172,
+    "order_index": 1173,
     "id": "V03",
     "domain": "video",
     "subsection": "Agent-team film productions",
@@ -43450,7 +43486,7 @@
     "tools": "Claude Code, T3 Code, Blender 5.2, Cycles"
   },
   {
-    "order_index": 1173,
+    "order_index": 1174,
     "id": "V04",
     "domain": "video",
     "subsection": "Agent-team film productions",
@@ -43485,7 +43521,7 @@
     "tools": "Blender Cycles"
   },
   {
-    "order_index": 1174,
+    "order_index": 1175,
     "id": "V05",
     "domain": "video",
     "subsection": "Agent-team film productions",
@@ -43525,7 +43561,7 @@
     "tools": "Blender Cycles 4.5"
   },
   {
-    "order_index": 1175,
+    "order_index": 1176,
     "id": "V06",
     "domain": "video",
     "subsection": "Agent-team film productions",
@@ -43560,7 +43596,7 @@
     "tools": "Blender Cycles"
   },
   {
-    "order_index": 1176,
+    "order_index": 1177,
     "id": "V07",
     "domain": "video",
     "subsection": "Agent-team film productions",
@@ -43595,7 +43631,7 @@
     "tools": "Claude Code, Blender 5.2 LTS, Cycles, Poly Haven assets"
   },
   {
-    "order_index": 1177,
+    "order_index": 1178,
     "id": "V08",
     "domain": "video",
     "subsection": "Agent-team film productions",
@@ -43635,7 +43671,7 @@
     "tools": "Blender Cycles 4.5"
   },
   {
-    "order_index": 1178,
+    "order_index": 1179,
     "id": "V09",
     "domain": "video",
     "subsection": "Agent-team film productions",
@@ -43675,7 +43711,7 @@
     "tools": "Blender Cycles, nano-code2video harness"
   },
   {
-    "order_index": 1179,
+    "order_index": 1180,
     "id": "V19",
     "domain": "video",
     "subsection": "Films rendered from code",
@@ -43710,7 +43746,7 @@
     "tools": "C"
   },
   {
-    "order_index": 1180,
+    "order_index": 1181,
     "id": "V12",
     "domain": "video",
     "subsection": "Films rendered from code",
@@ -43745,7 +43781,7 @@
     "tools": "three.js, Blender, Python"
   },
   {
-    "order_index": 1181,
+    "order_index": 1182,
     "id": "V11",
     "domain": "video",
     "subsection": "Films rendered from code",
@@ -43785,7 +43821,7 @@
     "tools": "Blender Cycles, Python"
   },
   {
-    "order_index": 1182,
+    "order_index": 1183,
     "id": "V20",
     "domain": "video",
     "subsection": "Films rendered from code",
@@ -43820,7 +43856,7 @@
     "tools": "Blender, Python"
   },
   {
-    "order_index": 1183,
+    "order_index": 1184,
     "id": "V21",
     "domain": "video",
     "subsection": "Films rendered from code",
@@ -43855,7 +43891,7 @@
     "tools": "C++, Vulkan"
   },
   {
-    "order_index": 1184,
+    "order_index": 1185,
     "id": "V10",
     "domain": "video",
     "subsection": "Films rendered from code",
@@ -43890,7 +43926,7 @@
     "tools": "Rust, Claude Code skill"
   },
   {
-    "order_index": 1185,
+    "order_index": 1186,
     "id": "V22",
     "domain": "video",
     "subsection": "Films rendered from code",
@@ -43925,7 +43961,7 @@
     "tools": "three.js; TypeScript; GLSL"
   },
   {
-    "order_index": 1186,
+    "order_index": 1187,
     "id": "V23",
     "domain": "video",
     "subsection": "Films rendered from code",
@@ -43960,7 +43996,7 @@
     "tools": "Blender 5.2 (Cycles); Python; ffmpeg; ElevenLabs"
   },
   {
-    "order_index": 1187,
+    "order_index": 1188,
     "id": "V13",
     "domain": "video",
     "subsection": "Films rendered from code",
@@ -43995,7 +44031,7 @@
     "tools": "Blender, Meshy MCP"
   },
   {
-    "order_index": 1188,
+    "order_index": 1189,
     "id": "V14",
     "domain": "video",
     "subsection": "Films rendered from code",
@@ -44030,7 +44066,7 @@
     "tools": "Blender, Suno (music), Modal (rendering)"
   },
   {
-    "order_index": 1189,
+    "order_index": 1190,
     "id": "V15",
     "domain": "video",
     "subsection": "Films rendered from code",
@@ -44065,7 +44101,7 @@
     "tools": "Claude Code, Blender, PLATEAU (MLIT), OpenStreetMap, an image generator for the advertising photos"
   },
   {
-    "order_index": 1190,
+    "order_index": 1191,
     "id": "V16",
     "domain": "video",
     "subsection": "Films rendered from code",
@@ -44100,7 +44136,7 @@
     "tools": "Blender"
   },
   {
-    "order_index": 1191,
+    "order_index": 1192,
     "id": "V17",
     "domain": "video",
     "subsection": "Films rendered from code",
@@ -44135,7 +44171,7 @@
     "tools": "professional 3D tools and simulation code (not named on the page)"
   },
   {
-    "order_index": 1192,
+    "order_index": 1193,
     "id": "V18",
     "domain": "video",
     "subsection": "Films rendered from code",
@@ -44170,7 +44206,7 @@
     "tools": "Blender"
   },
   {
-    "order_index": 1193,
+    "order_index": 1194,
     "id": "V24",
     "domain": "video",
     "subsection": "Films rendered from code",
@@ -44205,7 +44241,7 @@
     "tools": "Blender, Three.js"
   },
   {
-    "order_index": 1194,
+    "order_index": 1195,
     "id": "V25",
     "domain": "video",
     "subsection": "Films rendered from code",
@@ -44240,7 +44276,7 @@
     "tools": "C++"
   },
   {
-    "order_index": 1195,
+    "order_index": 1196,
     "id": "V26",
     "domain": "video",
     "subsection": "Films rendered from code",
@@ -44275,7 +44311,7 @@
     "tools": "Custom renderer, implementation language unspecified"
   },
   {
-    "order_index": 1196,
+    "order_index": 1197,
     "id": "V27",
     "domain": "video",
     "subsection": "Films rendered from code",
@@ -44310,7 +44346,7 @@
     "tools": "Codex, Python, Blender"
   },
   {
-    "order_index": 1197,
+    "order_index": 1198,
     "id": "M30",
     "domain": "video",
     "subsection": "Previsualization and animation-to-video workflows",
@@ -44345,7 +44381,7 @@
     "tools": "Higgsfield, Seedance 2.5"
   },
   {
-    "order_index": 1198,
+    "order_index": 1199,
     "id": "M40",
     "domain": "video",
     "subsection": "Previsualization and animation-to-video workflows",
@@ -44380,7 +44416,7 @@
     "tools": "Higgsfield; Blender; After Effects"
   },
   {
-    "order_index": 1199,
+    "order_index": 1200,
     "id": "M45",
     "domain": "video",
     "subsection": "Previsualization and animation-to-video workflows",
@@ -44415,7 +44451,7 @@
     "tools": "Blender; FLORA"
   },
   {
-    "order_index": 1200,
+    "order_index": 1201,
     "id": "M70",
     "domain": "video",
     "subsection": "Previsualization and animation-to-video workflows",
@@ -44450,7 +44486,7 @@
     "tools": "Blender; MCP; Magnific; MiniMax H3 named as an example"
   },
   {
-    "order_index": 1201,
+    "order_index": 1202,
     "id": "M76",
     "domain": "video",
     "subsection": "Previsualization and animation-to-video workflows",
@@ -44485,7 +44521,7 @@
     "tools": "Codex; Blender"
   },
   {
-    "order_index": 1202,
+    "order_index": 1203,
     "id": "M83",
     "domain": "video",
     "subsection": "Previsualization and animation-to-video workflows",
@@ -44520,7 +44556,7 @@
     "tools": "Blender, PixVerse, Seedance 2.5"
   },
   {
-    "order_index": 1203,
+    "order_index": 1204,
     "id": "A36",
     "domain": "video",
     "subsection": "Previsualization and animation-to-video workflows",
@@ -44555,7 +44591,7 @@
     "tools": "Blender MCP; Seedance 2.5; DaVinci Resolve Studio (Fusion)"
   },
   {
-    "order_index": 1204,
+    "order_index": 1205,
     "id": "A37",
     "domain": "video",
     "subsection": "Previsualization and animation-to-video workflows",
@@ -44590,7 +44626,7 @@
     "tools": "Codex; Blender MCP; Seedance 2.5; FLORA; Nano Banana Pro"
   },
   {
-    "order_index": 1205,
+    "order_index": 1206,
     "id": "A38",
     "domain": "video",
     "subsection": "Previsualization and animation-to-video workflows",
@@ -44625,7 +44661,7 @@
     "tools": "Seedance 2.5 (through Atlas Cloud)"
   },
   {
-    "order_index": 1206,
+    "order_index": 1207,
     "id": "A39",
     "domain": "video",
     "subsection": "Previsualization and animation-to-video workflows",
@@ -44660,7 +44696,7 @@
     "tools": "Blender MCP; Seedance 2.0"
   },
   {
-    "order_index": 1207,
+    "order_index": 1208,
     "id": "A40",
     "domain": "video",
     "subsection": "Previsualization and animation-to-video workflows",
@@ -44695,7 +44731,7 @@
     "tools": "Blender MCP; Seedance 2; Midjourney; ChatGPT"
   },
   {
-    "order_index": 1208,
+    "order_index": 1209,
     "id": "A41",
     "domain": "video",
     "subsection": "Previsualization and animation-to-video workflows",
@@ -44730,7 +44766,7 @@
     "tools": "Seedream 5 Pro; Blender; Seedance 2.0"
   },
   {
-    "order_index": 1209,
+    "order_index": 1210,
     "id": "A42",
     "domain": "video",
     "subsection": "Previsualization and animation-to-video workflows",
@@ -44765,7 +44801,7 @@
     "tools": "Blender MCP; Three.js; ChatGPT; Seedance"
   },
   {
-    "order_index": 1210,
+    "order_index": 1211,
     "id": "A100",
     "domain": "video",
     "subsection": "Previsualization and animation-to-video workflows",
@@ -44800,7 +44836,7 @@
     "tools": "Codex; Denkocut, the author's video editor (Denkocut/denkocut, AGPL-3.0; a general tool, not this clip's code)"
   },
   {
-    "order_index": 1211,
+    "order_index": 1212,
     "id": "A113",
     "domain": "video",
     "subsection": "Previsualization and animation-to-video workflows",
