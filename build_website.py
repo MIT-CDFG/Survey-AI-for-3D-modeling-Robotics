@@ -1398,6 +1398,8 @@ def add_intrinsic_image_sizes(html):
             return tag
         size = _intrinsic_image_size(os.path.join(WEBSITE_DIR, src.group(1)))
         if not size or not size[0] or not size[1]:
+            if src.group(1).startswith("assets/panels/"):
+                raise ValueError(f"Missing or unreadable case panel: {src.group(1)}")
             return tag
         return tag[:4] + ' width="%d" height="%d"' % size + tag[4:]
     html = re.sub(r'<img\b[^>]*>', repl, html)

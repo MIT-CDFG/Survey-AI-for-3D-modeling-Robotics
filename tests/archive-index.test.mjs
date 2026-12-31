@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
-import { readFile } from 'node:fs/promises';
+import { readFile, readdir } from 'node:fs/promises';
 import test from 'node:test';
 
 const read = name => readFile(new URL('../' + name, import.meta.url), 'utf8');
@@ -43,4 +43,21 @@ test('README and benchmark controls match the full table and the GPT-6.3 subset'
   assert.ok(readme.includes('shows ' + reported + ' entries with reported results for GPT-6.3 Astra'));
   assert.ok(home.includes('GPT-6.3 results <b>' + reported + '</b>'));
   assert.ok(home.includes('id="bench-status" aria-live="polite">' + evaluations.length + ' evaluations'));
+});
+
+test('Every paper panel has a local image matching its archive case', async () => {
+  const files = new Set(await readdir(new URL('../assets/panels/', import.meta.url)));
+  const caseIds = new Set(cases.map(c => c.id));
+  const cards = [...home.matchAll(/class="gallery-tile-card"[^>]*onclick="openArchiveCase\('([A-Z]\d+)'[^>]*>\s*<div[^>]*>\s*(<img\b[^>]+>)/g)];
+  assert.ok(cards.length > 0);
+  assert.equal(cards.length, home.match(/class="gallery-tile-card"/g).length);
+  for (const [, id, img] of cards) {
+    assert.ok(caseIds.has(id), id);
+    const file = img.match(/\bsrc="assets\/panels\/([^"/]+)"/)?.[1];
+    assert.ok(files.has(file), 'Missing panel image for ' + id);
+    assert.equal(file.split('.')[0], id.toLowerCase());
+    assert.ok(img.includes('alt="' + id + ': '), id);
+    assert.match(img, /\bwidth="[1-9]\d*"/);
+    assert.match(img, /\bheight="[1-9]\d*"/);
+  }
 });
